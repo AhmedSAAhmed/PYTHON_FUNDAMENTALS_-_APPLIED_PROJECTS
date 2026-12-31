@@ -12,6 +12,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # The public address. The build derives every asset path from it.
+      SITE_URL: https://python.ahmedsalama.co/
+      TEST_URL: http://127.0.0.1:4180/
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -35,9 +39,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           npm run preview -- --host 127.0.0.1 --port 4180 &
-          curl --retry 30 --retry-delay 1 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:4180/PYTHON_FUNDAMENTALS_-_APPLIED_PROJECTS/
+          curl --retry 30 --retry-delay 1 --retry-connrefused -fsS -o /dev/null "$TEST_URL"
           npx playwright test
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
@@ -54,4 +58,4 @@ jobs:
     steps:
       - name: Deploy course
         id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
