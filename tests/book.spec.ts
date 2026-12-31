@@ -124,3 +124,49 @@ test("browser icons are available", async ({ page }) => {
       "image/",
     );
 });
+test("the supplement is one click away", async ({ page }) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const [route, bar] of [
+      ["", ".book-toolbar"],
+      ["dashboard", "header nav"],
+    ]) {
+      await page.goto(url + "#/" + route);
+      const link = page
+        .locator(bar)
+        .getByRole("link", { name: "Supplement", exact: true });
+      await expect(link).toBeVisible();
+      expect(
+        await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      ).toBeTruthy();
+      // Neighbouring links need a visible space between them.
+      const boxes = await page
+        .locator(bar + " a:visible:not(.brand)")
+        .evaluateAll((l) =>
+          l.map((x) => {
+            const r = document.createRange();
+            r.selectNodeContents(x);
+            const { left, right, top } = r.getBoundingClientRect();
+            return { left, right, top };
+          }),
+        );
+      for (let i = 1; i < boxes.length; i++)
+        if (Math.abs(boxes[i].top - boxes[i - 1].top) < 5)
+          expect(boxes[i].left - boxes[i - 1].right).toBeGreaterThan(7);
+      await link.click();
+      await expect(page.locator("main h1")).toHaveText("Supplementary lessons");
+    }
+  }
+  for (const [label, title] of [
+    ["Data types", "Python data types: the complete guide"],
+    ["Data structures", "Stacks: last in, first out"],
+    ["Go further", "Sorting your way with key"],
+  ]) {
+    await page.goto(url + "#/");
+    await page
+      .locator(".book-nav")
+      .getByRole("link", { name: label, exact: true })
+      .click();
+    await expect(page.locator("main h1")).toHaveText(title);
+  }
+});

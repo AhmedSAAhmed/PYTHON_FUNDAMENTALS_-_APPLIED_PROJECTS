@@ -414,7 +414,8 @@ body:has(.book-shell) {
     gap: 4px;
   }
 }
-@media (max-width: 355px) {
+/* The chapter menu still lists the playground on small screens. */
+@media (max-width: 600px) {
   .book-toolbar a:nth-child(3) {
     display: none;
   }

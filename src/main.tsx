@@ -334,6 +334,7 @@ function App() {
           {[
             "Playground",
             "Projects",
+            "Supplement",
             "Exam Preparation",
             "Search",
             "Progress",

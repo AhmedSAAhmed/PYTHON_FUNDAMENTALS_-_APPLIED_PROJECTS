@@ -345,3 +345,9 @@ nav a.brand .logo {
   width: 34px;
   height: 21px;
 }
+@media (max-width: 600px) {
+  header nav {
+    column-gap: 16px;
+    justify-content: flex-start;
+  }
+}

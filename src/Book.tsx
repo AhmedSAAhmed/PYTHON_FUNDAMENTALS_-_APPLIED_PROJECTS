@@ -444,6 +444,17 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
         {chapterLink(chapters[0])}
         <strong>Chapters</strong>
         {chapters.slice(1, 20).map(chapterLink)}
+        <strong>Supplement</strong>
+        {[
+          ["supplement/E-1", "Data types"],
+          ["supplement/G-1", "Data structures"],
+          ["supplement/P-1", "Go further"],
+          ["supplement", "All supplementary lessons"],
+        ].map(([to, label]) => (
+          <Link key={to} to={"/" + to}>
+            {label}
+          </Link>
+        ))}
         <strong>Applied projects</strong>
         {projects.map(chapterLink)}
         <strong>End matter</strong>
@@ -458,7 +469,6 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
         <strong>Exam preparation</strong>
         {[
           ["exam-preparation", "Exam Preparation"],
-          ["supplement", "Supplementary lessons"],
           ["exam-preparation/syllabus", "Syllabus checklist"],
           ["tracer", "Python Code Tracer"],
         ].map(([to, label]) => (
@@ -494,6 +504,7 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
           </button>
           <Link to="/dashboard">Dashboard</Link>
           <Link to="/playground">Playground</Link>
+          <Link to="/supplement">Supplement</Link>
           <Link to="/exam-preparation">Exams</Link>
           <button
             aria-label="Reading width"
