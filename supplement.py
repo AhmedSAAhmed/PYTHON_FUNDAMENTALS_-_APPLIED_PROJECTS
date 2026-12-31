@@ -322,6 +322,20 @@ for prefix, name, rows in [("L", "Loops", lines(read("practice.txt"))[:25]), ("S
 assert [sum(q["group"] == g for q in practice) for g in ("Loops", "Scope and functions", "Exceptions", "Files")] == [25, 20, 25, 20]
 assert not {q["answer"] for q in practice} & {q["answer"] for q in bank}
 
+# Exercises for the data types, data structures and "Go further" lessons.
+extra = []
+AREAS = dict(E=("D", "Data types"), G=("Q", "Data structures"), P=("G", "Go further"))
+for row in lines(read("extra.txt")):
+    lesson, kind, *fields = row
+    prefix, name = AREAS[lesson[0]]
+    q = question(f"{prefix}{sum(x['group'] == name for x in extra) + 1:02}", kind, fields)
+    level = min(2, max(0, int(q.pop("weight") - 25) // 22))
+    q.update(group=name, lesson="/supplement/" + lesson, difficulty=LEVELS[level], minutes=[5, 8, 12][level], marks=[3, 4, 6][level])
+    extra.append(q)
+assert [sum(q["group"] == g for q in extra) for _, g in AREAS.values()] == [12, 16, 30]
+seen_code = {q["code"] or q["answer"] for q in bank + practice}
+assert not seen_code & {q["code"] or q["answer"] for q in extra}
+
 mocks, exam, section = [], None, None
 for line in read("mocks.txt").splitlines():
     if line.startswith("== "):
@@ -348,7 +362,7 @@ assert not {q["code"] or q["answer"] for q in exam_questions} & {q["code"] or q[
 assert [[sum(q["marks"] for q in s["questions"]) for s in e["sections"]] for e in mocks] == [[10, 10, 10, 10, 10], [10, 15, 15, 15, 10, 10], [10, 15, 15, 10, 15, 10, 15, 10]]
 
 lessons = []
-for file in "abcdt":
+for file in "egpabcdt":
     for chunk in re.split(r"^=== ", read(f"lessons-{file}.md"), flags=re.M)[1:]:
         head, body = chunk.split("\n", 1)
         lid, title, chapter, delivery, minutes, req, docs, notebook = [x.strip() for x in head.split("|")]
@@ -395,7 +409,8 @@ for file in "abcdt":
                         blocks.append(dict(t="p", text=row.replace("\n", " ")))
         assert mistake and all(check), lid
         lessons.append(dict(id=lid, title=title, chapter=int(chapter), delivery=delivery, minutes=int(minutes), req=int(req),
-                            reading=[DOCS + d.strip() + ".html" for d in docs.split(",")], notebook="supplementary/" + notebook,
+                            reading=[d.strip() if d.strip().startswith("http") else DOCS + d.strip() + ".html" for d in docs.split(",")],
+                            notebook=notebook if "/" in notebook else "supplementary/" + notebook,
                             blocks=blocks, mistake=mistake, check=check))
 assert [sum(l["id"][0] == k for l in lessons) for k in "ABCDT"] == [8, 9, 11, 10, 2]
 
@@ -498,6 +513,29 @@ for i, s in enumerate(got["steps"]):
         seen = s["output"]
 assert len(table) == 6 and table[-1]["condition"] is False and [t["printed"] for t in table] == ["1", "2", "3", "4", "5", ""]
 
+# Describe each data type by trying it.
+types = []
+for example, empty, purpose in [("7", "0", "Whole numbers"), ("7.5", "0.0", "Decimal numbers"), ("True", "False", "Yes or no"), ("'pen'", "''", "Text"), ("[1, 2]", "[]", "A list you can change"),
+                                ("(1, 2)", "()", "A fixed group"), ("{1, 2}", "set()", "Unique values"), ("{'a': 1}", "{}", "Look up by name"), ("None", None, "No value"), ("b'ab'", "b''", "Raw bytes")]:
+    value = ast.literal_eval(example)
+    try:
+        hash(value)
+        changeable = False
+    except TypeError:
+        changeable = True
+    if empty:
+        assert not eval(empty) and type(eval(empty)) is type(value)
+    types.append(dict(name=type(value).__name__, example=example, use=purpose, ordered=hasattr(value, "__getitem__") and type(value) is not dict, changeable=changeable, falsy=empty or "None"))
+assert [t["name"] for t in types if t["changeable"]] == ["list", "set", "dict"] and [t["name"] for t in types if t["ordered"]] == ["str", "list", "tuple", "bytes"]
+
+growth = []
+for n in (8, 16, 1000):
+    halvings, left = 0, n
+    while left > 1:
+        left //= 2
+        halvings += 1
+    growth.append(dict(n=n, one=1, log=halvings, linear=n, square=n * n))
+
 legb = []
 for title, code, scopes, probes in [
     ("Four different places", "place = \"global\"\n\ndef outer():\n    color = \"enclosing\"\n\n    def inner():\n        size = \"local\"\n        LOOK\n\n    inner()\n\nouter()",
@@ -548,13 +586,13 @@ for low, high in [(1, 7), (8, 13), (14, 20), (21, 25), (26, 30), (31, 34)]:
     diagnostic += [pool[0]["id"], pool[len(pool) // 2]["id"]]
 assert len(set(diagnostic)) == 12
 
-write("src/exam/bank.json", dict(questions=bank, practice=practice, diagnostic=diagnostic))
+write("src/exam/bank.json", dict(questions=bank, practice=practice + extra, diagnostic=diagnostic))
 write("src/exam/mocks.json", mocks)
 write("src/exam/structured.json", structured)
-write("src/exam/lessons.json", dict(lessons=lessons, reference=reference, modes=modes, compare=compare, table=dict(code=table_code, rows=table),
+write("src/exam/lessons.json", dict(lessons=lessons, reference=reference, modes=modes, types=types, growth=growth, compare=compare, table=dict(code=table_code, rows=table),
                                     legb=legb, builtins=[n for n in dir(builtins) if not n.startswith("_")], scope=dict(code=scope_code, trace=record(scope_code)), flow=flow_code))
 write("src/exam/syllabus.json", syllabus)
-write("src/exam/outline.json", [dict(id=l["id"], title=l["title"], chapter=l["chapter"], session=dict(A="03", B="05", C="06", D="06", T="08")[l["id"][0]], delivery=l["delivery"]) for l in lessons])
+write("src/exam/outline.json", [dict(id=l["id"], title=l["title"], chapter=l["chapter"], session=dict(A="03", B="05", C="06", D="06", T="08", E="01", G="04", P="")[l["id"][0]], delivery=l["delivery"]) for l in lessons])
 
 
 # ---------------------------------------------------------------- notebooks
@@ -624,6 +662,9 @@ def lesson_cells(l):
                 "loop-table": "| Test | count | Condition | Printed | Updated count |\n|---|---|---|---|---|\n" + "\n".join(
                 f"| {t['pass_']} | {t['value']} | {t['condition']} | {t['printed'] or '-'} | {t['updated'] or '-'} |" for t in table),
                 "compare": "\n\n".join(f"**{c['name']}** - {c['use']}\n\n{fence(c['code'])}\nOutput:\n\n{fence(c['output'], 'text')}" for c in compare),
+                "types": "| Type | Example | Used for | Has positions | Changeable | Counts as false |\n|---|---|---|---|---|---|\n" + "\n".join(
+                f"| {t['name']} | `{t['example']}` | {t['use']} | {'yes' if t['ordered'] else 'no'} | {'yes' if t['changeable'] else 'no'} | `{t['falsy']}` |" for t in types),
+                "growth": "| Items | O(1) | O(log n) | O(n) | O(n²) |\n|---|---|---|---|---|\n" + "\n".join(f"| {g['n']:,} | {g['one']} | {g['log']} | {g['linear']:,} | {g['square']:,} |" for g in growth),
                 "exceptions": "\n\n".join(f"**{r['name']}** - {r['meaning']} {r['cause']}\n\n{fence(r['broken'])}\n`{r['message']}`\n\nCorrected:\n\n{fence(r['fixed'])}\n{r['prevent']}" for r in reference)}
             out.append(md(extra.get(b["name"], "The course website has an interactive version of this step.")))
         elif b["kind"] == "run":
@@ -721,6 +762,17 @@ assert sorted(q["id"] for s in sup[:8] for q in s[4]) == sorted(q["id"] for q in
 for name, title, goals, ids, tasks in sup:
     assert tasks, name
     both("supplementary", name, title, goals, [L[i] for i in ids], tasks)
+of = lambda *ids: [q for q in extra if q["lesson"].split("/")[-1] in ids]  # noqa: E731
+for name, title, goals, ids in [
+        ("11_data_types", "Python data types", ["Name the type of any value.", "Convert safely between types.", "Handle decimals, None and dates correctly."], ["E-1", "E-2", "E-3"]),
+        ("12_stacks_and_queues", "Stacks and queues", ["Choose between last in, first out and first in, first out.", "Use a list as a stack and a deque as a queue."], ["G-1", "G-2"]),
+        ("13_searching_and_speed", "Searching, sorting and speed", ["Search a sorted list by halving.", "Explain Big-O with an everyday example."], ["G-3", "G-4"])]:
+    both("supplementary", name, title, goals, [L[i] for i in ids], of(*ids))
+for l in lessons:
+    if l["id"][0] == "P":
+        assert len(of(l["id"])) == 3, l["id"]
+        both("go-further", l["notebook"].split("/")[1], l["title"], ["Explain the idea in one sentence.", "Use it in a small program.", "Know when a simpler tool is enough."], [l], of(l["id"]))
+assert sorted({l["notebook"] for l in lessons if l["id"][0] in "EGP"}) == sorted(["supplementary/11_data_types", "supplementary/12_stacks_and_queues", "supplementary/13_searching_and_speed"] + [l["notebook"] for l in lessons if l["id"][0] == "P"])
 exams = [("01_predict_the_output", "Predict the output", "P"), ("02_identify_errors", "Identify errors", "I"), ("03_fix_the_code", "Fix the code", "K"), ("04_complete_the_code", "Complete the code", "C"),
          ("05_write_functions", "Write functions independently", "W"), ("06_programming_problems", "Programming problems", "R"), ("07_oop_practice", "Object-oriented practice", "O"), ("08_files_and_exceptions", "Files and exceptions", "H")]
 for name, title, prefix in exams:
@@ -785,6 +837,6 @@ doc += ["", "Items 35 to 40 count the bank questions of the matching type, so th
         "- Difficulty, timing and wording with real students. An instructor should review these before class.", ""]
 (ROOT / "docs/university-syllabus-coverage.md").write_text("\n".join(doc), encoding="utf8", newline="\n")
 
-print(len(structured), "structured questions,", sum(len(q["parts"]) for q in structured), "parts,", len(bank), "exam questions,", len(practice), "practice exercises,", len(lessons), "lessons,", len(exam_questions), "mock questions,",
+print(len(extra), "extra exercises,", len(structured), "structured questions,", sum(len(q["parts"]) for q in structured), "parts,", len(bank), "exam questions,", len(practice), "practice exercises,", len(lessons), "lessons,", len(exam_questions), "mock questions,",
       len(list((ROOT / "notebooks/supplementary").rglob("*.ipynb"))) + len(list((ROOT / "notebooks/exam-preparation").rglob("*.ipynb"))), "notebooks")
 print({d: sum(q["difficulty"] == d for q in bank) for d in LEVELS}, {s["id"]: s["questions"] for s in syllabus})

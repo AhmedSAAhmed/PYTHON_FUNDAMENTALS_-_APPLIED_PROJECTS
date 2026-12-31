@@ -322,6 +322,9 @@ nav a {
   color: var(--heading);
   margin: 0 0 4px;
 }
+.original cite {
+  font-style: italic;
+}
 .original p {
   margin: 0 0 8px;
 }

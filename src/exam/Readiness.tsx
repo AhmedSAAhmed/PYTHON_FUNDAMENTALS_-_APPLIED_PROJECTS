@@ -186,7 +186,7 @@ export function QuestionLink({ id }: { id: string }) {
           ? "/exam-preparation/mock/" + id[1]
           : id[0] === "U"
             ? "/exam-preparation/structured/" + id
-            : /^[LSXF]/.test(id)
+            : /^[LSXFDQG]/.test(id)
               ? "/practice/" + id
               : "/exam-preparation/q/" + id
       }

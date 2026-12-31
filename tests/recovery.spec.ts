@@ -16,13 +16,11 @@ test("export, reset, restore and check all lab links", async ({ page }) => {
   page.on("dialog", (d) => d.accept());
   await page.getByText("Reset progress").click();
   await expect(page.getByText("0 of 8 sessions")).toBeVisible();
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "invalid.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{}"),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "invalid.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
   await expect(page.getByRole("status")).toContainText("Invalid backup");
   await page.locator("input[type=file]").setInputFiles(path!);
   await expect(page.getByText("1 of 8 sessions")).toBeVisible();

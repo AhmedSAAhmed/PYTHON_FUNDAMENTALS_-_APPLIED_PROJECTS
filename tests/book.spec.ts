@@ -64,12 +64,14 @@ test("read all chapters and work through both project examples", async ({
   await expect(page.locator('[id="03-02"]')).toBeInViewport();
   await page.screenshot({ path: "../layoutSmallbook.png" });
 });
-test("each chapter links the original notebook below the course notebooks", async ({
+test("each chapter recommends the companion book below the course notebooks", async ({
   page,
 }) => {
   await page.goto(url + "#/notebooks");
   await expect(
-    page.getByRole("heading", { name: "Additional info" }),
+    page.getByRole("heading", {
+      name: "Additional info & exercises from Think Python, 3rd edition",
+    }),
   ).toHaveCount(19);
   for (const [i, source] of sources.slice(1, 20).entries()) {
     const id = String(i + 1).padStart(2, "0");
@@ -78,7 +80,7 @@ test("each chapter links the original notebook below the course notebooks", asyn
       const block = page.locator(".original");
       await expect(block).toHaveCount(1);
       await expect(
-        block.getByRole("link", { name: "Open the original notebook" }),
+        block.getByRole("link", { name: "More examples and exercises" }),
       ).toHaveAttribute("href", source.links![0]);
       const mine = page.locator("main a[download]").last();
       expect((await mine.boundingBox())!.y).toBeLessThan(

@@ -325,7 +325,9 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
     [wide, expand] = useState(false),
     [collapsed, collapse] = useState(false);
   const outline = home ? intro : chapter?.map((s) => [s.key, s.title]) || [];
-  const more = supplement.filter((l) => l.chapter === idx);
+  const extra = supplement.filter((l) => l.chapter === idx),
+    more = extra.filter((l) => l.id[0] !== "P"),
+    further = extra.filter((l) => l.id[0] === "P");
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     document.title = title + " | Ahmed Salama";
@@ -564,7 +566,7 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
                 <>
                   {more.length > 0 && (
                     <>
-                      <h2>More on this chapter for university exams</h2>
+                      <h2>More on this chapter</h2>
                       {more.map((l) => (
                         <p key={l.id}>
                           <Link to={"/supplement/" + l.id}>{l.title}</Link>
@@ -594,6 +596,20 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
                   </p>
                   <Notebook name={"chap" + key.slice(0, 2)} />
                   <Notebook name={"blank/chap" + key.slice(0, 2)} />
+                  {further.length > 0 && (
+                    <>
+                      <h2>Go further</h2>
+                      {further.map((l) => (
+                        <p key={l.id}>
+                          <Link to={"/supplement/" + l.id}>{l.title}</Link>
+                          <br />
+                          <small>
+                            {l.delivery.replace("Go further: ", "")}
+                          </small>
+                        </p>
+                      ))}
+                    </>
+                  )}
                   <Original chapter={idx} />
                 </>
               )}
@@ -668,10 +684,10 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
               {label}
             </Link>
           ))}
-          {more.length > 0 && (
+          {extra.length > 0 && (
             <>
-              <strong className="toc-more">University supplement</strong>
-              {more.map((l) => (
+              <strong className="toc-more">More lessons</strong>
+              {extra.map((l) => (
                 <Link key={l.id} to={"/supplement/" + l.id}>
                   {l.title}
                 </Link>

@@ -715,6 +715,291 @@ function Modes() {
   );
 }
 
+function Types() {
+  return (
+    <div className="scroll" tabIndex={0} aria-label="Data type comparison">
+      <table>
+        <thead>
+          <tr>
+            {[
+              "Type",
+              "Example",
+              "Used for",
+              "Has positions",
+              "Changeable",
+              "False when",
+            ].map((h) => (
+              <th key={h}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lessons.types.map((x) => (
+            <tr key={x.name}>
+              <td>{x.name}</td>
+              <td>
+                <code>{x.example}</code>
+              </td>
+              <td>{x.use}</td>
+              <td>{x.ordered ? "Yes" : "No"}</td>
+              <td>{x.changeable ? "Yes" : "No"}</td>
+              <td>
+                <code>{x.falsy}</code>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+type Described = { type: string; truth: boolean; rows: [string, string][] };
+/** Python itself describes the value, so the answers are always real. */
+const describeValue = (text: string) =>
+  `import json
+value = eval(${JSON.stringify(text)})
+def attempt(convert):
+    try:
+        return repr(convert(value))
+    except Exception as error:
+        return "Not possible: " + type(error).__name__
+print(json.dumps(dict(type=type(value).__name__, truth=bool(value), rows=[[c.__name__ + "()", attempt(c)] for c in (int, float, str, bool, list)])))`;
+function TypeTool() {
+  const [text, type] = useState('"42"'),
+    [shown, show] = useState<{
+      text: string;
+      d?: Described;
+      bad?: string;
+    } | null>(null);
+  const job = useJob();
+  async function look(v = text) {
+    type(v);
+    show(null);
+    const r = await job.run("run", { source: describeValue(v) });
+    if (r)
+      show(
+        r.error
+          ? { text: v, bad: describe({ ...r.error, line: null }) }
+          : { text: v, d: JSON.parse(r.output) },
+      );
+  }
+  return (
+    <div className="widget">
+      <form
+        className="flex"
+        onSubmit={(e) => {
+          e.preventDefault();
+          look();
+        }}
+      >
+        <label>
+          Python value{" "}
+          <input
+            className="mono"
+            value={text}
+            spellCheck={false}
+            onChange={(e) => type(e.target.value)}
+          />
+        </label>
+        <button className="primary" disabled={job.busy || !text.trim()}>
+          {job.busy ? "Asking Python…" : "Describe it"}
+        </button>
+      </form>
+      <div className="flex">
+        {['"42"', "3.9", "0", '""', "[1, 2]", "None"].map((v) => (
+          <button key={v} disabled={job.busy} onClick={() => look(v)}>
+            {v}
+          </button>
+        ))}
+      </div>
+      {job.problem && <p role="alert">{job.problem}</p>}
+      <div aria-live="polite">
+        {shown?.bad && (
+          <p>
+            Python cannot read <code>{shown.text}</code>. {shown.bad}. Text
+            needs quotation marks.
+          </p>
+        )}
+        {shown?.d && (
+          <>
+            <p>
+              <code>{shown.text}</code> is of type{" "}
+              <strong>{shown.d.type}</strong> and counts as{" "}
+              <strong>{shown.d.truth ? "true" : "false"}</strong>.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Convert with</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.d.rows.map(([a, b]) => (
+                  <tr key={a}>
+                    <td>
+                      <code>{a}</code>
+                    </td>
+                    <td>
+                      <code>{b}</code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+function Line({ queue }: { queue: boolean }) {
+  const names = ["Mona", "Omar", "Lina", "Ali", "Sara", "Huda"];
+  const [items, set] = useState<string[]>([]),
+    [n, next] = useState(0),
+    [said, say] = useState("It is empty. Add somebody.");
+  const add = names[n % names.length] + (n >= names.length ? n : "");
+  return (
+    <div className="widget">
+      <div className="flex">
+        <button
+          disabled={items.length >= 6}
+          onClick={() => {
+            set([...items, add]);
+            next(n + 1);
+            say(
+              `${queue ? "line" : "stack"}.append("${add}"). ${add} is now ${queue ? "at the back" : "on top"}.`,
+            );
+          }}
+        >
+          Add {add}
+        </button>
+        <button
+          disabled={!items.length}
+          onClick={() => {
+            const gone = queue ? items[0] : items.at(-1);
+            set(queue ? items.slice(1) : items.slice(0, -1));
+            say(
+              `${queue ? "line.popleft()" : "stack.pop()"} gives "${gone}", ${queue ? "who arrived first" : "the newest item"}.`,
+            );
+          }}
+        >
+          {queue ? "Serve the first" : "Take from the top"}
+        </button>
+      </div>
+      <ol className="chain" aria-label={queue ? "Queue" : "Stack"}>
+        {items.map((x, i) => (
+          <li
+            key={x}
+            className={i === (queue ? 0 : items.length - 1) ? "found" : ""}
+          >
+            {x}
+            {queue && i === 0 && <small> front</small>}
+            {!queue && i === items.length - 1 && <small> top</small>}
+          </li>
+        ))}
+      </ol>
+      <p aria-live="polite">{said}</p>
+      <p>
+        <small>The highlighted item leaves next.</small>
+      </p>
+    </div>
+  );
+}
+const sorted = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91];
+/** Every position the binary search in this lesson would check. */
+export function halving(items: number[], target: number) {
+  const steps: { low: number; high: number; mid: number }[] = [];
+  let low = 0,
+    high = items.length - 1;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    steps.push({ low, high, mid });
+    if (items[mid] === target) break;
+    if (items[mid] < target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return steps;
+}
+function Binary() {
+  const [target, aim] = useState(45),
+    [at, go] = useState(0);
+  const steps = halving(sorted, target),
+    s = steps[at],
+    end = at === steps.length - 1,
+    here = sorted[s.mid];
+  return (
+    <div className="widget">
+      <label>
+        Number to find{" "}
+        <input
+          type="number"
+          value={target}
+          onChange={(e) => {
+            aim(+e.target.value);
+            go(0);
+          }}
+        />
+      </label>
+      <ol className="chain">
+        {sorted.map((n, i) => (
+          <li
+            key={n}
+            className={
+              i === s.mid ? "found" : i < s.low || i > s.high ? "gone" : ""
+            }
+          >
+            {n}
+            {i === s.mid && <small> middle</small>}
+          </li>
+        ))}
+      </ol>
+      <p aria-live="polite">
+        Check {at + 1}. The middle is {here}.{" "}
+        {here === target
+          ? `Found it after ${at + 1} ${at ? "checks" : "check"}. Checking one by one would have taken ${s.mid + 1}.`
+          : end
+            ? `Nothing is left to check, so ${target} is not in the list.`
+            : here < target
+              ? `${target} is larger. Throw away the left part.`
+              : `${target} is smaller. Throw away the right part.`}
+      </p>
+      <div className="flex">
+        <button disabled={!at} onClick={() => go(at - 1)}>
+          Back
+        </button>
+        <button disabled={end} onClick={() => go(at + 1)}>
+          Next check
+        </button>
+      </div>
+    </div>
+  );
+}
+function Growth() {
+  return (
+    <div className="scroll" tabIndex={0} aria-label="Growth of work">
+      <table>
+        <thead>
+          <tr>
+            {["Items", "O(1)", "O(log n)", "O(n)", "O(n²)"].map((h) => (
+              <th key={h}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lessons.growth.map((g) => (
+            <tr key={g.n}>
+              {[g.n, g.one, g.log, g.linear, g.square].map((v, i) => (
+                <td key={i}>{v.toLocaleString("en")}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const samples: VirtualFiles = {
   "students.txt": { text: "Mona\nOmar\nLina\n" },
   "expenses.csv": {
@@ -955,6 +1240,12 @@ const widgets: Record<string, () => React.JSX.Element> = {
   exceptions: Exceptions,
   flow: Flow,
   modes: Modes,
+  types: Types,
+  "type-tool": TypeTool,
+  stack: () => <Line queue={false} />,
+  queue: () => <Line queue />,
+  binary: Binary,
+  growth: Growth,
 };
 export function Widget({ name }: { name: string }) {
   const Part = widgets[name];

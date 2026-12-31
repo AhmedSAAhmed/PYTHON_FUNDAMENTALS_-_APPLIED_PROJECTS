@@ -57,3 +57,10 @@ Tools: Python Code Tracer, loop execution table, loop comparison, namespace diag
 - The tracer stops at 600 steps and does not support threads, async code, network access or installed packages. The full list is on the tracer page.
 - The first Python run in a browser downloads about 14 MB and takes a few seconds.
 - An instructor has not yet reviewed wording, difficulty and timing.
+
+## Added on 1 January 2027
+
+- Python data types: 3 lessons, 12 exercises, 1 notebook pair.
+- Data structures, the next step: 4 lessons on stacks, queues, searching and sorting, and Big-O, 16 exercises, 2 notebook pairs.
+- Go further: 10 short lessons from beginner to intermediate, 30 exercises, 10 notebook pairs. The topics were chosen with Fluent Python, 2nd edition, by Luciano Ramalho in mind. The text, examples and exercises are original, and the book is listed as recommended reading.
+- The course now has 57 supplementary lessons, 148 practice exercises and 70 supplementary notebooks.

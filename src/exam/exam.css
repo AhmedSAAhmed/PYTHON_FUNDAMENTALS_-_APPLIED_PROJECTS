@@ -297,6 +297,28 @@ input[type="checkbox"] {
 .lines.write {
   min-height: 260px;
 }
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  min-height: 48px;
+}
+.chain li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+}
+.chain .found {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.chain .gone {
+  border-style: dashed;
+  text-decoration: line-through;
+}
 @media (max-width: 800px) {
   .trace-grid {
     grid-template-columns: minmax(0, 1fr);

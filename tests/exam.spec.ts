@@ -373,7 +373,7 @@ test("file laboratory, exception reference and backup", async ({ page }) => {
 });
 test("notebook index and downloads", async ({ page }) => {
   await page.goto(url + "#/supplement/notebooks");
-  await expect(page.locator("main a[download]")).toHaveCount(66);
+  await expect(page.locator("main a[download]")).toHaveCount(105);
   const links = await page
     .locator("main a[download]")
     .evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href));
@@ -388,7 +388,7 @@ test("notebook index and downloads", async ({ page }) => {
   );
   await expect(
     page.locator('main a[href*="colab.research.google.com"]'),
-  ).toHaveCount(44);
+  ).toHaveCount(70);
 });
 
 type Part = { kind: string; marks: number; output?: string; solution?: string };
@@ -455,5 +455,92 @@ for (const group of [0, 1, 2, 3])
       expect(
         state.attempts.map((a: { q: string; ok: number }) => [a.q, a.ok]),
       ).toEqual(mine.map((q) => [q.id, 1]));
+    },
+  );
+
+test("data type, structure and go further lessons", async ({ page }) => {
+  await page.goto(url + "#/supplement/E-1");
+  await page.getByRole("button", { name: "[1, 2]" }).click();
+  await expect(
+    page.getByText("is of type list and counts as true"),
+  ).toBeVisible(python);
+  await expect(page.getByText("Not possible: TypeError").first()).toBeVisible();
+  await page.getByLabel("Python value").fill("hello");
+  await page.getByRole("button", { name: "Describe it" }).click();
+  await expect(page.getByText("Text needs quotation marks.")).toBeVisible(
+    python,
+  );
+  await page.goto(url + "#/supplement/G-1");
+  for (let i = 0; i < 3; i++)
+    await page.getByRole("button", { name: /^Add / }).click();
+  await page.getByRole("button", { name: "Take from the top" }).click();
+  await expect(page.getByText('stack.pop() gives "Lina"')).toBeVisible();
+  await page.goto(url + "#/supplement/G-2");
+  for (let i = 0; i < 3; i++)
+    await page.getByRole("button", { name: /^Add / }).click();
+  await page.getByRole("button", { name: "Serve the first" }).click();
+  await expect(page.getByText('line.popleft() gives "Mona"')).toBeVisible();
+  await page.goto(url + "#/supplement/G-3");
+  await page.getByRole("button", { name: "Next check" }).click();
+  await page.getByLabel("Number to find").fill("4");
+  while (await page.getByRole("button", { name: "Next check" }).isEnabled())
+    await page.getByRole("button", { name: "Next check" }).click();
+  await expect(page.getByText("so 4 is not in the list")).toBeVisible();
+  for (const [chapter, title] of [
+    ["05", "Clear choices with match"],
+    ["09", "Sorting your way with key"],
+    ["15", "Dataclasses and friendlier objects"],
+  ]) {
+    await page.goto(url + "#/book/" + chapter + "-00");
+    await page.locator("main").getByText(title, { exact: true }).click();
+    await expect(page.locator("main h1")).toHaveText(title);
+    await expect(
+      page.getByRole("heading", { name: "In a nutshell" }),
+    ).toBeVisible();
+    await expect(page.locator('main .row a[href*="/practice/G"]')).toHaveCount(
+      3,
+    );
+  }
+});
+const added = bank.practice.filter((q) =>
+  /^[DQG]/.test(q.id),
+) as unknown as (Question & { output?: string })[];
+for (const group of [0, 1, 2, 3])
+  test(
+    "new exercises accept their model answers, group " + (group + 1),
+    async ({ page }) => {
+      const mine = added.filter((_, i) => i % 4 === group);
+      await page.goto(url + "#/practice");
+      await page.evaluate(
+        ([k, drafts]) =>
+          localStorage.setItem(
+            k as string,
+            JSON.stringify({
+              attempts: [],
+              saved: [],
+              drafts,
+              runs: {},
+              results: [],
+              files: null,
+            }),
+          ),
+        [key, Object.fromEntries(mine.map((q) => [q.id, q.answer]))] as const,
+      );
+      await page.reload();
+      for (const q of mine) {
+        await page.goto(url + "#/practice/" + q.id);
+        await page
+          .getByText(
+            q.kind === "predict" ? "Submit prediction" : "Check answer",
+          )
+          .click();
+        await expect(
+          page.getByRole("status").getByText("Correct", { exact: true }),
+          q.id,
+        ).toBeVisible(python);
+      }
+      expect(
+        (await read(page)).attempts.every((a: { ok: number }) => a.ok === 1),
+      ).toBeTruthy();
     },
   );

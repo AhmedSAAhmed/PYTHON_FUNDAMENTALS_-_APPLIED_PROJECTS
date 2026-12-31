@@ -40,7 +40,7 @@ Use the [nested preview](http://127.0.0.1:4180/PYTHON_FUNDAMENTALS_-_APPLIED_PRO
 
 ## Exam preparation and supplement
 
-`supplement.py` builds the supplementary lessons, the 200-question bank, 90 practice exercises, 16 structured questions, three mock papers, 44 notebooks and [the syllabus coverage table](docs/university-syllabus-coverage.md). Edit the text files in `supplement/` and run it again. It executes every example and stops when a stated result is wrong. The generated files are in `src/exam/*.json`, `notebooks/supplementary` and `notebooks/exam-preparation`.
+`supplement.py` builds the supplementary lessons, the 200-question bank, 148 practice exercises, 16 structured questions, three mock papers, 70 notebooks and [the syllabus coverage table](docs/university-syllabus-coverage.md). Edit the text files in `supplement/` and run it again. It executes every example and stops when a stated result is wrong. The generated files are in `src/exam/*.json`, `notebooks/supplementary`, `notebooks/go-further` and `notebooks/exam-preparation`.
 
 `src/exam/harness.py` traces and marks student programs. The website and the build use the same file. Exam answers and results are stored in the browser under a separate key and are included in the progress export. To check part of the notebook collection, pass a pattern, for example `python kernels.py "supplementary/**/*.ipynb"`.
 

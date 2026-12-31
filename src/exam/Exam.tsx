@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ComponentType } from "react";
+import React, { lazy, Suspense, useState, type ComponentType } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { Source, Text } from "./Code";
 import { bank, diagnostic, practice, sets, syllabus } from "./data";
@@ -54,13 +54,19 @@ export function Notebooks({ name }: { name: string }) {
   );
 }
 const modules = {
+  E: "Python data types",
+  G: "Data structures: the next step",
   A: "While loops and loop control",
   B: "Variable scope and functions",
   C: "Exceptions and error handling",
   D: "Practical file handling",
   T: "Testing and tracing",
+  P: "Go further: from beginner to intermediate",
 };
 const groups: Record<string, string> = {
+  E: "Data types",
+  G: "Data structures",
+  P: "Go further",
   A: "Loops",
   B: "Scope and functions",
   C: "Exceptions",
@@ -131,7 +137,12 @@ function LessonPage({ l, Editor, Track }: { l: Lesson } & Props) {
   const pool = groups[letter]
     ? practice.filter((q) => q.group === groups[letter])
     : bank.filter((q) => q.req === l.req);
-  const same = pool.filter((q) => q.req === l.req);
+  // Newer modules tie each exercise to one lesson. Older ones share a topic.
+  const same = pool.filter((q) =>
+    "EGP".includes(letter)
+      ? q.lesson === "/supplement/" + l.id
+      : q.req === l.req,
+  );
   const related = (same.length ? same : pool).slice(0, 8);
   return (
     <div className="layout">
@@ -224,7 +235,10 @@ function LessonPage({ l, Editor, Track }: { l: Lesson } & Props) {
           {l.reading.map((u) => (
             <li key={u}>
               <a href={u}>
-                Python documentation: {u.split("/").slice(-2).join(" / ")}
+                {u.includes("fluentpython")
+                  ? "Fluent Python, 2nd edition, by Luciano Ramalho (recommended book)"
+                  : "Python documentation: " +
+                    u.split("/").slice(-2).join(" / ")}
               </a>
             </li>
           ))}
@@ -259,10 +273,10 @@ function Supplement({ done }: { done: string[] }) {
     <>
       <h1>Supplementary lessons</h1>
       <p>
-        These lessons extend chapters 3, 6, 7, 11 and 13 with the topics a
-        university Python course expects. In class, the instructor covers the
-        essential lessons inside the existing eight sessions. The rest is for
-        guided practice, homework and exam preparation.
+        These lessons extend the book with data types, data structures and the
+        topics a university Python course expects. In class, the instructor
+        covers the essential lessons inside the existing eight sessions. The
+        rest is for guided practice, homework and exam preparation.
       </p>
       {Object.entries(modules).map(([k, name]) => (
         <section key={k}>
@@ -283,7 +297,7 @@ function Supplement({ done }: { done: string[] }) {
         </section>
       ))}
       <p className="flex">
-        <Link to="/practice">90 practice exercises</Link>
+        <Link to="/practice">{practice.length} practice exercises</Link>
         <Link to="/tracer">Python Code Tracer</Link>
         <Link to="/exceptions">Exception reference</Link>
         <Link to="/file-lab">File laboratory</Link>
@@ -320,12 +334,21 @@ function NotebookIndex() {
     <>
       <h1>Supplementary notebooks</h1>
       <Published />
-      <h2>Supplementary modules</h2>
-      {mine.map((n) => (
-        <section key={n} className="tight">
-          <h3>{label(n)[0].toUpperCase() + label(n).slice(1)}</h3>
-          <Notebooks name={n} />
-        </section>
+      {[
+        ["supplementary/", "Supplementary modules"],
+        ["go-further/", "Go further: from beginner to intermediate"],
+      ].map(([folder, heading]) => (
+        <React.Fragment key={folder}>
+          <h2>{heading}</h2>
+          {mine
+            .filter((n) => n.startsWith(folder))
+            .map((n) => (
+              <section key={n} className="tight">
+                <h3>{label(n)[0].toUpperCase() + label(n).slice(1)}</h3>
+                <Notebooks name={n} />
+              </section>
+            ))}
+        </React.Fragment>
       ))}
       <h2>Exam preparation</h2>
       {examBooks.map(([n, title]) => (
@@ -636,7 +659,15 @@ export default function Exam(props: Props) {
     ) : (
       <>
         <h1>Practice exercises</h1>
-        {["Loops", "Scope and functions", "Exceptions", "Files"].map((g) => (
+        {[
+          "Data types",
+          "Loops",
+          "Data structures",
+          "Scope and functions",
+          "Exceptions",
+          "Files",
+          "Go further",
+        ].map((g) => (
           <section key={g} className="tight">
             <h2>{g}</h2>
             <QuestionList
