@@ -4,6 +4,7 @@ import chapters from "./reader.json";
 import meanings from "./function-notes.json";
 import mapping from "./map.json";
 import sources from "../sources.json";
+import { Logo } from "./Logo";
 import { Original } from "./Original";
 import supplement from "./exam/outline.json";
 import "./book.css";
@@ -425,6 +426,7 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
           to="/"
           aria-label="Ahmed Salama, course home"
         >
+          <Logo />
           Ahmed Salama
         </Link>
         <Link className="book-search" to="/search">

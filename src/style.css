@@ -328,3 +328,20 @@ nav a {
 .original p {
   margin: 0 0 8px;
 }
+.brand,
+.book-shell .book-nav .book-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  width: 34px;
+  height: 21px;
+  flex: none;
+}
+/* Small screens hide the menu icons, but the mark always stays. */
+nav a.brand .logo {
+  display: block;
+  width: 34px;
+  height: 21px;
+}

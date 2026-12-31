@@ -98,10 +98,29 @@ test("the name opens the course home and the footer opens the main site", async 
     await expect(
       page.getByRole("link", { name: "© Ahmed Salama / ahmedsalama.co" }),
     ).toHaveAttribute("href", "https://www.ahmedsalama.co/");
+    await expect(
+      page.locator(".brand .logo, .book-byline .logo"),
+    ).toBeVisible();
     await page.getByRole("link", { name: "Ahmed Salama, course home" }).click();
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator("h1")).toHaveText(
       "Python Fundamentals & Applied Projects",
     );
   }
+});
+test("browser icons are available", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url + "#/dashboard");
+  await expect(page.locator(".brand .logo")).toBeVisible();
+  await page.goto(url);
+  await page.getByLabel("Toggle chapters").click();
+  await expect(page.locator(".book-byline .logo")).toBeVisible();
+  const icons = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+    .evaluateAll((l) => l.map((x) => (x as HTMLLinkElement).href));
+  expect(icons).toHaveLength(3);
+  for (const icon of icons)
+    expect((await page.request.get(icon)).headers()["content-type"]).toContain(
+      "image/",
+    );
 });

@@ -15,6 +15,7 @@ import { syntaxHighlighting } from "@codemirror/language";
 import { classHighlighter } from "@lezer/highlight";
 import { Book } from "./Book";
 import bookChapters from "./reader.json";
+import { Logo } from "./Logo";
 import { Original } from "./Original";
 import { Readiness } from "./exam/Readiness";
 import * as exam from "./exam/store";
@@ -327,6 +328,7 @@ function App() {
       <header>
         <nav className="wrap">
           <Link className="brand" to="/" aria-label="Ahmed Salama, course home">
+            <Logo />
             Ahmed Salama
           </Link>
           {[
