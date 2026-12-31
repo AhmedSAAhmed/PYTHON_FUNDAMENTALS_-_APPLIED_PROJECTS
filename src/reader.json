@@ -1383,9 +1383,9 @@
    "key": "07-07",
    "title": "7.7. Doctest",
    "before": "A small example in a docstring can do two jobs. It shows a reader how to make a call and gives a testing tool a result to check. Change the expected answer inside the docstring, leaving the calculation alone. Read the report to see how the tool distinguishes expected and actual output.",
-   "code": "import doctest\n\ndef fee(n):\n    \"\"\">>> fee(3)\n    6\n    \"\"\"\n    return 2 * n\ndoctest.run_docstring_examples(fee, globals())\nprint(fee(3))",
+   "code": "import doctest\n\ndef fee(n):\n    \"\"\"Return a double fee.\n\n    >>> fee(3)\n    6\n    \"\"\"\n    return 2 * n\ndoctest.run_docstring_examples(fee, globals())\nprint(fee(3))",
    "after": "Doctest checks example output in a docstring. Add a tiny test for a fee calculation.",
-   "output": "**********************************************************************\nLine 1, in NoName\nFailed example:\n    fee(3)\nExpected:\n        6\nGot:\n    6\n6",
+   "output": "6",
    "calls": [
     "fee()",
     "globals()",
@@ -2616,14 +2616,13 @@
   {
    "key": "12-16",
    "title": "12.12.4. Exercise",
-   "before": "Count votes per label. Use inputs [['a', 'b', 'a'], []] and check against [{'b': 1, 'a': 2}, {}].",
-   "code": "def solve(x):\n    return {v: x.count(v) for v in set(x)}\nprint(solve(['a', 'b', 'a']))",
+   "before": "Count votes per label. Use inputs [['a', 'b', 'a'], []] and check against [{'a': 2, 'b': 1}, {}].",
+   "code": "def solve(x):\n    return {v: x.count(v) for v in x}\nprint(solve(['a', 'b', 'a']))",
    "after": "",
-   "output": "{'b': 1, 'a': 2}",
+   "output": "{'a': 2, 'b': 1}",
    "calls": [
     "count()",
     "print()",
-    "set()",
     "solve()"
    ]
   }

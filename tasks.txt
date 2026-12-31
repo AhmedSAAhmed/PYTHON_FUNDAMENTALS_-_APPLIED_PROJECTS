@@ -64,7 +64,7 @@ Map names to lengths|['Ali','Jo'];[]|{k:len(k) for k in x}
 Read nested item price|{'item':{'price':5}};{'item':{'price':0}}|x['item']['price']
 Copy each row independently one level deep|[[1],[2]];[]|[row.copy() for row in x]
 Keep first occurrence order while removing duplicates|[2,1,2];[]|list(dict.fromkeys(x))
-Count votes per label|['a','b','a'];[]|{v:x.count(v) for v in set(x)}
+Count votes per label|['a','b','a'];[]|{v:x.count(v) for v in x}
 Group students by course from name-course pairs|[('A',1),('B',1),('C',2)];[]|{c:[n for n,k in x if k==c] for _,c in x}
 
 Absolute balance difference|(25,30);(7,7)|abs(x[0]-x[1])

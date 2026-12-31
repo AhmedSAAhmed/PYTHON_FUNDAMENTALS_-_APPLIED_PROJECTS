@@ -366,63 +366,69 @@ assert len(set(keys)) == len(keys)
 assert not {q["code"] or q["answer"] for q in exam_questions} & {q["code"] or q["answer"] for q in bank}
 assert [[sum(q["marks"] for q in s["questions"]) for s in e["sections"]] for e in mocks] == [[10, 10, 10, 10, 10], [10, 15, 15, 15, 10, 10], [10, 15, 15, 10, 15, 10, 15, 10]]
 
+def parse_body(lid, body):
+    """Turn lesson text into blocks. Every example is executed here."""
+    blocks, mistake, check = [], "", ["", ""]
+    for part in re.split(r"(^```.*?^```$)", body.strip(), flags=re.M | re.S):
+        fence = re.match(r"```(\w+)(?: in=([^\n]*))?\n(.*)\n```$", part, re.S)
+        if fence:
+            kind, answers, src = fence[1], (fence[2] or "").replace(";", "\n"), fence[3]
+            if kind == "cmd":
+                said = [line.split("> ", 1) for line in src.split("\n")]
+                assert all(len(x) == 2 and x[0] in ("win", "mac", "all", "out") for x in said), (lid, src)
+                blocks.append(dict(t="cmd", win=[t for k, t in said if k in ("win", "all")], mac=[t for k, t in said if k in ("mac", "all")], out="\n".join(t for k, t in said if k == "out")))
+                continue
+            if kind == "pkg":
+                src, shown = src.split("\n--\n")
+                # tests/packages.py runs these with the packages installed.
+                blocks.append(dict(t="code", kind=kind, code=src, output=shown))
+                continue
+            block = dict(t="code", kind=kind, code=src)
+            if answers:
+                block["answers"] = answers
+            if kind == "run":
+                block["output"] = good(src, answers)
+            elif kind == "error":
+                got = execute(src, answers)
+                assert got["error"] and got["error"]["type"] != "Limit", (lid, src, got)
+                block["output"] = (got["output"] + got["error"]["type"] + ": " + got["error"]["message"]).strip()
+            elif kind == "endless":
+                assert execute(src)["error"]["type"] == "Limit", (lid, src)
+                block["output"] = "This program never ends. Press Stop, or wait for the time limit."
+            else:
+                assert kind in ("show", "colab"), kind
+            blocks.append(block)
+            continue
+        for para in filter(None, (p.strip() for p in part.split("\n\n"))):
+            for row in re.split(r"\n(?=[!?=] )", para):
+                if row.startswith("## "):
+                    first, _, rest = row.partition("\n")
+                    blocks.append(dict(t="h", text=first[3:]))
+                    row = rest
+                    if not row:
+                        continue
+                if row.startswith(":::"):
+                    blocks.append(dict(t="widget", name=row[3:].strip()))
+                elif row.startswith("- "):
+                    blocks.append(dict(t="ul", items=[x[2:] for x in row.split("\n")]))
+                elif row.startswith("! "):
+                    mistake = row[2:]
+                elif row.startswith("? "):
+                    check[0] = row[2:]
+                elif row.startswith("= "):
+                    check[1] = row[2:]
+                else:
+                    blocks.append(dict(t="p", text=row.replace("\n", " ")))
+    assert mistake and all(check), lid
+    return blocks, mistake, check
+
+
 lessons = []
 for file in "kegpabcdt":
     for chunk in re.split(r"^=== ", read(f"lessons-{file}.md"), flags=re.M)[1:]:
         head, body = chunk.split("\n", 1)
         lid, title, chapter, delivery, minutes, req, docs, notebook = [x.strip() for x in head.split("|")]
-        blocks, mistake, check = [], "", ["", ""]
-        for part in re.split(r"(^```.*?^```$)", body.strip(), flags=re.M | re.S):
-            fence = re.match(r"```(\w+)(?: in=([^\n]*))?\n(.*)\n```$", part, re.S)
-            if fence:
-                kind, answers, src = fence[1], (fence[2] or "").replace(";", "\n"), fence[3]
-                if kind == "cmd":
-                    said = [line.split("> ", 1) for line in src.split("\n")]
-                    assert all(len(x) == 2 and x[0] in ("win", "mac", "all", "out") for x in said), (lid, src)
-                    blocks.append(dict(t="cmd", win=[t for k, t in said if k in ("win", "all")], mac=[t for k, t in said if k in ("mac", "all")], out="\n".join(t for k, t in said if k == "out")))
-                    continue
-                if kind == "pkg":
-                    src, shown = src.split("\n--\n")
-                    # tests/packages.py runs these with the packages installed.
-                    blocks.append(dict(t="code", kind=kind, code=src, output=shown))
-                    continue
-                block = dict(t="code", kind=kind, code=src)
-                if answers:
-                    block["answers"] = answers
-                if kind == "run":
-                    block["output"] = good(src, answers)
-                elif kind == "error":
-                    got = execute(src, answers)
-                    assert got["error"] and got["error"]["type"] != "Limit", (lid, src, got)
-                    block["output"] = (got["output"] + got["error"]["type"] + ": " + got["error"]["message"]).strip()
-                elif kind == "endless":
-                    assert execute(src)["error"]["type"] == "Limit", (lid, src)
-                    block["output"] = "This program never ends. Press Stop, or wait for the time limit."
-                else:
-                    assert kind in ("show", "colab"), kind
-                blocks.append(block)
-                continue
-            for para in filter(None, (p.strip() for p in part.split("\n\n"))):
-                for row in re.split(r"\n(?=[!?=] )", para):
-                    if row.startswith("## "):
-                        first, _, rest = row.partition("\n")
-                        blocks.append(dict(t="h", text=first[3:]))
-                        row = rest
-                        if not row:
-                            continue
-                    if row.startswith(":::"):
-                        blocks.append(dict(t="widget", name=row[3:].strip()))
-                    elif row.startswith("- "):
-                        blocks.append(dict(t="ul", items=[x[2:] for x in row.split("\n")]))
-                    elif row.startswith("! "):
-                        mistake = row[2:]
-                    elif row.startswith("? "):
-                        check[0] = row[2:]
-                    elif row.startswith("= "):
-                        check[1] = row[2:]
-                    else:
-                        blocks.append(dict(t="p", text=row.replace("\n", " ")))
-        assert mistake and all(check), lid
+        blocks, mistake, check = parse_body(lid, body)
         lessons.append(dict(id=lid, title=title, chapter=int(chapter), delivery=delivery, minutes=int(minutes), req=int(req),
                             reading=[d.strip() if d.strip().startswith("http") else DOCS + d.strip() + ".html" for d in docs.split(",")],
                             notebook=notebook if "/" in notebook else "supplementary/" + notebook,
@@ -622,14 +628,18 @@ def code(text, expected=None):
     return cell
 
 
-def save(path, cells):
+def save(path, cells, script=True):
     for i, c in enumerate(cells):
-        c.id = f"cell-{i}"
+        # Chapter sections keep the ids that the reading map points to.
+        if not c.id.startswith("lab-"):
+            c.id = f"cell-{i}"
     book = new_notebook(cells=cells, metadata=dict(kernelspec=dict(name="python3", language="python", display_name="Python 3"), language_info=dict(name="python")))
     nb.validate(book)
     target = ROOT / "notebooks" / (path + ".ipynb")
     target.parent.mkdir(parents=True, exist_ok=True)
     nb.write(book, target)
+    if not script:
+        return
     text = []
     for c in cells:
         notes = c.cell_type == "markdown" or "colab" in c.metadata.get("tags", [])
@@ -850,6 +860,69 @@ for solution in (False, True):
     cells.append(md(ASSESS))
     save("exam-preparation/" + ("solutions/" if solution else "") + "12_structured_questions", merge(cells))
 
+# Chapter notebooks: the website text, new worked examples and exercises for all 19 chapters.
+reader = json.loads((ROOT / "src/reader.json").read_text(encoding="utf8"))
+places = {m["id"]: m["cell"] for m in json.loads((ROOT / "src/map.json").read_text(encoding="utf8"))}
+drawn = {t["name"]: t["code"] for t in json.loads((ROOT / "src/course.json").read_text(encoding="utf8"))["traces"]}
+chapter_tasks = {n: [] for n in range(1, 20)}
+for number, kind, *fields in lines(read("chapters.txt")):
+    n = int(number)
+    q = question(f"Exercise {n}.{len(chapter_tasks[n]) + 1}", kind, fields)
+    q["level"] = ["Warm-up", "Core", "Core", "Stretch", "Repair"][len(chapter_tasks[n])]
+    chapter_tasks[n].append(q)
+assert [len(t) for t in chapter_tasks.values()] == [5] * 18 + [3]
+used = [q["code"] or q["answer"] for t in chapter_tasks.values() for q in t]
+assert len(set(used)) == 93 and not set(used) & {q["code"] or q["answer"] for q in bank + practice + extra + exam_questions}
+
+
+def chapter_task(q, solution):
+    cells = task_cells(dict(q, difficulty=q["level"], marks=0, minutes=0), solution)
+    cells[0].source = re.sub(r" / 0 marks / about 0 minutes", "", cells[0].source)
+    return cells
+
+
+for chunk in re.split(r"^=== ", read("chapters.md"), flags=re.M)[1:]:
+    head, body = chunk.split("\n", 1)
+    n, title = int(head.split("|")[0]), head.split("|")[1].strip()
+    blocks, mistake, check = parse_body(f"Chapter {n}", body)
+    sections, seeds = reader[n], nb.read(ROOT / f"seeds/chap{n:02}.ipynb", 4).cells
+    for solution in (True, False):
+        top = md(f"# {sections[0]['title']}\n**{BRAND}**\n\n" + ("Full notebook with worked examples and solutions. Use the blank notebook first if you want to practise." if solution
+                 else "Practice notebook. Read each part, then write the code yourself. Compare with the full notebook when you finish.")
+                 + "\n\nSave a copy in Drive before editing. Colab files are temporary. Use invented data only.\n\n## In this notebook\n1. The idea in a nutshell\n2. The chapter, section by section\n3. Exercises" + (" with solutions" if solution else " with automatic checks"))
+        cells = [top] + lesson_cells(dict(title="Before you start", blocks=blocks, mistake=mistake))
+        cells += [md("## Warm-up lab\nPredict the result, run the cell, and then change one value."), code(seeds[1].source), md(seeds[2].source.replace("## ", "**").split("\n")[0] + "**\n\n" + "\n".join(seeds[2].source.split("\n")[1:]) if seeds[2].source.startswith("## ") else seeds[2].source), code("# Write your version here")]
+        if n in (3, 7, 13):
+            name = {3: "Scope", 7: "While loop", 13: "File operations"}[n]
+            cells += [md("### One more to trace: " + name.lower() + "\nWrite down each value before you run it."), code(drawn[name])]
+        cells.append(md("# The chapter, section by section"))
+        for s in sections:
+            task = re.search(r"Exercise$|Debugging$", s["title"])
+            link = f"[Read this section in the original book]({next((m['source'] for m in json.loads((ROOT / 'src/map.json').read_text(encoding='utf8')) if m['id'] == s['key']), 'https://allendowney.github.io/ThinkPython/')})"
+            words = f"## {s['title']}\n{s['before']}"
+            if not s["code"]:
+                cell = md(words + ("\n\n" + s["after"] if s["after"] else "") + "\n\n" + link)
+                cell.id = places.get(s["key"], f"lab-x{s['key']}")
+                cells.append(cell)
+                continue
+            fixed = "/workspace" not in s["output"]
+            goal = f"\n\nIt should print:\n\n{fence(s['output'], 'text')}" if s["output"] and fixed else ""
+            cell = md(words + ("" if solution else ("\n\n**Your turn.** " + s["after"] if s["after"] else "\n\n**Your turn.** Write the code.") + goal) + "\n\n" + link)
+            cell.id = places.get(s["key"], f"lab-x{s['key']}")
+            cells.append(cell)
+            if solution:
+                cells += [code(s["code"], s["output"] if fixed else None)] + ([md("**What happened?** " + s["after"])] if s["after"] else [])
+                if not task:
+                    cells.append(code("# Try your own version here"))
+            else:
+                cells.append(code("# Write your code here"))
+        cells += [md("# Exercises\nThey go from easy to harder. The last one is a program to repair or a small challenge."), code(CHECK)]
+        for q in chapter_tasks[n]:
+            cells += chapter_task(q, solution)
+        cells += [md(f"## Quick check\n{check[0]}" + (f"\n\n**Answer.** {check[1]}" if solution else "\n\nThe answer is in the full notebook.")), md(ASSESS),
+                  md(seeds[-1].source + "\n\nThe explanations, examples and exercises in this notebook were written for the Ahmed Salama course. The section order follows the book.")]
+        save(("" if solution else "blank/") + f"chap{n:02}", merge(cells), script=False)
+
 for s in syllabus:
     assert (ROOT / "notebooks" / (s["notebook"] + ".ipynb")).exists(), s
 
@@ -871,6 +944,6 @@ doc += ["", "Items 35 to 40 count the bank questions of the matching type, so th
         "- Difficulty, timing and wording with real students. An instructor should review these before class.", ""]
 (ROOT / "docs/university-syllabus-coverage.md").write_text("\n".join(doc), encoding="utf8", newline="\n")
 
-print(len(extra), "extra exercises,", len(structured), "structured questions,", sum(len(q["parts"]) for q in structured), "parts,", len(bank), "exam questions,", len(practice), "practice exercises,", len(lessons), "lessons,", len(exam_questions), "mock questions,",
+print(len(used), "chapter exercises,", len(extra), "extra exercises,", len(structured), "structured questions,", sum(len(q["parts"]) for q in structured), "parts,", len(bank), "exam questions,", len(practice), "practice exercises,", len(lessons), "lessons,", len(exam_questions), "mock questions,",
       len(list((ROOT / "notebooks/supplementary").rglob("*.ipynb"))) + len(list((ROOT / "notebooks/exam-preparation").rglob("*.ipynb"))), "notebooks")
 print({d: sum(q["difficulty"] == d for q in bank) for d in LEVELS}, {s["id"]: s["questions"] for s in syllabus})

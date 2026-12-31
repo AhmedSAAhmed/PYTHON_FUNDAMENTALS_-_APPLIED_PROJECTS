@@ -1437,7 +1437,7 @@
   "cell": "lab-33",
   "complete": false,
   "text": "Doctest checks example output in a docstring. Add a tiny test for a fee calculation.",
-  "code": "import doctest\ndef fee(n):\n    \"\"\">>> fee(3)\n    6\n    \"\"\"\n    return 2*n\ndoctest.run_docstring_examples(fee,globals())\nprint(fee(3))"
+  "code": "import doctest\ndef fee(n):\n    \"\"\"Return a double fee.\n\n    >>> fee(3)\n    6\n    \"\"\"\n    return 2*n\ndoctest.run_docstring_examples(fee,globals())\nprint(fee(3))"
  },
  {
   "id": "07-08",
@@ -2672,8 +2672,8 @@
   "notebook": "chap12",
   "cell": "lab-69",
   "complete": false,
-  "text": "Count votes per label. Use inputs [['a', 'b', 'a'], []] and check against [{'b': 1, 'a': 2}, {}].",
-  "code": "def solve(x):\n    return {v:x.count(v) for v in set(x)}\n\nprint(solve(['a', 'b', 'a']))"
+  "text": "Count votes per label. Use inputs [['a', 'b', 'a'], []] and check against [{'a': 2, 'b': 1}, {}].",
+  "code": "def solve(x):\n    return {v:x.count(v) for v in x}\n\nprint(solve(['a', 'b', 'a']))"
  },
  {
   "id": "13-00",
@@ -3789,7 +3789,7 @@
   "cell": "lab-45",
   "complete": false,
   "text": "Define 18.1. Sets in your own words. Give one example and one counterexample.",
-  "code": "def solve(x):\n    return {v:x.count(v) for v in set(x)}\n\nprint(solve(['a', 'b', 'a']))"
+  "code": "def solve(x):\n    return {v:x.count(v) for v in x}\n\nprint(solve(['a', 'b', 'a']))"
  },
  {
   "id": "18-11",

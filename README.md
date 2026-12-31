@@ -22,8 +22,8 @@ The course ships generated content. After editing lesson inputs, seed labs or pr
 
 ```powershell
 python generate.py
-python supplement.py
 python reader.py
+python supplement.py
 python pack.py
 node notices.mjs
 python validate.py
@@ -42,7 +42,7 @@ Use the [nested preview](http://127.0.0.1:4180/PYTHON_FUNDAMENTALS_-_APPLIED_PRO
 
 `supplement.py` builds the supplementary lessons, the 200-question bank, 178 practice exercises, 16 structured questions, three mock papers, 78 notebooks and [the syllabus coverage table](docs/university-syllabus-coverage.md). Edit the text files in `supplement/` and run it again. It executes every example and stops when a stated result is wrong. The generated files are in `src/exam/*.json`, `notebooks/supplementary`, `notebooks/go-further`, `notebooks/toolkit` and `notebooks/exam-preparation`.
 
-`src/exam/harness.py` traces and marks student programs. The website and the build use the same file. Exam answers and results are stored in the browser under a separate key and are included in the progress export. To check part of the notebook collection, pass a pattern, for example `python kernels.py "supplementary/**/*.ipynb"`.
+`src/exam/harness.py` traces and marks student programs. The website and the build use the same file. Exam answers and results are stored in the browser under a separate key and are included in the progress export. Run `supplement.py` last. It rebuilds the 19 chapter notebooks and their blank versions from the book text, `supplement/chapters.md` and `supplement/chapters.txt`. To check part of the notebook collection, pass a pattern, for example `python kernels.py "supplementary/**/*.ipynb"`.
 
 Mock scores are practice scores. Answers are delivered with the website, so do not use these papers for a graded exam.
 

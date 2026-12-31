@@ -1320,13 +1320,13 @@
    "difficulty": "Challenging",
    "minutes": 15,
    "starter": "def solve(x):\n    return None\n\nprint(solve(['a', 'b', 'a']))",
-   "solution": "def solve(x):\n    return {v:x.count(v) for v in set(x)}\n\nprint(solve(['a', 'b', 'a']))",
-   "tests": "assert solve(['a', 'b', 'a']) == {'b': 1, 'a': 2}, \"Check case 1\"\nassert solve([]) == {}, \"Check case 2\"\nprint('Tests passed')",
+   "solution": "def solve(x):\n    return {v:x.count(v) for v in x}\n\nprint(solve(['a', 'b', 'a']))",
+   "tests": "assert solve(['a', 'b', 'a']) == {'a': 2, 'b': 1}, \"Check case 1\"\nassert solve([]) == {}, \"Check case 2\"\nprint('Tests passed')",
    "inputs": "[['a', 'b', 'a'], []]",
-   "outputs": "[{'b': 1, 'a': 2}, {}]",
-   "expected": "{'b': 1, 'a': 2}",
+   "outputs": "[{'a': 2, 'b': 1}, {}]",
+   "expected": "{'a': 2, 'b': 1}",
    "hint": "Start with ['a', 'b', 'a'] (list). The first result should be a dict.",
-   "why": "The loop binds each member in turn. Trace one member before processing the rest. With x = ['a', 'b', 'a'], {v:x.count(v) for v in set(x)} gives {'b': 1, 'a': 2}."
+   "why": "The loop binds each member in turn. Trace one member before processing the rest. With x = ['a', 'b', 'a'], {v:x.count(v) for v in x} gives {'a': 2, 'b': 1}."
   },
   {
    "id": "E065",
