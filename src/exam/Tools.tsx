@@ -1246,6 +1246,19 @@ const widgets: Record<string, () => React.JSX.Element> = {
   queue: () => <Line queue />,
   binary: Binary,
   growth: Growth,
+  "commands-pdf": () => (
+    <p>
+      <a
+        download
+        href={
+          import.meta.env.BASE_URL +
+          "downloads/Ahmed-Salama-terminal-commands.pdf"
+        }
+      >
+        Download the printable command sheet (PDF)
+      </a>
+    </p>
+  ),
 };
 export function Widget({ name }: { name: string }) {
   const Part = widgets[name];

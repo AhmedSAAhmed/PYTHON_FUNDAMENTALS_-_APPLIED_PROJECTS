@@ -17,8 +17,8 @@ for p in Path('notebooks').rglob('*.ipynb'):
     nb.validate(n)
     assert all(not c.get('outputs') and c.get('execution_count') is None for c in n.cells)
     labs[p.relative_to('notebooks').with_suffix('').as_posix()]={c.id for c in n.cells}
-supplement={n for n in labs if n.startswith(("supplementary/","exam-preparation/","go-further/"))}
-assert len(supplement)==70 and sum("/solutions/" in n for n in supplement)==35
+supplement={n for n in labs if n.startswith(("supplementary/","exam-preparation/","go-further/","toolkit/"))}
+assert len(supplement)==78 and sum("/solutions/" in n for n in supplement)==39
 assert all(Path("notebooks",n+".py").exists() for n in supplement)
 assert len(labs)-len(supplement)==48
 for m in mapping:
@@ -42,4 +42,4 @@ for f in Path('public/downloads').glob('*.zip'):
             for main in Path(tmp).rglob('main.py'):
                 subprocess.run([sys.executable,'main.py'],cwd=main.parent,input=b'quit\n',check=True,capture_output=True)
 assert len(list(Path('public/downloads').glob('*.zip')))==19
-print('Validated 327 reading entries, 48 + 70 notebooks, 120 solutions and 19 archives.')
+print('Validated 327 reading entries, 48 + 78 notebooks, 120 solutions and 19 archives.')

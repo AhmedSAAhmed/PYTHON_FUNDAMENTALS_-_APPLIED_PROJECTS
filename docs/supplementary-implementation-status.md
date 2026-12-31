@@ -64,3 +64,5 @@ Tools: Python Code Tracer, loop execution table, loop comparison, namespace diag
 - Data structures, the next step: 4 lessons on stacks, queues, searching and sorting, and Big-O, 16 exercises, 2 notebook pairs.
 - Go further: 10 short lessons from beginner to intermediate, 30 exercises, 10 notebook pairs. The topics were chosen with Fluent Python, 2nd edition, by Luciano Ramalho in mind. The text, examples and exercises are original, and the book is listed as recommended reading.
 - The course now has 57 supplementary lessons, 148 practice exercises and 70 supplementary notebooks.
+- Your Python toolkit: 10 lessons on installing Python, the command line, IDEs, the standard library, pip, virtual environments, useful packages, setup problems, Git and clean code. 30 exercises, 4 notebook pairs and a printable command sheet. The Windows and Git commands were run on Windows 11, and the package examples in a separate environment. The Mac commands follow the official documentation and were not run on a Mac.
+- New totals: 67 supplementary lessons, 178 practice exercises and 78 supplementary notebooks.

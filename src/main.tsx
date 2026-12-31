@@ -1162,6 +1162,7 @@ function Downloads() {
         "workbook.pdf",
         "cheat-sheet.pdf",
         "shortcuts.pdf",
+        "terminal-commands.pdf",
         "debugging-checklist.pdf",
         "revision.pdf",
         "homework.zip",

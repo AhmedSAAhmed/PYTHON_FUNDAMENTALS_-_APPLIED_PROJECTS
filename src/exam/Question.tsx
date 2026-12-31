@@ -252,6 +252,16 @@ export function Practice({
     });
   }
   async function submit() {
+    if (q.kind === "mcq") {
+      const ok = +answer === q.right;
+      finish(
+        ok ? 1 : 0,
+        <p>
+          You chose <code>{q.options![+answer]}</code>.
+        </p>,
+      );
+      return;
+    }
     if (q.kind === "predict") {
       finish(
         tidy(answer) === tidy(q.output!) ? 1 : 0,
@@ -322,6 +332,22 @@ export function Practice({
             onChange={(e) => change(e.target.value)}
           />
         </label>
+      )}
+      {q.kind === "mcq" && (
+        <fieldset disabled={!!result}>
+          <legend className="sr">Choose one answer</legend>
+          {q.options!.map((o, n) => (
+            <label key={o} className="option">
+              <input
+                type="radio"
+                name={q.id}
+                checked={answer === String(n)}
+                onChange={() => change(String(n))}
+              />{" "}
+              {"ABCD"[n]}. {o}
+            </label>
+          ))}
+        </fieldset>
       )}
       {q.kind === "identify" && (
         <div className="flex">

@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useState, type ComponentType } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { Source, Text } from "./Code";
+import { Command, Source, Text } from "./Code";
 import { bank, diagnostic, practice, sets, syllabus } from "./data";
 import lessons from "./lessons.json";
 import { Practice, QuestionList } from "./Question";
@@ -54,6 +54,7 @@ export function Notebooks({ name }: { name: string }) {
   );
 }
 const modules = {
+  K: "Your Python toolkit",
   E: "Python data types",
   G: "Data structures: the next step",
   A: "While loops and loop control",
@@ -64,6 +65,7 @@ const modules = {
   P: "Go further: from beginner to intermediate",
 };
 const groups: Record<string, string> = {
+  K: "Python toolkit",
   E: "Data types",
   G: "Data structures",
   P: "Go further",
@@ -82,6 +84,9 @@ type Block = {
   code?: string;
   output?: string;
   answers?: string;
+  win?: string[];
+  mac?: string[];
+  out?: string;
 };
 function Example({
   b,
@@ -94,6 +99,19 @@ function Example({
 }) {
   const [edit, set] = useState(false);
   if (b.kind === "show") return <pre>{b.code}</pre>;
+  // These need Colab or a computer with the packages installed.
+  if (b.kind === "colab" || b.kind === "pkg")
+    return (
+      <div className="lesson-example">
+        <small>
+          {b.kind === "colab"
+            ? "In a Google Colab cell"
+            : "Python with this package installed"}
+        </small>
+        <pre>{b.code}</pre>
+        {b.output && <pre className="result">{b.output}</pre>}
+      </div>
+    );
   return (
     <div className="lesson-example">
       {edit ? (
@@ -128,6 +146,41 @@ function Example({
     </div>
   );
 }
+/** Readable names for the reading list. */
+function sourceName(u: string) {
+  if (u.startsWith("https://docs.python.org"))
+    return "Python documentation: " + u.split("/").slice(-2).join(" / ");
+  const known: [string, string][] = [
+    [
+      "fluentpython",
+      "Fluent Python, 2nd edition, by Luciano Ramalho (recommended book)",
+    ],
+    ["learn.microsoft", "Microsoft: Windows Terminal"],
+    ["developer.mozilla", "MDN: Command line crash course"],
+    ["missing.csail", "MIT: The Missing Semester (free course)"],
+    [
+      "code.visualstudio.com/docs/python/debugging",
+      "VS Code: Debugging Python",
+    ],
+    ["code.visualstudio", "VS Code: Python tutorial"],
+    ["codelabs.developers", "Google: Getting started with Antigravity IDE"],
+    ["antigravity.google", "Google Antigravity downloads"],
+    ["packaging.python", "Python Packaging User Guide"],
+    ["pip.pypa", "pip: Getting started"],
+    ["pypi.org", "PyPI, the Python Package Index"],
+    ["requests.", "requests documentation"],
+    ["pandas.", "pandas: 10 minutes to pandas"],
+    ["matplotlib.", "matplotlib: Quick start"],
+    ["numpy.", "NumPy: Absolute beginners"],
+    ["openpyxl", "openpyxl documentation"],
+    ["pytest", "pytest: Get started"],
+    ["git-scm", "Pro Git (free book)"],
+    ["docs.github", "GitHub: Hello World"],
+    ["peps.python", "PEP 8: Style guide for Python code"],
+    ["ruff", "Ruff documentation"],
+  ];
+  return known.find(([part]) => u.includes(part))?.[1] || u;
+}
 function LessonPage({ l, Editor, Track }: { l: Lesson } & Props) {
   const list = lessons.lessons,
     i = list.indexOf(l),
@@ -139,7 +192,7 @@ function LessonPage({ l, Editor, Track }: { l: Lesson } & Props) {
     : bank.filter((q) => q.req === l.req);
   // Newer modules tie each exercise to one lesson. Older ones share a topic.
   const same = pool.filter((q) =>
-    "EGP".includes(letter)
+    "KEGP".includes(letter)
       ? q.lesson === "/supplement/" + l.id
       : q.req === l.req,
   );
@@ -185,6 +238,8 @@ function LessonPage({ l, Editor, Track }: { l: Lesson } & Props) {
                 </li>
               ))}
             </ul>
+          ) : b.t === "cmd" ? (
+            <Command key={n} win={b.win!} mac={b.mac!} out={b.out!} />
           ) : b.t === "widget" ? (
             <Widget key={n} name={b.name!} />
           ) : b.t === "code" ? (
@@ -234,12 +289,7 @@ function LessonPage({ l, Editor, Track }: { l: Lesson } & Props) {
         <ul>
           {l.reading.map((u) => (
             <li key={u}>
-              <a href={u}>
-                {u.includes("fluentpython")
-                  ? "Fluent Python, 2nd edition, by Luciano Ramalho (recommended book)"
-                  : "Python documentation: " +
-                    u.split("/").slice(-2).join(" / ")}
-              </a>
+              <a href={u}>{sourceName(u)}</a>
             </li>
           ))}
         </ul>
@@ -335,6 +385,7 @@ function NotebookIndex() {
       <h1>Supplementary notebooks</h1>
       <Published />
       {[
+        ["toolkit/", "Your Python toolkit"],
         ["supplementary/", "Supplementary modules"],
         ["go-further/", "Go further: from beginner to intermediate"],
       ].map(([folder, heading]) => (
@@ -660,6 +711,7 @@ export default function Exam(props: Props) {
       <>
         <h1>Practice exercises</h1>
         {[
+          "Python toolkit",
           "Data types",
           "Loops",
           "Data structures",

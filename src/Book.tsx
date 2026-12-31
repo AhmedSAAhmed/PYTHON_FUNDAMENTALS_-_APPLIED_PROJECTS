@@ -446,6 +446,7 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
         {chapters.slice(1, 20).map(chapterLink)}
         <strong>Supplement</strong>
         {[
+          ["supplement/K-1", "Python toolkit"],
           ["supplement/E-1", "Data types"],
           ["supplement/G-1", "Data structures"],
           ["supplement/P-1", "Go further"],

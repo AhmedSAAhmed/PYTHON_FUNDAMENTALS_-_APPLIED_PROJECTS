@@ -373,7 +373,7 @@ test("file laboratory, exception reference and backup", async ({ page }) => {
 });
 test("notebook index and downloads", async ({ page }) => {
   await page.goto(url + "#/supplement/notebooks");
-  await expect(page.locator("main a[download]")).toHaveCount(105);
+  await expect(page.locator("main a[download]")).toHaveCount(117);
   const links = await page
     .locator("main a[download]")
     .evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href));
@@ -388,7 +388,7 @@ test("notebook index and downloads", async ({ page }) => {
   );
   await expect(
     page.locator('main a[href*="colab.research.google.com"]'),
-  ).toHaveCount(70);
+  ).toHaveCount(78);
 });
 
 type Part = { kind: string; marks: number; output?: string; solution?: string };
@@ -503,7 +503,7 @@ test("data type, structure and go further lessons", async ({ page }) => {
   }
 });
 const added = bank.practice.filter((q) =>
-  /^[DQG]/.test(q.id),
+  /^[DQGT]/.test(q.id),
 ) as unknown as (Question & { output?: string })[];
 for (const group of [0, 1, 2, 3])
   test(
@@ -524,7 +524,15 @@ for (const group of [0, 1, 2, 3])
               files: null,
             }),
           ),
-        [key, Object.fromEntries(mine.map((q) => [q.id, q.answer]))] as const,
+        [
+          key,
+          Object.fromEntries(
+            mine.map((q) => [
+              q.id,
+              q.kind === "mcq" ? String(q.right) : q.answer,
+            ]),
+          ),
+        ] as const,
       );
       await page.reload();
       for (const q of mine) {
@@ -544,3 +552,44 @@ for (const group of [0, 1, 2, 3])
       ).toBeTruthy();
     },
   );
+test("toolkit lessons show commands for Windows first and remember a Mac", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(url + "#/supplement");
+  await expect(page.locator("main h2").first()).toHaveText(
+    "Your Python toolkit",
+  );
+  await page.goto(url + "#/supplement/K-1");
+  const box = page.locator(".command").first();
+  await expect(box).toContainText("PS> python --version");
+  await box.getByRole("button", { name: "Copy" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "python --version",
+  );
+  await box.getByRole("button", { name: "Mac" }).click();
+  await expect(page.locator(".command").nth(1)).toContainText("python3 -c");
+  await page.goto(url + "#/supplement/K-6");
+  await page.reload();
+  await expect(page.locator(".command").first()).toContainText(
+    "source .venv/bin/activate",
+  );
+  await page.goto(url + "#/supplement/K-3");
+  await expect(
+    page.getByRole("link", { name: "antigravity.google/download" }),
+  ).toHaveAttribute("href", "https://antigravity.google/download");
+  await expect(
+    page.locator(".lesson li strong", { hasText: "Antigravity IDE" }),
+  ).toBeVisible();
+  await expect(page.locator(".lesson")).not.toContainText("**");
+  await page.goto(url + "#/supplement/K-2");
+  const pdf = await page
+    .getByText("printable command sheet")
+    .getAttribute("href");
+  expect(
+    (
+      await (await page.request.get(new URL(pdf!, page.url()).href)).body()
+    ).toString("ascii", 0, 4),
+  ).toBe("%PDF");
+});

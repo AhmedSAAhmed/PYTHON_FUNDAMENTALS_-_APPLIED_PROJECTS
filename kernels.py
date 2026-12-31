@@ -14,6 +14,10 @@ import tempfile
 def check(p):
     n = nbformat.read(p, 4)
     nbformat.validate(n)
+    # Colab commands and downloaded packages are checked separately, not in this environment.
+    for c in n.cells:
+        if {"colab", "pkg"} & set(c.metadata.get("tags", [])):
+            c.source = "pass"
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         NotebookClient(n, timeout=60, kernel_name="python3", resources={"metadata": {"path": d}}).execute()
     compared = 0

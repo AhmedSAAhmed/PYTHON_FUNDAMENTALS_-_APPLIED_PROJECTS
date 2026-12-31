@@ -324,15 +324,20 @@ assert not {q["answer"] for q in practice} & {q["answer"] for q in bank}
 
 # Exercises for the data types, data structures and "Go further" lessons.
 extra = []
-AREAS = dict(E=("D", "Data types"), G=("Q", "Data structures"), P=("G", "Go further"))
+AREAS = dict(K=("T", "Python toolkit"), E=("D", "Data types"), G=("Q", "Data structures"), P=("G", "Go further"))
 for row in lines(read("extra.txt")):
     lesson, kind, *fields = row
     prefix, name = AREAS[lesson[0]]
     q = question(f"{prefix}{sum(x['group'] == name for x in extra) + 1:02}", kind, fields)
     level = min(2, max(0, int(q.pop("weight") - 25) // 22))
     q.update(group=name, lesson="/supplement/" + lesson, difficulty=LEVELS[level], minutes=[5, 8, 12][level], marks=[3, 4, 6][level])
+    if kind == "mcq":
+        # The right answer is written first in the source. Rotate it by question number.
+        turn = [2, 0, 3, 1, 1, 3, 0, 2][len(extra) % 8]
+        q["options"] = q["options"][-turn:] + q["options"][:-turn] if turn else q["options"]
+        q["right"] = q["options"].index(q["answer"])
     extra.append(q)
-assert [sum(q["group"] == g for q in extra) for _, g in AREAS.values()] == [12, 16, 30]
+assert [sum(q["group"] == g for q in extra) for _, g in AREAS.values()] == [30, 12, 16, 30]
 seen_code = {q["code"] or q["answer"] for q in bank + practice}
 assert not seen_code & {q["code"] or q["answer"] for q in extra}
 
@@ -362,7 +367,7 @@ assert not {q["code"] or q["answer"] for q in exam_questions} & {q["code"] or q[
 assert [[sum(q["marks"] for q in s["questions"]) for s in e["sections"]] for e in mocks] == [[10, 10, 10, 10, 10], [10, 15, 15, 15, 10, 10], [10, 15, 15, 10, 15, 10, 15, 10]]
 
 lessons = []
-for file in "egpabcdt":
+for file in "kegpabcdt":
     for chunk in re.split(r"^=== ", read(f"lessons-{file}.md"), flags=re.M)[1:]:
         head, body = chunk.split("\n", 1)
         lid, title, chapter, delivery, minutes, req, docs, notebook = [x.strip() for x in head.split("|")]
@@ -371,6 +376,16 @@ for file in "egpabcdt":
             fence = re.match(r"```(\w+)(?: in=([^\n]*))?\n(.*)\n```$", part, re.S)
             if fence:
                 kind, answers, src = fence[1], (fence[2] or "").replace(";", "\n"), fence[3]
+                if kind == "cmd":
+                    said = [line.split("> ", 1) for line in src.split("\n")]
+                    assert all(len(x) == 2 and x[0] in ("win", "mac", "all", "out") for x in said), (lid, src)
+                    blocks.append(dict(t="cmd", win=[t for k, t in said if k in ("win", "all")], mac=[t for k, t in said if k in ("mac", "all")], out="\n".join(t for k, t in said if k == "out")))
+                    continue
+                if kind == "pkg":
+                    src, shown = src.split("\n--\n")
+                    # tests/packages.py runs these with the packages installed.
+                    blocks.append(dict(t="code", kind=kind, code=src, output=shown))
+                    continue
                 block = dict(t="code", kind=kind, code=src)
                 if answers:
                     block["answers"] = answers
@@ -384,7 +399,7 @@ for file in "egpabcdt":
                     assert execute(src)["error"]["type"] == "Limit", (lid, src)
                     block["output"] = "This program never ends. Press Stop, or wait for the time limit."
                 else:
-                    assert kind == "show", kind
+                    assert kind in ("show", "colab"), kind
                 blocks.append(block)
                 continue
             for para in filter(None, (p.strip() for p in part.split("\n\n"))):
@@ -592,7 +607,7 @@ write("src/exam/structured.json", structured)
 write("src/exam/lessons.json", dict(lessons=lessons, reference=reference, modes=modes, types=types, growth=growth, compare=compare, table=dict(code=table_code, rows=table),
                                     legb=legb, builtins=[n for n in dir(builtins) if not n.startswith("_")], scope=dict(code=scope_code, trace=record(scope_code)), flow=flow_code))
 write("src/exam/syllabus.json", syllabus)
-write("src/exam/outline.json", [dict(id=l["id"], title=l["title"], chapter=l["chapter"], session=dict(A="03", B="05", C="06", D="06", T="08", E="01", G="04", P="")[l["id"][0]], delivery=l["delivery"]) for l in lessons])
+write("src/exam/outline.json", [dict(id=l["id"], title=l["title"], chapter=l["chapter"], session=dict(A="03", B="05", C="06", D="06", T="08", E="01", G="04", P="", K="01")[l["id"][0]], delivery=l["delivery"]) for l in lessons])
 
 
 # ---------------------------------------------------------------- notebooks
@@ -617,7 +632,8 @@ def save(path, cells):
     nb.write(book, target)
     text = []
     for c in cells:
-        text.append("\n".join("# " + x if x else "#" for x in c.source.split("\n")) if c.cell_type == "markdown" else "# %%\n" + c.source)
+        notes = c.cell_type == "markdown" or "colab" in c.metadata.get("tags", [])
+        text.append("\n".join("# " + x if x else "#" for x in c.source.split("\n")) if notes else "# %%\n" + c.source)
     script = "\n\n".join(text) + "\n"
     compile(script, path, "exec")
     target.with_suffix(".py").write_text(script, encoding="utf8", newline="\n")
@@ -656,8 +672,15 @@ def lesson_cells(l):
             out.append(md("### " + b["text"]))
         elif b["t"] == "ul":
             out.append(md("\n".join("- " + i for i in b["items"])))
+        elif b["t"] == "cmd":
+            same = b["win"] == b["mac"]
+            out.append(md("In the terminal:\n\n" + fence("\n".join(b["win"]), "text") if same else "\n\n".join(
+                f"{name}:\n\n" + fence("\n".join(b[k]), "text") for k, name in (("win", "Windows"), ("mac", "Mac")) if b[k])))
+            if b["out"]:
+                out.append(md("You should see something like this:\n\n" + fence(b["out"], "text")))
         elif b["t"] == "widget":
-            extra = {"modes": "| Mode | Read | Write | Creates | Existing content | Use |\n|---|---|---|---|---|---|\n" + "\n".join(
+            extra = {"commands-pdf": "A printable list of these commands is on the course website, under Downloads.",
+                "modes": "| Mode | Read | Write | Creates | Existing content | Use |\n|---|---|---|---|---|---|\n" + "\n".join(
                 f"| `{m['mode']}` | {'yes' if m['read'] else 'no'} | {'yes' if m['write'] else 'no'} | {'yes' if m['creates'] else 'no'} | {m['existing']} | {m['use']} |" for m in modes),
                 "loop-table": "| Test | count | Condition | Printed | Updated count |\n|---|---|---|---|---|\n" + "\n".join(
                 f"| {t['pass_']} | {t['value']} | {t['condition']} | {t['printed'] or '-'} | {t['updated'] or '-'} |" for t in table),
@@ -667,6 +690,11 @@ def lesson_cells(l):
                 "growth": "| Items | O(1) | O(log n) | O(n) | O(n²) |\n|---|---|---|---|---|\n" + "\n".join(f"| {g['n']:,} | {g['one']} | {g['log']} | {g['linear']:,} | {g['square']:,} |" for g in growth),
                 "exceptions": "\n\n".join(f"**{r['name']}** - {r['meaning']} {r['cause']}\n\n{fence(r['broken'])}\n`{r['message']}`\n\nCorrected:\n\n{fence(r['fixed'])}\n{r['prevent']}" for r in reference)}
             out.append(md(extra.get(b["name"], "The course website has an interactive version of this step.")))
+        elif b["kind"] in ("colab", "pkg"):
+            src = b["code"].replace('import matplotlib\nmatplotlib.use("Agg")\n', "").replace('print("chart saved")', "plt.show()")
+            cell = new_code_cell(src)
+            cell.metadata["tags"] = [b["kind"]]
+            out.append(cell)
         elif b["kind"] == "run":
             src = b["code"]
             if "answers" in b:
@@ -772,6 +800,12 @@ for l in lessons:
     if l["id"][0] == "P":
         assert len(of(l["id"])) == 3, l["id"]
         both("go-further", l["notebook"].split("/")[1], l["title"], ["Explain the idea in one sentence.", "Use it in a small program.", "Know when a simpler tool is enough."], [l], of(l["id"]))
+for name, title, goals, ids in [
+        ("01_command_line", "Install Python and use the command line", ["Check your Python installation.", "Move between folders and run a program.", "Choose and set up an IDE."], ["K-1", "K-2", "K-3"]),
+        ("02_packages_and_environments", "Packages and virtual environments", ["Use the standard library.", "Install a package safely.", "Keep each project in its own environment.", "Solve common setup problems."], ["K-4", "K-5", "K-6", "K-8"]),
+        ("03_useful_packages", "Six useful packages", ["Get data from the web.", "Work with a table and a chart.", "Read and write Excel files."], ["K-7"]),
+        ("04_git_and_clean_code", "Git and clean code", ["Save versions of a project.", "Write code that others can read."], ["K-9", "K-10"])]:
+    both("toolkit", name, title, goals, [L[i] for i in ids], of(*ids))
 assert sorted({l["notebook"] for l in lessons if l["id"][0] in "EGP"}) == sorted(["supplementary/11_data_types", "supplementary/12_stacks_and_queues", "supplementary/13_searching_and_speed"] + [l["notebook"] for l in lessons if l["id"][0] == "P"])
 exams = [("01_predict_the_output", "Predict the output", "P"), ("02_identify_errors", "Identify errors", "I"), ("03_fix_the_code", "Fix the code", "K"), ("04_complete_the_code", "Complete the code", "C"),
          ("05_write_functions", "Write functions independently", "W"), ("06_programming_problems", "Programming problems", "R"), ("07_oop_practice", "Object-oriented practice", "O"), ("08_files_and_exceptions", "Files and exceptions", "H")]

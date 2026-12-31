@@ -297,6 +297,25 @@ input[type="checkbox"] {
 .lines.write {
   min-height: 260px;
 }
+.command {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-block: 16px;
+  overflow: clip;
+}
+.command .strip {
+  padding: 8px 12px;
+}
+.command .strip .flex {
+  margin-block: 0;
+}
+.command pre {
+  margin: 0;
+}
+.command .number {
+  color: var(--body);
+  user-select: none;
+}
 .chain {
   display: flex;
   flex-wrap: wrap;
