@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import chapters from "../src/reader.json" with { type: "json" };
+import sources from "../sources.json" with { type: "json" };
 const url =
   process.env.TEST_URL ||
   "http://127.0.0.1:4180/PYTHON_FUNDAMENTALS_-_APPLIED_PROJECTS/";
@@ -62,4 +63,27 @@ test("read all chapters and work through both project examples", async ({
   await page.locator(".book-toc").getByText("3.2. Parameters").click();
   await expect(page.locator('[id="03-02"]')).toBeInViewport();
   await page.screenshot({ path: "../layoutSmallbook.png" });
+});
+test("each chapter links the original notebook below the course notebooks", async ({
+  page,
+}) => {
+  await page.goto(url + "#/notebooks");
+  await expect(
+    page.getByRole("heading", { name: "Additional info" }),
+  ).toHaveCount(19);
+  for (const [i, source] of sources.slice(1, 20).entries()) {
+    const id = String(i + 1).padStart(2, "0");
+    for (const route of ["book/", "reading/"]) {
+      await page.goto(url + "#/" + route + id + "-00");
+      const block = page.locator(".original");
+      await expect(block).toHaveCount(1);
+      await expect(
+        block.getByRole("link", { name: "Open the original notebook" }),
+      ).toHaveAttribute("href", source.links![0]);
+      const mine = page.locator("main a[download]").last();
+      expect((await mine.boundingBox())!.y).toBeLessThan(
+        (await block.boundingBox())!.y,
+      );
+    }
+  }
 });

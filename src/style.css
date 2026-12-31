@@ -313,3 +313,15 @@ nav a {
     gap: 8px;
   }
 }
+.original {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  margin-block: 24px;
+}
+.original h4 {
+  color: var(--heading);
+  margin: 0 0 4px;
+}
+.original p {
+  margin: 0 0 8px;
+}

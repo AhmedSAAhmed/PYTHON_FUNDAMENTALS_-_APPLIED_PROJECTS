@@ -4,6 +4,7 @@ import chapters from "./reader.json";
 import meanings from "./function-notes.json";
 import mapping from "./map.json";
 import sources from "../sources.json";
+import { Original } from "./Original";
 import supplement from "./exam/outline.json";
 import "./book.css";
 import { pythonLanguage } from "@codemirror/lang-python";
@@ -593,6 +594,7 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
                   </p>
                   <Notebook name={"chap" + key.slice(0, 2)} />
                   <Notebook name={"blank/chap" + key.slice(0, 2)} />
+                  <Original chapter={idx} />
                 </>
               )}
               {idx >= 20 && (

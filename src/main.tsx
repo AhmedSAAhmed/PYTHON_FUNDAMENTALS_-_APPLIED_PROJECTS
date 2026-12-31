@@ -15,6 +15,7 @@ import { syntaxHighlighting } from "@codemirror/language";
 import { classHighlighter } from "@lezer/highlight";
 import { Book } from "./Book";
 import bookChapters from "./reader.json";
+import { Original } from "./Original";
 import { Readiness } from "./exam/Readiness";
 import * as exam from "./exam/store";
 import outline from "./exam/outline.json";
@@ -773,20 +774,13 @@ function Reading({ id }: { id: string }) {
         {m.chapter > 0 && m.chapter < 20 && (
           <Notebook name={"blank/" + m.notebook} />
         )}
+        <Original chapter={m.chapter} />
         <h3>Sources</h3>
         <p>
           Allen B. Downey, Think Python, 3rd edition. The original text is
           licensed CC BY-NC-SA 4.0.
         </p>
         <a href={m.source}>Read original</a>
-        {page.links?.map(
-          (url, i) =>
-            url && (
-              <p key={url}>
-                <a href={url}>Author’s {i ? "blank" : "worked"} Colab</a>
-              </p>
-            ),
-        )}
       </article>
     </div>
   );
@@ -1432,9 +1426,7 @@ function Screen() {
                 <h3>{s.sec[0][1]}</h3>
                 <Notebook name={"chap" + pad(i + 1)} />
                 <Notebook name={"blank/chap" + pad(i + 1)} />
-                <Link to={"/reading/" + pad(i + 1) + "-00"}>
-                  Allen B. Downey’s editions
-                </Link>
+                <Original chapter={i + 1} />
               </section>
             ))}
           </>
