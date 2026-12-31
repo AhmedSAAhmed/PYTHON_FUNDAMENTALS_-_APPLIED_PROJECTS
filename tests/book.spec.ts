@@ -89,3 +89,19 @@ test("each chapter recommends the companion book below the course notebooks", as
     }
   }
 });
+test("the name opens the course home and the footer opens the main site", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 850 });
+  for (const route of ["book/07-00", "dashboard", "exam-preparation"]) {
+    await page.goto(url + "#/" + route);
+    await expect(
+      page.getByRole("link", { name: "© Ahmed Salama / ahmedsalama.co" }),
+    ).toHaveAttribute("href", "https://www.ahmedsalama.co/");
+    await page.getByRole("link", { name: "Ahmed Salama, course home" }).click();
+    await expect(page).toHaveURL(/#\/$/);
+    await expect(page.locator("h1")).toHaveText(
+      "Python Fundamentals & Applied Projects",
+    );
+  }
+});

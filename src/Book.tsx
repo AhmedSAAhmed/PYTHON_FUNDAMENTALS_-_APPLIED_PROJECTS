@@ -420,9 +420,13 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
         >
           <Glyph icon="close" />
         </button>
-        <a className="book-byline" href="https://www.ahmedsalama.co/">
+        <Link
+          className="book-byline"
+          to="/"
+          aria-label="Ahmed Salama, course home"
+        >
           Ahmed Salama
-        </a>
+        </Link>
         <Link className="book-search" to="/search">
           <Glyph icon="search" />
           Search this book<kbd>Ctrl K</kbd>
@@ -650,7 +654,10 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
             )}
           </div>
           <div className="book-end">
-            © Ahmed Salama <Link to="/book/sources">Sources and notebooks</Link>
+            <a href="https://www.ahmedsalama.co/">
+              © Ahmed Salama / ahmedsalama.co
+            </a>{" "}
+            <Link to="/book/sources">Sources and notebooks</Link>
           </div>
         </main>
       </div>

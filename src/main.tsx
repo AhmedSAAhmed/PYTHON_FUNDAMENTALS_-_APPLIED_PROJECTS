@@ -326,9 +326,9 @@ function App() {
     <>
       <header>
         <nav className="wrap">
-          <a className="brand" href={site}>
+          <Link className="brand" to="/" aria-label="Ahmed Salama, course home">
             Ahmed Salama
-          </a>
+          </Link>
           {[
             "Playground",
             "Projects",
@@ -355,7 +355,7 @@ function App() {
         </main>
         <footer>
           <Menu />
-          <a href={site}>© Ahmed Salama</a>
+          <a href={site}>© Ahmed Salama / ahmedsalama.co</a>
           <Link to="/">Open the book</Link>
           <Link to="/dashboard">Dashboard</Link>
         </footer>
