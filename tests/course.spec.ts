@@ -40,7 +40,6 @@ test("course routes, layouts and persistence", async ({ page }) => {
   await page.getByRole("searchbox").fill("ValueError");
   await expect(page.locator("main .row").first()).toBeVisible();
   for (const route of [
-    "curriculum",
     "homework",
     "projects",
     "projects/1",
@@ -65,6 +64,11 @@ test("course routes, layouts and persistence", async ({ page }) => {
     await expect(page.locator("main h1")).toBeVisible();
     await page.waitForTimeout(110);
   }
+  await page.goto(url + "#/curriculum");
+  await expect(page).toHaveURL(/#\/dashboard$/);
+  await expect(page.getByRole("link", { name: /curriculum/i })).toHaveCount(0);
+  await page.goto(url + "#/downloads");
+  await expect(page.locator("main a[download]").first()).toBeVisible();
   for (const href of await page
     .locator("main a[download]")
     .evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href))) {

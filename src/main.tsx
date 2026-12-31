@@ -286,8 +286,8 @@ function Home() {
             <Link className="button primary" to={data.last || "/sessions/01"}>
               {data.last ? "Continue learning" : "Start Session 1"}
             </Link>
-            <Link className="button" to="/curriculum">
-              Explore the curriculum
+            <Link className="button" to="/">
+              Read the book
             </Link>
           </div>
         </div>
@@ -329,7 +329,6 @@ function App() {
             Ahmed Salama
           </a>
           {[
-            "Curriculum",
             "Playground",
             "Projects",
             "Exam Preparation",
@@ -390,7 +389,6 @@ const { lessons, tasks, bugs, traces, optional } = course satisfies {
 } & typeof course;
 const pad = (x: number) => String(x).padStart(2, "0");
 const tools = [
-  "Curriculum",
   "Exercises",
   "Homework",
   "Assessments",
@@ -1254,6 +1252,8 @@ function Screen() {
       </>
     );
   if (r === "sessions" && l) return <Lesson l={l} />;
+  // The former Curriculum page. Old links and bookmarks open the dashboard.
+  if (r === "curriculum") return <Navigate replace to="/dashboard" />;
   if (pathname === "/reading") return <Navigate replace to="/reading/00-00" />;
   if (r === "reading") return <Reading id={id} />;
   if (r === "exercises" && t) return <Exercise t={t} />;
@@ -1265,25 +1265,6 @@ function Screen() {
     );
   function content() {
     switch (r) {
-      case "curriculum":
-        return (
-          <>
-            <Timeline />
-            <h2>University supplement</h2>
-            <p>
-              Lessons on loop control, scope, exceptions, files and testing,
-              with 90 more exercises.
-            </p>
-            <p className="flex">
-              <Link to="/supplement">Supplementary lessons</Link>
-              <Link to="/exam-preparation/syllabus">Syllabus checklist</Link>
-              <Link to="/exam-preparation">Exam Preparation</Link>
-              <Link to="/tracer">Python Code Tracer</Link>
-            </p>
-            <h2>Study tools</h2>
-            <Menu />
-          </>
-        );
       case "playground":
         return (
           <>

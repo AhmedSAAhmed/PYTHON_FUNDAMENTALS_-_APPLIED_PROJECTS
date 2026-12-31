@@ -460,7 +460,6 @@ export function Book({ Editor, Notebook, Track, light, toggle, last }: Tools) {
         <strong>Course tools</strong>
         {[
           "Dashboard",
-          "Curriculum",
           "Playground",
           "Exercises",
           "Notebooks",
