@@ -318,22 +318,101 @@ function Published() {
     </p>
   );
 }
+/** Suggested order. Each step names the modules that belong to it. */
+const guide = [
+  {
+    when: "Start here",
+    advice:
+      "Before Session 1. Install Python, learn eight commands and set up your editor. Lessons 1 to 3 are enough to begin.",
+    parts: ["K"],
+  },
+  {
+    when: "With the course",
+    advice:
+      "After the matching session. Each group turns a short introduction into full practice.",
+    parts: ["A", "B", "C", "D"],
+  },
+  {
+    when: "Before an exam",
+    advice:
+      "When you revise. Bring the types together and practise tracing, then open Exam Preparation.",
+    parts: ["E", "T"],
+  },
+  {
+    when: "After the course",
+    advice:
+      "When the basics feel easy. These lessons take you from beginner to intermediate.",
+    parts: ["G", "P"],
+  },
+] as const;
+const follows: Record<string, string> = {
+  A: "after Session 3",
+  B: "after Session 5",
+  C: "after Session 6",
+  D: "after Session 6",
+};
 function Supplement({ done }: { done: string[] }) {
+  const inModule = (k: string) => lessons.lessons.filter((l) => l.id[0] === k);
+  const finished = (k: string) =>
+    inModule(k).filter((l) => done.includes("/supplement/" + l.id)).length;
+  const next = guide
+    .flatMap((g) => g.parts.flatMap((k) => inModule(k)))
+    .find((l) => !done.includes("/supplement/" + l.id));
   return (
     <>
       <h1>Supplementary lessons</h1>
       <p>
-        These lessons extend the book with data types, data structures and the
-        topics a university Python course expects. In class, the instructor
-        covers the essential lessons inside the existing eight sessions. The
-        rest is for guided practice, homework and exam preparation.
+        The book and the eight sessions are the main course. These lessons add
+        to it. You do not need all of them, and you do not need them all now.
       </p>
-      {Object.entries(modules).map(([k, name]) => (
-        <section key={k}>
-          <h2>{name}</h2>
-          {lessons.lessons
-            .filter((l) => l.id[0] === k)
-            .map((l) => (
+      <section className="tight" aria-label="Where do I start?">
+        <h2>Where do I start?</h2>
+        <ol className="guide">
+          {guide.map((g) => (
+            <li key={g.when}>
+              <strong>{g.when}</strong>
+              <p>{g.advice}</p>
+              <div className="flex">
+                {g.parts.map((k) => (
+                  <button
+                    key={k}
+                    onClick={() => {
+                      const target = document.getElementById("module-" + k);
+                      target?.scrollIntoView();
+                      target?.focus({ preventScroll: true });
+                    }}
+                  >
+                    {modules[k]}
+                    {follows[k] && <small> {follows[k]}</small>}
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+        {next && (
+          <p>
+            <Link className="button primary" to={"/supplement/" + next.id}>
+              {done.some((d) => d.startsWith("/supplement/"))
+                ? "Continue: "
+                : "Start: "}
+              {next.title}
+            </Link>
+          </p>
+        )}
+      </section>
+      {guide.flatMap((g) =>
+        g.parts.map((k) => (
+          <section key={k}>
+            <h2 id={"module-" + k} tabIndex={-1}>
+              {modules[k]}
+            </h2>
+            <p>
+              <strong>{g.when}</strong>
+              {follows[k] && ", " + follows[k]}. {finished(k)} of{" "}
+              {inModule(k).length} lessons completed.
+            </p>
+            {inModule(k).map((l) => (
               <div className="row" key={l.id}>
                 <Link to={"/supplement/" + l.id}>
                   {l.id.replace("-", ".")} {l.title}
@@ -344,9 +423,11 @@ function Supplement({ done }: { done: string[] }) {
                 </small>
               </div>
             ))}
-        </section>
-      ))}
+          </section>
+        )),
+      )}
       <p className="flex">
+        <Link to="/exam-preparation">Exam Preparation</Link>
         <Link to="/practice">{practice.length} practice exercises</Link>
         <Link to="/tracer">Python Code Tracer</Link>
         <Link to="/exceptions">Exception reference</Link>

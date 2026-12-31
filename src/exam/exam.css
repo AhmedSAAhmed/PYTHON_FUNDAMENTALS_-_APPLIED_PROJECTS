@@ -297,6 +297,42 @@ input[type="checkbox"] {
 .lines.write {
   min-height: 260px;
 }
+.guide {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.guide li {
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px 20px;
+}
+.guide strong {
+  font-size: 19px;
+}
+.guide p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+.guide button {
+  border-radius: var(--radius);
+  text-align: left;
+  display: block;
+  width: 100%;
+}
+.guide button small {
+  display: block;
+}
+.guide .flex {
+  gap: 8px;
+}
+.exam-area [id^="module-"] {
+  scroll-margin-top: 16px;
+}
 .command {
   border: 1px solid var(--border);
   border-radius: var(--radius);

@@ -558,9 +558,6 @@ test("toolkit lessons show commands for Windows first and remember a Mac", async
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(url + "#/supplement");
-  await expect(page.locator("main h2").first()).toHaveText(
-    "Your Python toolkit",
-  );
   await page.goto(url + "#/supplement/K-1");
   const box = page.locator(".command").first();
   await expect(box).toContainText("PS> python --version");
@@ -592,4 +589,32 @@ test("toolkit lessons show commands for Windows first and remember a Mac", async
       await (await page.request.get(new URL(pdf!, page.url()).href)).body()
     ).toString("ascii", 0, 4),
   ).toBe("%PDF");
+});
+test("the supplement guide leads through every module", async ({ page }) => {
+  await page.goto(url + "#/supplement");
+  await expect(page.locator(".guide li > strong")).toHaveText([
+    "Start here",
+    "With the course",
+    "Before an exam",
+    "After the course",
+  ]);
+  await expect(page.locator(".guide button")).toHaveCount(9);
+  await expect(page.locator("main .row")).toHaveCount(lessons.lessons.length);
+  await page
+    .locator(".guide")
+    .getByRole("button", { name: "Data structures" })
+    .click();
+  await expect(page.locator("#module-G")).toBeInViewport();
+  await page
+    .getByRole("link", { name: "Start: Installing Python properly" })
+    .click();
+  await expect(page.locator("main h1")).toHaveText(
+    "Installing Python properly",
+  );
+  await page.getByText("Mark complete").click();
+  await page.goto(url + "#/supplement");
+  await expect(
+    page.getByRole("link", { name: "Continue: The command line" }),
+  ).toBeVisible();
+  await expect(page.getByText("1 of 10 lessons completed")).toBeVisible();
 });
