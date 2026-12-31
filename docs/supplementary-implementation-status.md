@@ -68,3 +68,4 @@ Tools: Python Code Tracer, loop execution table, loop comparison, namespace diag
 - New totals: 67 supplementary lessons, 178 practice exercises and 78 supplementary notebooks.
 - The 19 chapter notebooks were expanded from about 500 to about 1,900 words each (chapter 19 is shorter). They now hold the book text from the website, a plain-language opening, new worked examples and 93 new exercises. Each has a full version with solutions and a blank version with automatic checks. A comparison with the notebooks of Think Python found no shared run of eight words.
 - Two older faults were corrected: the doctest example in section 7.7, and the unstable output order of exercise E064.
+- The course is published at https://python.ahmedsalama.co/. The site retries interrupted downloads and then shows a reload button. The README is now a short introduction, and the technical notes are in development.md.

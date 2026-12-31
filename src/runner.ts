@@ -1,4 +1,5 @@
 // Ahmed Salama | Each run owns an opaque frame and a disposable worker.
+import { retry } from "./Recover";
 const worker = async function (event: MessageEvent) {
   const { files, code, queue } = event.data;
   const scope: any = self;
@@ -80,11 +81,14 @@ w.postMessage(e.data)}</script>`;
           "python_stdlib.zip",
           "pyodide-lock.json",
         ].map(async (file) => {
-          const r = await fetch(import.meta.env.BASE_URL + "runtime/" + file, {
-            credentials: "omit",
+          return retry(async () => {
+            const r = await fetch(
+              import.meta.env.BASE_URL + "runtime/" + file,
+              { credentials: "omit" },
+            );
+            if (!r.ok) throw Error("Cannot load " + file);
+            return [file, await r.arrayBuffer()];
           });
-          if (!r.ok) throw Error("Cannot load " + file);
-          return [file, await r.arrayBuffer()];
         }),
       ).then(Object.fromEntries);
       const files = await assets;
@@ -99,7 +103,10 @@ w.postMessage(e.data)}</script>`;
       );
     } catch (e) {
       assets = undefined;
-      write(String(e));
+      write(
+        "Python could not be downloaded. Check your connection and run the code again. " +
+          String(e),
+      );
       stop();
     }
   };

@@ -351,3 +351,8 @@ nav a.brand .logo {
     justify-content: flex-start;
   }
 }
+.reload {
+  max-width: 60ch;
+  margin: 10vh auto;
+  padding: 24px;
+}

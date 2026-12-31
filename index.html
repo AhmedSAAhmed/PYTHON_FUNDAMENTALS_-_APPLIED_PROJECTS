@@ -1,1 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python Fundamentals &amp; Applied Projects | Ahmed Salama</title><link rel="canonical" href="COURSE_URL"><meta property="og:image" content="COURSE_URLpreview.png"><meta name="description" content="Learn Python with Ahmed Salama through eight sessions and two working command-line projects."><link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%icon-48.png"><link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%logo.svg"><link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png"></head><body><div id="root"><h1>Python Fundamentals &amp; Applied Projects</h1><p>Ahmed Salama’s course requires JavaScript for interactive lessons. <a href="%BASE_URL%downloads/Ahmed-Salama-workbook.pdf">Download the workbook</a></p></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python Fundamentals &amp; Applied Projects | Ahmed Salama</title><link rel="canonical" href="COURSE_URL"><meta property="og:image" content="COURSE_URLpreview.png"><meta name="description" content="Learn Python with Ahmed Salama through eight sessions and two working command-line projects."><link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%icon-48.png"><link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%logo.svg"><link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png"><script>
+// Runs before the course. If its files are interrupted, try again and then offer a way out.
+addEventListener("error", function (e) {
+  var t = e.target, key = "ahmed-salama.python.reloads";
+  if (!t || !t.tagName) return;
+  if (t.tagName === "LINK" && t.rel === "stylesheet") {
+    var n = +(t.dataset.tries || 0) + 1;
+    if (n > 4) return;
+    setTimeout(function () {
+      var next = t.cloneNode();
+      next.dataset.tries = n;
+      t.replaceWith(next);
+    }, 400 * n);
+  }
+  if (t.tagName === "SCRIPT" && t.type === "module") {
+    var count = 9;
+    try {
+      count = +(sessionStorage.getItem(key) || 0) + 1;
+      sessionStorage.setItem(key, count);
+    } catch (x) {}
+    if (count <= 2) return setTimeout(function () { location.reload(); }, 600 * count);
+    try { sessionStorage.removeItem(key); } catch (x) {}
+    document.getElementById("root").innerHTML =
+      '<div role="alert" class="reload"><h1>The course did not load completely</h1><p>The connection was probably interrupted. Your progress is saved in this browser.</p><button class="primary" onclick="location.reload()">Reload the page</button></div>';
+  }
+}, true);
+</script></head><body><div id="root"><h1>Python Fundamentals &amp; Applied Projects</h1><p>Loading the course…</p><noscript><p>Ahmed Salama’s course needs JavaScript for its interactive lessons. <a href="%BASE_URL%downloads/Ahmed-Salama-workbook.pdf">Download the workbook</a></p></noscript></div><script type="module" src="/src/main.tsx"></script></body></html>

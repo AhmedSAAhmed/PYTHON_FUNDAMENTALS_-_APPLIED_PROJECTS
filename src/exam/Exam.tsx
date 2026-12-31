@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useState, type ComponentType } from "react";
 import { Link, Navigate } from "react-router-dom";
+import { retry } from "../Recover";
 import { Command, Source, Text } from "./Code";
 import { bank, diagnostic, practice, sets, syllabus } from "./data";
 import lessons from "./lessons.json";
@@ -10,9 +11,9 @@ import { Exceptions, FileLab, Tracer, Widget } from "./Tools";
 import "./exam.css";
 
 const MockExam = lazy(() =>
-  import("./Mock").then((m) => ({ default: m.MockExam })),
+  retry(() => import("./Mock")).then((m) => ({ default: m.MockExam })),
 );
-const Structured = lazy(() => import("./Structured"));
+const Structured = lazy(() => retry(() => import("./Structured")));
 export type Props = {
   path: string;
   done: string[];
@@ -312,8 +313,8 @@ function Published() {
   return (
     <p>
       <small>
-        Colab links work once the course repository is published. Until then,
-        download the notebook and upload it in Colab.
+        In Colab, choose File → Save a copy in Drive to keep your work. A Google
+        account is needed.
       </small>
     </p>
   );

@@ -112,3 +112,51 @@ test("isolated Python and termination", async ({ page }) => {
   await page.reload();
   await expect(page.locator(".cm-content")).toContainText("import js");
 });
+test("interrupted downloads are retried, then offer a reload", async ({
+  page,
+}) => {
+  // One dropped stylesheet and one dropped lesson file must repair themselves.
+  let css = 0,
+    part = 0,
+    python = 0;
+  await page.route(/assets\/index-.*\.css/, (r) =>
+    css++ ? r.continue() : r.abort("connectionreset"),
+  );
+  await page.route(/assets\/Exam-.*\.js/, (r) =>
+    part++ ? r.continue() : r.abort("connectionreset"),
+  );
+  await page.route(/runtime\/python_stdlib\.zip/, (r) =>
+    python++ ? r.continue() : r.abort("connectionreset"),
+  );
+  await page.goto(url + "#/practice/L01");
+  await expect(page.locator("main h1")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator(".wrap").first()).toHaveCSS("max-width", "1440px");
+  expect(css).toBeGreaterThan(1);
+  await page.goto(url + "#/playground");
+  await page.getByText("Run code").click();
+  await expect(page.locator(".output pre")).toContainText("Balance: AED 445", {
+    timeout: 35000,
+  });
+  expect(python).toBeGreaterThan(1);
+});
+test("a lost lesson or course file shows a reload button that works", async ({
+  page,
+}) => {
+  await page.route(/assets\/Exam-.*\.js/, (r) => r.abort("connectionreset"));
+  await page.goto(url + "#/supplement");
+  await expect(page.getByText("This page did not load completely")).toBeVisible(
+    { timeout: 20000 },
+  );
+  await expect(page.locator("header")).toBeVisible();
+  await page.unroute(/assets\/Exam-.*\.js/);
+  await page.getByText("Reload the page").click();
+  await expect(page.locator("main h1")).toHaveText("Supplementary lessons");
+  await page.route(/assets\/index-.*\.js/, (r) => r.abort("connectionreset"));
+  await page.reload();
+  await expect(
+    page.getByText("The course did not load completely"),
+  ).toBeVisible({ timeout: 20000 });
+  await page.unroute(/assets\/index-.*\.js/);
+  await page.getByText("Reload the page").click();
+  await expect(page.locator("main h1")).toHaveText("Supplementary lessons");
+});

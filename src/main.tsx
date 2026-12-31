@@ -15,12 +15,13 @@ import { syntaxHighlighting } from "@codemirror/language";
 import { classHighlighter } from "@lezer/highlight";
 import { Book } from "./Book";
 import bookChapters from "./reader.json";
+import { Recover, retry } from "./Recover";
 import { Logo } from "./Logo";
 import { Original } from "./Original";
 import { Readiness } from "./exam/Readiness";
 import * as exam from "./exam/store";
 import outline from "./exam/outline.json";
-const Exam = React.lazy(() => import("./exam/Exam"));
+const Exam = React.lazy(() => retry(() => import("./exam/Exam")));
 const examAreas = [
   "exam-preparation",
   "supplement",
@@ -366,9 +367,15 @@ function App() {
     </>
   );
 }
+// The course has started, so the next interruption may retry again.
+try {
+  sessionStorage.removeItem("ahmed-salama.python.reloads");
+} catch {}
 createRoot(document.getElementById("root")!).render(
   <HashRouter>
-    <App />
+    <Recover>
+      <App />
+    </Recover>
   </HashRouter>,
 );
 
@@ -430,11 +437,10 @@ function Notebook({ name }: { name: string }) {
 function ColabInfo() {
   return (
     <p>
-      Ahmed Salama labs use temporary Colab storage. Choose File → Save a copy
-      in Drive. Until the repository is published, download the .ipynb and use
-      File → Upload notebook in{" "}
-      <a href="https://colab.research.google.com/">Colab</a>. Export files
-      before closing.
+      Open in Colab starts the notebook in your browser, with nothing to
+      install. Sign in with a Google account, then choose File → Save a copy in
+      Drive to keep your work. Files you create in Colab are temporary, so
+      download them before you close it.
     </p>
   );
 }
@@ -1106,7 +1112,11 @@ function Search() {
   const [extra, add] = useState<string[][]>([]);
   useEffect(() => {
     let live = true;
-    import("./exam/search").then((m) => live && add(m.rows));
+    // Search still covers the book if the extra rows cannot be loaded.
+    retry(() => import("./exam/search")).then(
+      (m) => live && add(m.rows),
+      () => {},
+    );
     return () => {
       live = false;
     };
@@ -1257,9 +1267,16 @@ function Screen() {
   if (r === "exercises" && t) return <Exercise t={t} />;
   if (examAreas.includes(r))
     return (
-      <React.Suspense fallback={<p role="status">Loading…</p>}>
-        <Exam path={pathname} done={data.done} Editor={Editor} Track={Track} />
-      </React.Suspense>
+      <Recover key={pathname}>
+        <React.Suspense fallback={<p role="status">Loading…</p>}>
+          <Exam
+            path={pathname}
+            done={data.done}
+            Editor={Editor}
+            Track={Track}
+          />
+        </React.Suspense>
+      </Recover>
     );
   function content() {
     switch (r) {

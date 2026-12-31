@@ -62,6 +62,5 @@ Every requirement has a lesson, an interactive example, a practice task, an asse
 
 ## Not yet verified
 
-- Google Colab links. The repository has no published branch, so these addresses cannot be opened yet.
-- The hosted GitHub Pages site and the GitHub Actions run.
+- Running the notebooks inside Google Colab. The files are public and the links respond.
 - Difficulty, timing and wording with real students. An instructor should review these before class.
