@@ -1,0 +1,25 @@
+:root {
+  --canvas: #03070b;
+  --surface: #070f17;
+  --border: #264056;
+  --heading: #ebf1f4;
+  --body: #bac6cd;
+  --accent: #68cbfb;
+  --on-accent: #020a15;
+  --space: 8px;
+  --radius: 4px;
+  --sans: Geologica, Arial, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --clear: transparent;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --canvas: #f8fbfd;
+  --surface: #fdfefe;
+  --border: #92a9bb;
+  --heading: #071929;
+  --body: #283f50;
+  --accent: #006494;
+  --on-accent: #fdfefe;
+  color-scheme: light;
+}

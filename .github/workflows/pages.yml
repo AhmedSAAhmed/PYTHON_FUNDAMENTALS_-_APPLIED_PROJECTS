@@ -1,0 +1,57 @@
+name: Ahmed Salama course
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - run: npm run lint
+      - run: npm test
+      - run: node tests/contrast.mjs
+      - run: python tests/cli.py
+      - run: python tests/snippets.py
+      - run: python tests/harness.py
+      - run: npm run validate
+      - run: python kernels.py
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4180 &
+          curl --retry 30 --retry-delay 1 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:4180/PYTHON_FUNDAMENTALS_-_APPLIED_PROJECTS/
+          npx playwright test
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy course
+        id: publish
+        uses: actions/deploy-pages@v4

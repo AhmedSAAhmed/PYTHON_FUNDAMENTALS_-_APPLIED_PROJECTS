@@ -1,0 +1,61 @@
+6|Print the subtotal|print(12+8@| |)|A call needs a closing parenthesis before the statement ends.
+8|Print the accepted label|if 4>1:~@print('accepted')||    |Indent the suite so the parser can associate it with the condition.
+21|Define a constant fee|def fee()@~    return 7~print(fee())||:|The colon introduces a function body.
+8|Compare a PIN|pin=42~if pin @ 42: print('ok')|=|==|Assignment cannot replace an equality comparison here.
+7|Parse a fractional distance|print(@('3.25'))|int|float|The decimal point requires a real-valued parser.
+13|Print all floors one through four|for n in range(1,@): print(n)|4|5|The upper bound is excluded, so include a stop one above the last floor.
+10|Terminate a countdown at zero|n=2~while n>0:~    @~print(n)|n+=1|n-=1|Increasing a positive counter cannot reach a nonpositive guard. Trace two iterations on paper.
+18|Read the final seat|seats=['L','R']~print(seats[@])|2|-1|Two entries occupy positions zero and one. A negative index selects the tail.
+17|Return zero for an unknown product|stock={}~print(@)|stock['Z']|stock.get('Z',0)|Bracket lookup raises for missing keys. A fallback expresses the empty-stock rule.
+22|Multiply two dimensions|def area(w,h): return w*h~print(area(3@))||,4|The height parameter needs a value of four in this example.
+23|Double then add one|def twice(n):~    @~print(twice(4)+1)|n*2|return n*2|A discarded expression leaves the caller with None.
+24|Increase a shared total|total=1~def add():~    @~    total+=2~add()~print(total)|pass|global total|Augmented assignment reads a local before binding it unless the module binding is declared.
+25|End recursive descent|def depth(n):~    @~    return 1+depth(n-1)~print(depth(4))|pass|if n==0: return 0|Decreasing alone is insufficient. A base case must return before the next call.
+34|Call an instance method|class Bell:~    def ring(@): return 'ding'~print(Bell().ring())||self|A bound call supplies its instance as the first argument.
+33|Initialize the code attribute|class Tag:~    def @(self,key): self.key=key~print(Tag('Q').key)|_init_|__init__|Both sides of the initializer name need double underscores.
+26|Create a fresh report|with open('new.txt','@') as f:~    print(f.write('end'))|r|w|Reading a nonexistent file fails. Write mode creates the file for this fresh export.
+28|Recover from zero division|try: print(3/0)~except @: print('empty')|ValueError|ZeroDivisionError|The selected handler must match the raised arithmetic exception.
+14|Keep a queue after adding a ticket|q=[2]~@~print(len(q))|q=q.append(3)|q.append(3)|Append mutates its receiver and returns None. Preserve the list binding.
+15|Make a one-member tuple|t=('tea'@)~print(type(t).__name__)||,|A comma constructs the tuple. Parentheses alone only group the string.
+16|Add a unique user|users=@~users.add('Jo')~print(len(users))|{}|set()|Empty braces produce a dictionary which has no add method.
+3|Reject a code outside A and B|code='C'~print(code=='A' or @)|'B'|code=='B'|A nonempty string is truthy. Repeat the comparison or use membership.
+5|Save uppercase text|s='desk'~@~print(s)|s.upper()|s=s.upper()|The transformed text is a new object, so bind it.
+2|Calculate precise unit cost|print(11@4)|//|/|Floor division loses the fractional dirhams needed for a quote.
+9|Count all votes|n=0~for vote in 'aba':~    @~print(n)|n=+1|n+=1|An assignment to positive one resets the counter instead of accumulating.
+11|Count six desks in two rows|total=0~for row in range(2):~    for col in range(@): total+=1~print(total)|row|3|The column count is fixed at three. Using the row index produces a triangle.
+12|Skip negative charges only|for n in [1,-2,4]:~    if n<0: @~    print(n)|break|continue|A negative entry should skip a single iteration without discarding later sales.
+19|Collect even squares|print([i*i for i in range(5) if @])|i%2|i%2==0|A nonzero remainder selects odd values. Compare explicitly with zero.
+20|Preserve a backup list|a=[3]~b=@~b.clear()~print(a)|a|a.copy()|One assignment aliases the same list, so clearing one clears both.
+30|Check a negative balance|left=-4~assert @~print('over')|left>0|left<0|The assertion must describe the expected negative sign.
+29|Read a numeric label|units=6~print('Stock '+@)|units|str(units)|String concatenation requires text on both sides.
+
+1|Swap a pair without losing either value|a,b='x','y'~@~print(a,b)|a=b;b=a|a,b=b,a|The first assignment destroys the original a. Evaluate both values before rebinding.
+4|Calculate a two-score average|print(@)|5+9/2|(5+9)/2|Group the entire numerator before dividing.
+5|Extract just the postal prefix|print('DXB-09'[:@])|4|3|A slice ending at three keeps the first three letters and omits the separator.
+6|Join two fields on one line|print('A',end=@)~print('B')|'\n'|'-'|The end argument controls the boundary between consecutive print calls.
+7|Read a binary number|print(int('101'@))||,2|Base ten gives a different quantity. Specify base two.
+8|Assign the highest applicable band|n=95~if n>=@|70: print('pass')~elif n>=90: print('star')|90: print('star')~elif n>=70: print('pass')|The first true clause wins. Check the harder threshold first.
+9|Remove every zero without skipping neighbors|a=[0,0,1]~for n in @:~    if n==0: a.remove(n)~print(a)|a|a.copy()|Removing a member shifts indices under the iterator. Walk a snapshot instead.
+10|Use up a retry on every invalid answer|tries=0~while tries<2:~    @~    if True: continue~print(tries)|pass|tries+=1|The update must execute before the skip. Otherwise no retry is consumed.
+11|Print one combined pair per row and column|for r in 'AB':~    for c in '12': print(@)|c+c|r+c|Use both loop variables to distinguish rows.
+12|Stop the outer search after the first match|for row in ['abc','bcd']:~    for ch in row:~        if ch=='b': print(row); break~    @|pass|if 'b' in row: break|An inner break leaves the outer iteration active. Test the successful row outside the inner loop.
+13|Count down every second number|print(list(range(7,0,@)))|2|-2|A positive step cannot approach a smaller stop.
+14|Append three labels individually|a=['x']~a.@(['a','b','c'])~print(len(a))|append|extend|Extending iterates over labels. Appending stores the whole list in one slot.
+15|Unpack the first and remaining fields|head,@tail=(2,4,6)~print(head,tail)||*|A starred target collects multiple remaining values.
+16|Find members exclusive to the first club|a={1,2}; b={2,3}~print(sorted(a@b))|&|-|Intersection returns shared members. Difference excludes the second group.
+17|Count repeated purchases|d={}~for k in 'aab': d[k]=@~print(d)|1|d.get(k,0)+1|Read the previous count and add one rather than assigning a constant.
+18|Read every second character starting at position one|print('012345'[@])|::2|1::2|An omitted start defaults to the first character for a positive stride.
+20|Keep nested histories independent|a=[[3]]~b=@~b[0].append(5)~print(a)|a[:]|[row[:] for row in a]|Copying just the outer list retains the row references.
+21|Execute the conversion callback|def label(): return 'A'~print(label@=='A')||()|A name without parentheses denotes the function itself.
+22|Pass the required keyword-only fee|def bill(x,*,fee): return x+fee~print(bill(4,@2))||fee=|Arguments after the bare star must be named.
+23|Sum all entries before returning|def total(xs):~    n=0~    for x in xs:~        n+=x~    @return n~print(total([2,3]))|    ||Return at function indentation after the loop finishes.
+24|Preserve a running closure count|def make():~    n=0~    def tick():~        @~        n+=1~        return n~    return tick~f=make()~print(f(),f())|global n|nonlocal n|The nearest binding lives in make rather than the module.
+25|Stop recursion on odd inputs|def steps(n):~    if n@0: return 0~    return 1+steps(n-2)~print(steps(5))|==|<=|Subtracting two from an odd number skips zero. Cover negative values too.
+26|Keep the first log record|from pathlib import Path~p=Path('events.txt')~p.write_text('A')~with p.open('@') as f: f.write('B')~print(p.read_text())|w|a|Write mode truncates immediately. Append sends the next record to the end.
+27|Catch a missing mapping entry before its parent|try: print({}['k'])~except @|LookupError: print('general')~except KeyError: print('key')|KeyError: print('key')~except LookupError: print('general')|A parent handler intercepts subclasses, so place the narrower recovery first.
+28|Convert an invalid value inside the protected region|@~except ValueError: print('invalid')|v=int('bad')~try: print(v)|try: print(int('bad'))|A handler cannot intercept an earlier unprotected conversion.
+30|Test the empty collection correctly|items=[]~assert @~print('empty')|items|not items|An empty collection is false. The check must express emptiness.
+31|Give two customers independent records|class C: pass~a=C(); b=@~print(a is b)|a|C()|One new instance per customer prevents accidental aliasing.
+32|Store a separate event list on each instance|class Log:~    @~a=Log(); b=Log(); a.events.append(1)~print(b.events)|events=[]|def __init__(self): self.events=[]|Class-level lists are shared until an instance attribute replaces them.
+33|Let construction finish normally|class ID:~    def __init__(self,x):~        self.x=x~        @~print(ID(3).x)|return x|return|An initializer must finish with None. Keep data on the instance.
+34|Read the receiver’s title|class Page:~    title='Menu'~    def show(self): return @~print(Page().show())|title|self.title|Method scope does not automatically search the class body for bare names.

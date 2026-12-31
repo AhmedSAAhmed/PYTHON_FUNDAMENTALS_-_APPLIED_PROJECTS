@@ -1,0 +1,4086 @@
+[
+ [
+  {
+   "key": "00-00",
+   "title": "Preface",
+   "before": "The first time you run a program, the most useful question is often a small one. Which line produced that number? If you can point to it, change it and predict the next answer, you have already begun to read programs as a programmer does.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-01",
+   "title": "Who Is This Book For?",
+   "before": "You can start here without knowing how to write a line of code. You will need a browser for the first experiments and a computer with Python 3 for the final projects. If you have used a spreadsheet, you have already seen what happens when changing an input changes a calculated result.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-02",
+   "title": "Goals of the Book",
+   "before": "By the last chapter you should be able to read a traceback, trace a value across several calls and choose a representation for data that must survive a restart. The two projects ask you to demonstrate all three abilities with records you can inspect yourself.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-03",
+   "title": "Navigating the Book",
+   "before": "Use the left column to choose a chapter. The contents on the right lead to individual sections. Each example includes a copy control and an editor. The function index groups calls by name, so you can return to a particular method without remembering where you first saw it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-04",
+   "title": "What’s new in the third edition?",
+   "before": "The reading sequence has a companion path through eight guided sessions. If you are studying independently, read a chapter first and attempt a practice problem before opening a worked solution. If you are in class, follow the session links and use these chapters for a slower second pass.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-05",
+   "title": "Getting started",
+   "before": "Start with the first receipt calculation. Change just one expense, write down the balance you expect and run the code. When the result differs from your prediction, record both numbers before changing anything else. This habit pays off when programs grow longer.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-06",
+   "title": "Resources for Teachers",
+   "before": "For a group lesson, ask everyone to predict a result independently. Collect two different predictions, then follow the program line by line until the predictions diverge. A good disagreement often reveals a hidden assumption about a name, a comparison or the order of operations.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "00-07",
+   "title": "Acknowledgments",
+   "before": "Programming grows through shared tools and careful reading. The sources and notebook page distinguishes the external reading material from the explanations, practice programs and projects developed for this course.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  }
+ ],
+ [
+  {
+   "key": "01-00",
+   "title": "1. Programming as a way of thinking",
+   "before": "A shop assistant can work out the total on a receipt in a few seconds. Writing a program for the same job takes longer. Why would anyone do it? Suppose there are four hundred receipts, one customer wants a refund and the tax rate changes next month. A rule you can run again starts to look useful. In the first example the price is twenty dirhams. Read the expression inside the parentheses before looking at the result.",
+   "code": "print(20 + 20 * 0.05)",
+   "after": "A calculation becomes a program when you state its inputs and operations. Sketch a receipt with subtotal and tax.",
+   "output": "21.0",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "01-01",
+   "title": "1.1. Arithmetic operators",
+   "before": "Suppose you promised to ship only full boxes. Dividing 43 by 8 on a calculator gives 5.375. The fraction is accurate, but you cannot put a label on 0.375 of a box. Python lets you ask two more useful questions. The // operator tells you how many full boxes you can ship. The % operator tells you how many pens are still on the table. The function divmod answers both in one call.",
+   "code": "print(divmod(43, 8))",
+   "after": "Division gives a quotient while % gives the leftover. Split 43 pens into boxes of eight.",
+   "output": "(5, 3)",
+   "calls": [
+    "divmod()",
+    "print()"
+   ]
+  },
+  {
+   "key": "01-02",
+   "title": "1.2. Expressions",
+   "before": "Read this as a small invoice. Two notebooks cost twelve dirhams each, and delivery costs four dirhams for the whole order. Multiplication happens first, so the delivery charge is added once. Try placing parentheses around 12 + 4. You will have written a perfectly valid expression for a different shop, one that charges delivery on every notebook.",
+   "code": "print(2 * 12 + 4)",
+   "after": "An expression produces one value. Add delivery after doubling a unit price.",
+   "output": "28",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "01-03",
+   "title": "1.3. Arithmetic functions",
+   "before": "An operation does not have to look like a symbol between two numbers. The name abs stands for absolute value. Its argument goes between parentheses. The answer tells us how far a number is from zero. The second call rounds a measurement to a whole number. Try round(2.5) and round(3.5) before relying on your intuition about halfway cases.",
+   "code": "print(abs(-7), round(6.7))",
+   "after": "A built-in function can transform a number. Compare abs(-7) and round(6.7).",
+   "output": "7 7",
+   "calls": [
+    "abs()",
+    "print()",
+    "round()"
+   ]
+  },
+  {
+   "key": "01-04",
+   "title": "1.4. Strings",
+   "before": "A product code can look like a number without representing a quantity. Imagine that a shelf is marked 003. Converting the label to a number would lose the two zeros. Quotation marks tell Python to treat the characters as text. The star operator repeats that text, which explains why the first answer has two characters.",
+   "code": "print('3' * 2, 3 * 2)",
+   "after": "Quotes make digits text. Compare repeating '3' twice with multiplying 3 by 2.",
+   "output": "33 6",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "01-05",
+   "title": "1.5. Values and types",
+   "before": "The three values below might all appear in a spreadsheet column headed Quantity. To Python they represent a whole number, a floating-point number and a sequence of characters. The type function gives you a way to investigate a value before deciding what to do with it. This is a useful first experiment whenever a calculation produces a surprising answer.",
+   "code": "for value in (2, 2.0, '2'):\n    print(type(value))",
+   "after": "Types determine legal operations. Print the types of 2, 2.0 and '2'.",
+   "output": "<class 'int'>\n<class 'float'>\n<class 'str'>",
+   "calls": [
+    "print()",
+    "type()"
+   ]
+  },
+  {
+   "key": "01-06",
+   "title": "1.6. Formal and natural languages",
+   "before": "If you write a shopping list and leave out a comma, another person can usually guess where it belonged. A Python parser has to decide exactly where a string ends before it can decide what the rest of a line means. Delete the closing quote below. Read the error message, restore the quote and run the same line again.",
+   "code": "print('closed quote')",
+   "after": "Python requires exact punctuation. Try a missing closing quote and locate the parser warning.",
+   "output": "closed quote",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "01-07",
+   "title": "1.7. Debugging",
+   "before": "Debug this case. Keep the fractional share. Expected output: '2.5'\nprint(5//2)",
+   "code": "print(5 / 2)",
+   "after": "",
+   "output": "2.5",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "01-08",
+   "title": "1.8. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "01-09",
+   "title": "1.9. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "01-10",
+   "title": "1.9.1. Ask a virtual assistant",
+   "before": "Draft a question about Return the mean of a pair. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "01-11",
+   "title": "1.9.2. Exercise",
+   "before": "Convert Celsius to Fahrenheit. Use inputs [20, -40] and check against [68.0, -40.0].",
+   "code": "def solve(x):\n    return x * 9 / 5 + 32\nprint(solve(20))",
+   "after": "",
+   "output": "68.0",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "01-12",
+   "title": "1.9.3. Exercise",
+   "before": "Split seconds into minutes and seconds. Use inputs [121, 60] and check against [(2, 1), (1, 0)].",
+   "code": "def solve(x):\n    return divmod(x, 60)\nprint(solve(121))",
+   "after": "",
+   "output": "(2, 1)",
+   "calls": [
+    "divmod()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "01-13",
+   "title": "1.9.4. Exercise",
+   "before": "Convert a bill including percentage tip at a supplied exchange rate (bill, percent, rate). Use inputs [(100, 10, 3.67), (50, 0, 2)] and check against [403.7, 100.0].",
+   "code": "def solve(x):\n    return round(x[0] * (1 + x[1] / 100) * x[2], 2)\nprint(solve((100, 10, 3.67)))",
+   "after": "",
+   "output": "403.7",
+   "calls": [
+    "print()",
+    "round()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "01-14",
+   "title": "1.9.5. Exercise",
+   "before": "Add delivery fee of 8. Use inputs [22, 0] and check against [30, 8].",
+   "code": "def solve(x):\n    return x + 8\nprint(solve(22))",
+   "after": "",
+   "output": "30",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "02-00",
+   "title": "2. Variables and Statements",
+   "before": "Think of a balance as an answer to a question asked at a particular time. Before lunch, the balance is eighty. After lunch, it is fifty-five. Both answers are correct. A program records the order of events with statements. Following those statements from top to bottom will tell you which answer a print call can see.",
+   "code": "balance = 80\nbalance -= 25\nprint(balance)",
+   "after": "A statement can change what later code sees. Run the receipt again with a new balance.",
+   "output": "55",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-01",
+   "title": "2.1. Variables",
+   "before": "The equals sign in this example has a direction. Python looks up the old value of seats on the right, subtracts one, and binds the resulting integer to the name on the left. If you read the line as an equation it seems impossible. Read it as an instruction issued just after a customer takes a seat.",
+   "code": "seats = 8\nseats = seats - 1\nprint(seats)",
+   "after": "Assignment binds a name. Update seats from 8 to seats minus 1.",
+   "output": "7",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-02",
+   "title": "2.2. State diagrams",
+   "before": "Put two names on a piece of paper and draw an arrow from each name to the value it refers to. After the second statement, both arrows end at 4. The third statement moves the arrow labeled a. There is no instruction to move b. Later, when we work with lists, we will see why moving an arrow differs from changing an object.",
+   "code": "a = 4\nb = a\na = 7\nprint(a, b)",
+   "after": "Draw a box for each name. Trace a=4, b=a, a=7 and inspect b.",
+   "output": "7 4",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-03",
+   "title": "2.3. Variable names",
+   "before": "A name should remind a reader what a value measures. If a calculation mixes dirhams and fils, a name like price_fils can prevent a surprisingly expensive mistake. Python distinguishes upper and lower case, allows underscores and permits digits after the first character. Try renaming second_price everywhere except the print call.",
+   "code": "second_price = 45\nprint(second_price)",
+   "after": "Names cannot start with digits. Rename 2nd_price to second_price.",
+   "output": "45",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-04",
+   "title": "2.4. The import statement",
+   "before": "Suppose twenty-three people need seats in vans that carry six passengers each. Rounding down would leave people behind, even if the fraction left over were very small. The math module supplies a function for rounding toward positive infinity. Importing the module makes its name available. The dot selects a particular operation inside it.",
+   "code": "import math\nprint(math.ceil(23 / 6))",
+   "after": "Import binds a module name. Use math.ceil to count vans for 23 people at six per van.",
+   "output": "4",
+   "calls": [
+    "ceil()",
+    "print()"
+   ]
+  },
+  {
+   "key": "02-05",
+   "title": "2.5. Expressions and statements",
+   "before": "Try entering the first line of the example into an interactive Python prompt. The prompt will wait for another instruction. The addition took place, even though nothing was displayed. The assignment saved the result so that a later statement could use it. A script usually needs an explicit print call to show a result to a person.",
+   "code": "due = 5 + 3\nprint(due)",
+   "after": "Assignment stores a result. Contrast evaluating 5+3 with saving it as due.",
+   "output": "8",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-06",
+   "title": "2.6. The print function",
+   "before": "The commas in a call separate the things we are passing to the function. They do not determine which punctuation appears in the output. By default print uses a space between neighboring values. The sep argument changes that decision. Try an empty string for sep, then try a string containing a comma and a space.",
+   "code": "print('A', 'B', 'C', sep='/')",
+   "after": "Printing displays values. Join three product codes with sep='/' in print.",
+   "output": "A/B/C",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-07",
+   "title": "2.7. Arguments",
+   "before": "The first argument tells print what to display. The named argument end tells it what to do afterward. The default ending is a newline. Set the ending to a space and add a second print call on the following line. The two statements now contribute to a single line of output.",
+   "code": "print('Welcome', end='!')",
+   "after": "Arguments supply call data. Pass end='!' to change how a greeting finishes.",
+   "output": "Welcome!",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-comments",
+   "title": "2.8. Comments",
+   "before": "A line that changes a price tells us how the calculation works. It rarely tells us why that particular rate was chosen. A comment gives a future reader the missing reason. Python ignores the characters after a hash mark until the end of the line, unless the mark occurs inside a string.",
+   "code": "price = 80\n# The afternoon shift pays half the regular price.\nprint(\"Ticket #7\", price / 2)",
+   "after": "Remove the comment and run the calculation again. The result stays the same. Now remove the hash mark inside the quotes. This time the label changes because the mark was part of the data.",
+   "output": "Ticket #7 40.0",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-08",
+   "title": "2.9. Debugging",
+   "before": "Debug this case. Stop after the final character. Expected output: 'AED'\nprint('AED'[:2])",
+   "code": "print('AED'[:3])",
+   "after": "",
+   "output": "AED",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "02-09",
+   "title": "2.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "02-10",
+   "title": "2.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "02-11",
+   "title": "2.11.1. Ask a virtual assistant",
+   "before": "Draft a question about Split seconds into minutes and seconds. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "02-12",
+   "title": "2.11.2. Exercise",
+   "before": "Convert a bill including percentage tip at a supplied exchange rate (bill, percent, rate). Use inputs [(100, 10, 3.67), (50, 0, 2)] and check against [403.7, 100.0].",
+   "code": "def solve(x):\n    return round(x[0] * (1 + x[1] / 100) * x[2], 2)\nprint(solve((100, 10, 3.67)))",
+   "after": "",
+   "output": "403.7",
+   "calls": [
+    "print()",
+    "round()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "02-13",
+   "title": "2.11.3. Exercise",
+   "before": "Add delivery fee of 8. Use inputs [22, 0] and check against [30, 8].",
+   "code": "def solve(x):\n    return x + 8\nprint(solve(22))",
+   "after": "",
+   "output": "30",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "03-00",
+   "title": "3. Functions",
+   "before": "A shipping desk charges two dirhams for each kilogram. We could multiply by two every time an order arrives. A more useful arrangement gives the calculation a name and keeps the rule in one place. The caller supplies the weight and receives a charge. If the rate changes, there is just one definition to inspect.",
+   "code": "def shipping(weight):\n    return weight * 2\nprint(shipping(3))",
+   "after": "A function gives a repeatable step a name. Extract a shipping calculation from a receipt.",
+   "output": "6",
+   "calls": [
+    "print()",
+    "shipping()"
+   ]
+  },
+  {
+   "key": "03-01",
+   "title": "3.1. Defining new functions",
+   "before": "The word def introduces a definition. Python reads the name, the parentheses and the colon, then associates the indented statements with that name. Nothing is printed while the definition is being made. Remove the last line and run the example. Restoring that line gives you the smallest possible demonstration of the difference between creating a function and using it.",
+   "code": "def greet():\n    print('Welcome')\ngreet()",
+   "after": "A def creates a callable. Define greet with a single print inside.",
+   "output": "Welcome",
+   "calls": [
+    "greet()",
+    "print()"
+   ]
+  },
+  {
+   "key": "03-02",
+   "title": "3.2. Parameters",
+   "before": "A parameter is a name that gets its value when the function is called. Here the name in the definition is a convenient blank on a form. The argument in the call fills in the blank. Try passing a variable called visitor. Its name does not need to match the name inside the function.",
+   "code": "def greet(name):\n    print('Hi', name)\ngreet('Noor')",
+   "after": "Parameters name the inputs. Let greet accept a visitor name.",
+   "output": "Hi Noor",
+   "calls": [
+    "greet()",
+    "print()"
+   ]
+  },
+  {
+   "key": "03-03",
+   "title": "3.3. Calling functions",
+   "before": "The first call runs the body with one guest name. When it finishes, Python resumes at the next statement and starts a new call with a different name. Notice that the second greeting contains no trace of the first guest. Each invocation gets a fresh set of local bindings.",
+   "code": "def greet(name):\n    print(name)\ngreet('Ali')\ngreet('Sam')",
+   "after": "A call starts the body. Invoke greet twice with different guests.",
+   "output": "Ali\nSam",
+   "calls": [
+    "greet()",
+    "print()"
+   ]
+  },
+  {
+   "key": "03-04",
+   "title": "3.4. Repetition",
+   "before": "When the number of visitors changes, adding another print statement for each guest becomes tedious. A loop separates the collection of names from the instruction that handles one name. Add two more names to the list and predict how many lines the loop will produce. Then try an empty list.",
+   "code": "for guest in ['A', 'B', 'C']:\n    print('Ticket', guest)",
+   "after": "Reuse a call in a loop. Print a ticket for each of three guests.",
+   "output": "Ticket A\nTicket B\nTicket C",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "03-05",
+   "title": "3.5. Variables and parameters are local",
+   "before": "There are two bindings spelled name in this example. One belongs to the surrounding program. The other belongs to an invocation of show. While the invocation is running, looking up name finds the parameter first. When the call finishes, the print statement outside the function still sees its original binding.",
+   "code": "name = 'A'\n\ndef show(name):\n    print(name)\nshow('B')\nprint(name)",
+   "after": "Local names belong to one call. Reuse a parameter name outside and inspect it afterward.",
+   "output": "B\nA",
+   "calls": [
+    "print()",
+    "show()"
+   ]
+  },
+  {
+   "key": "03-06",
+   "title": "3.6. Stack diagrams",
+   "before": "Imagine pausing the program while tax is calculating its answer. At the bottom of the stack, the script is waiting for receipt. Above it, receipt is waiting for tax. At the top, tax has the value it needs. A return removes the current frame and hands a result to the waiting expression in the frame below.",
+   "code": "def tax(n):\n    return n * 0.05\n\ndef receipt(n):\n    return n + tax(n)\nprint(receipt(100))",
+   "after": "Each active call has its own frame. Draw the stack while receipt calls tax.",
+   "output": "105.0",
+   "calls": [
+    "print()",
+    "receipt()",
+    "tax()"
+   ]
+  },
+  {
+   "key": "03-07",
+   "title": "3.7. Tracebacks",
+   "before": "Replace the text 8 with eight and run the example. The last line of the traceback identifies a conversion problem. The lines above tell you how execution arrived there. The call near the bottom of the script supplied the text, while the line inside share tried to interpret it as a number. Either observation alone tells only part of the story.",
+   "code": "def share(n):\n    return float(n) / 2\nprint(share('8'))",
+   "after": "Tracebacks list the path to failure. Pass a string where division needs a number and find the final frame.",
+   "output": "4.0",
+   "calls": [
+    "float()",
+    "print()",
+    "share()"
+   ]
+  },
+  {
+   "key": "03-08",
+   "title": "3.8. Why functions?",
+   "before": "A useful test of a function name is whether you can read the call without opening its definition. A fee on forty and a fee on one hundred describe the same business rule with different inputs. Try changing the percentage in one place and checking both results. That is the practical payoff of separating a rule from its uses.",
+   "code": "def fee(x):\n    return x * 0.05\nprint(fee(40), fee(100))",
+   "after": "One tested definition can serve many callers. Replace two repeated tax expressions with a call.",
+   "output": "2.0 5.0",
+   "calls": [
+    "fee()",
+    "print()"
+   ]
+  },
+  {
+   "key": "03-09",
+   "title": "3.9. Debugging",
+   "before": "Debug this case. Include the pass mark. Expected output: 'True'\nprint(70>70)",
+   "code": "print(70 >= 70)",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "03-10",
+   "title": "3.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "03-11",
+   "title": "3.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "03-12",
+   "title": "3.11.1. Ask a virtual assistant",
+   "before": "Draft a question about Absolute balance difference. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "03-13",
+   "title": "3.11.2. Exercise",
+   "before": "Return smaller of two quotes. Use inputs [(5, 8), (4, 4)] and check against [5, 4].",
+   "code": "def solve(x):\n    return min(x)\nprint(solve((5, 8)))",
+   "after": "",
+   "output": "5",
+   "calls": [
+    "min()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "03-14",
+   "title": "3.11.3. Exercise",
+   "before": "Compute remaining funds from budget and costs. Use inputs [(500, [125, 75]), (0, [])] and check against [300, 0].",
+   "code": "def solve(x):\n    return x[0] - sum(x[1])\nprint(solve((500, [125, 75])))",
+   "after": "",
+   "output": "300",
+   "calls": [
+    "print()",
+    "solve()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "03-15",
+   "title": "3.11.4. Exercise",
+   "before": "Flag negative balances. Use inputs [-1, 0] and check against [True, False].",
+   "code": "def solve(x):\n    return x < 0\nprint(solve(-1))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "03-16",
+   "title": "3.11.5. Exercise",
+   "before": "Format a receipt ID to four digits. Use inputs [7, 1200] and check against ['R0007', 'R1200'].",
+   "code": "def solve(x):\n    return f'R{x:04}'\nprint(solve(7))",
+   "after": "",
+   "output": "R0007",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "04-00",
+   "title": "4. Functions and Interfaces",
+   "before": "A colleague wants to print labels and asks for a function with two inputs. Which comes first, the text or the width? What happens when the text is longer than the space available? Those questions concern the interface. Two implementations can use very different steps and still offer the same answers to the caller.",
+   "code": "def label(width, text):\n    return text.center(width, '-')\nprint(label(12, 'AED'))",
+   "after": "An interface tells a caller what to supply. Design a label maker with width and text inputs.",
+   "output": "----AED-----",
+   "calls": [
+    "center()",
+    "label()",
+    "print()"
+   ]
+  },
+  {
+   "key": "04-01",
+   "title": "4.1. The jupyturtle module",
+   "before": "A drawing cursor can remember where it is and which way it faces. In a notebook with a turtle library, a forward command would also leave a visible mark. Here we can study the same state change without a graphics installation. We start facing along the positive horizontal axis, so one forward move changes only the horizontal coordinate.",
+   "code": "x = 0\nheading = 0\nx += 15\nprint(x, heading)",
+   "after": "A turtle carries position and direction. Simulate one move as a change in an x coordinate.",
+   "output": "15 0",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "04-02",
+   "title": "4.2. Making a square",
+   "before": "A turn changes direction without changing position. Start facing east and make four left turns of ninety degrees. After the last turn, the heading is equivalent to the starting heading. Reducing an angle modulo 360 makes this visible. To draw the complete square, place an equal forward move before each turn.",
+   "code": "print([90 * i % 360 for i in range(1, 5)])",
+   "after": "Four equal moves with four quarter turns close a path. List the heading after each turn.",
+   "output": "[90, 180, 270, 0]",
+   "calls": [
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "04-03",
+   "title": "4.3. Encapsulation and generalization",
+   "before": "A square is one choice in a family of regular polygons. A triangle needs three equal turns, a hexagon needs six, and both must turn through one full revolution. Dividing a full turn by the number of sides gives the angle to use after each movement. What restriction must we place on the number of sides?",
+   "code": "def angles(n):\n    return [i * 360 / n for i in range(n)]\nprint(angles(5))",
+   "after": "Hide repeated moves inside a function. Let the side count control a polygon.",
+   "output": "[0.0, 72.0, 144.0, 216.0, 288.0]",
+   "calls": [
+    "angles()",
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "04-04",
+   "title": "4.4. Approximating a circle",
+   "before": "A printer can draw a convincing curve by joining a sequence of short straight segments. As the number of segments increases, the turn between adjacent segments gets smaller. To keep the overall size about the same, the length of each segment must shrink too. Compare the headings for a twelve-sided and a sixty-sided shape.",
+   "code": "for n in (12, 60):\n    print(n, 360 / n)",
+   "after": "Many short segments approximate a curve. Compare 12 turns of 30 degrees with 60 turns of six.",
+   "output": "12 30.0\n60 6.0",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "04-05",
+   "title": "4.5. Refactoring",
+   "before": "Before reorganizing working code, write down one result that you expect to preserve. The expression on the right of the comparison is the old calculation. The call on the left is the new version. Agreement for one case gives us a starting point. Repeat the comparison for a negative displacement and for a displacement of zero.",
+   "code": "def step(x, d):\n    return x + d\nprint(step(3, 2) == 3 + 2)",
+   "after": "Change structure while keeping output. Extract one move-turn pair and compare coordinates.",
+   "output": "True",
+   "calls": [
+    "print()",
+    "step()"
+   ]
+  },
+  {
+   "key": "04-06",
+   "title": "4.6. Stack diagram",
+   "before": "The same integer can have two names in two active calls. In the outer frame it is the number of edges. In the inner frame it is the starting value for a step. Draw an arrow for the call and another for the result. Which frame is still active when the final print statement receives its argument?",
+   "code": "def step(x):\n    return x + 1\n\ndef polygon(n):\n    return step(n)\nprint(polygon(4))",
+   "after": "Caller arguments become local parameters. Draw the frames for polygon calling step.",
+   "output": "5",
+   "calls": [
+    "polygon()",
+    "print()",
+    "step()"
+   ]
+  },
+  {
+   "key": "04-07",
+   "title": "4.7. A development plan",
+   "before": "A useful first version is small enough to check by inspection. For a square, start with the length of one edge and calculate the perimeter. Next, generalize to an arbitrary number of edges. Only then introduce positions and directions. If the perimeter suddenly changes, the last addition gives you a short list of places to investigate.",
+   "code": "edge = 12\nprint(edge, 4 * edge)",
+   "after": "Build one verified piece at a time. Check one edge before closing a path.",
+   "output": "12 48",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "04-08",
+   "title": "4.8. Docstrings",
+   "before": "A docstring is a string placed at the beginning of a definition. Tools can retrieve it without calling the function. A helpful docstring tells a caller what the inputs mean, what comes back and which unusual cases matter. Read the description below and decide whether it says enough about empty labels.",
+   "code": "def label(s):\n    \"\"\"Return a label in brackets.\"\"\"\n    return '[' + s + ']'\nprint(label.__doc__)",
+   "after": "A first string in a function records its contract. Inspect your function with help.",
+   "output": "Return a label in brackets.",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "04-09",
+   "title": "4.9. Debugging",
+   "before": "Debug this case. Include ticket three. Expected output: '[1, 2, 3]'\nprint(list(range(1,3)))",
+   "code": "print(list(range(1, 4)))",
+   "after": "",
+   "output": "[1, 2, 3]",
+   "calls": [
+    "list()",
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "04-10",
+   "title": "4.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "04-11",
+   "title": "4.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "04-12",
+   "title": "4.11.1. Exercise",
+   "before": "Return smaller of two quotes. Use inputs [(5, 8), (4, 4)] and check against [5, 4].",
+   "code": "def solve(x):\n    return min(x)\nprint(solve((5, 8)))",
+   "after": "",
+   "output": "5",
+   "calls": [
+    "min()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "04-13",
+   "title": "4.11.2. Exercise",
+   "before": "Compute remaining funds from budget and costs. Use inputs [(500, [125, 75]), (0, [])] and check against [300, 0].",
+   "code": "def solve(x):\n    return x[0] - sum(x[1])\nprint(solve((500, [125, 75])))",
+   "after": "",
+   "output": "300",
+   "calls": [
+    "print()",
+    "solve()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "04-14",
+   "title": "4.11.3. Exercise",
+   "before": "Flag negative balances. Use inputs [-1, 0] and check against [True, False].",
+   "code": "def solve(x):\n    return x < 0\nprint(solve(-1))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "04-15",
+   "title": "4.11.4. Exercise",
+   "before": "Format a receipt ID to four digits. Use inputs [7, 1200] and check against ['R0007', 'R1200'].",
+   "code": "def solve(x):\n    return f'R{x:04}'\nprint(solve(7))",
+   "after": "",
+   "output": "R0007",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "04-16",
+   "title": "4.11.5. Exercise",
+   "before": "Return integer fils from whole AED. Use inputs [12, 0] and check against [1200, 0].",
+   "code": "def solve(x):\n    return 100 * x\nprint(solve(12))",
+   "after": "",
+   "output": "1200",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "04-17",
+   "title": "4.11.6. Ask a virtual assistant",
+   "before": "Draft a question about Extract a month key from ISO date. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  }
+ ],
+ [
+  {
+   "key": "05-00",
+   "title": "5. Conditionals and Recursion",
+   "before": "A packing station makes decisions throughout the day. Is the current box full? Is the order approved? Are there any parcels left to label? Each question has a small set of answers. We will start with simple decisions, then use one decision to determine whether a function should call itself again.",
+   "code": "for count in range(3, -1, -1):\n    print(count or 'Empty')",
+   "after": "A branch selects work and recursion repeats a smaller problem. Count how many boxes are still sealed.",
+   "output": "3\n2\n1\nEmpty",
+   "calls": [
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "05-01",
+   "title": "5.1. Integer division and modulus",
+   "before": "Integer division and remainder work together. Multiply the number of full packs by the capacity of each pack and add the singles. You should get the original number of items. This identity gives you a way to test a packing calculation without writing down a long table of answers.",
+   "code": "print(29 // 5, 29 % 5)",
+   "after": "Use // for full packs and % for singles. Pack 29 items by five.",
+   "output": "5 4",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-02",
+   "title": "5.2. Boolean Expressions",
+   "before": "Writing balance = 0 changes a binding. Writing balance == 0 asks a question and leaves the binding alone. The answer is a value in its own right. Save the result in a variable called settled and print it twice. Now change balance. Does the saved answer automatically change?",
+   "code": "balance = 0\nprint(balance == 0)",
+   "after": "A comparison returns True or False. Test a balance exactly at zero.",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-03",
+   "title": "5.3. Logical operators",
+   "before": "A clerk may ship an order only when an item is available and payment is approved. Python can skip the second test when the first is already false. You can use this behavior to guard a calculation. For example, a test for a nonzero count can come before an expression that divides by that count.",
+   "code": "stock = 3\napproved = True\nprint(stock > 0 and approved)",
+   "after": "Combine tests with and or or. Require stock and permission before shipping.",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-04",
+   "title": "5.4. if statements",
+   "before": "The colon marks the end of a condition. Indentation tells Python which instructions depend on it. Add one print call inside the indented block and another outside it. Run both versions of the stock count. The line outside the block gives you a convenient way to see where the two paths meet again.",
+   "code": "qty = 1\nif qty < 2:\n    print('Low')",
+   "after": "An if executes a block when its test succeeds. Print a warning below two units.",
+   "output": "Low",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-05",
+   "title": "5.5. The else clause",
+   "before": "An else clause is useful when a decision should always produce one of two messages. Test the exact threshold before choosing a comparison. If two units count as enough, the low-stock branch needs a strict comparison. If a replenishment order should start at two, the business rule is different.",
+   "code": "qty = 4\nif qty < 2:\n    print('Low')\nelse:\n    print('Ready')",
+   "after": "An else covers the other outcome. Add a ready message for enough stock.",
+   "output": "Ready",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-06",
+   "title": "5.6. Chained conditionals",
+   "before": "The order of tests can change the result. Someone with 120 points meets both thresholds in this example. Python stops at the first successful branch. Move the lower threshold above the higher one and ask which customers can still reach the premium branch.",
+   "code": "points = 120\nif points >= 100:\n    print('Premium')\nelif points >= 50:\n    print('Regular')",
+   "after": "Only the first matching branch runs. Test premium before regular discounts.",
+   "output": "Premium",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-07",
+   "title": "5.7. Nested Conditionals",
+   "before": "Indexing an empty string raises an exception. In this example the first test establishes that a character exists before the second test reads it. Short conditions like these can also be joined with and. Nesting becomes especially helpful when the two kinds of failure require different messages.",
+   "code": "code = 'P4'\nif code:\n    if code[0] == 'P':\n        print('Product')",
+   "after": "A nested test runs only inside its parent. Check a code only after confirming it exists.",
+   "output": "Product",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-08",
+   "title": "5.8. Recursion",
+   "before": "Imagine labeling four parcels. Label the first one and you are left with the same job for three parcels. The description works because completing one step makes the remaining job smaller. At zero parcels there is nothing left to label. Identify the test that prevents another call at that point.",
+   "code": "def count(n):\n    if n > 0:\n        print(n)\n        count(n - 1)\ncount(4)",
+   "after": "A recursive call must approach a stopping case. Count down parcels from four.",
+   "output": "4\n3\n2\n1",
+   "calls": [
+    "count()",
+    "print()"
+   ]
+  },
+  {
+   "key": "05-09",
+   "title": "5.9. Stack diagrams for recursive functions",
+   "before": "Move a print statement from before a recursive call to after it. The order reverses, even though each call receives the same sequence of arguments as before. The explanation lies in the waiting frames. The most recent invocation is the first to resume when the base case returns.",
+   "code": "def close(n):\n    if n:\n        close(n - 1)\n        print(n)\nclose(3)",
+   "after": "Each frame retains its own remaining count. Trace the return order for three calls.",
+   "output": "1\n2\n3",
+   "calls": [
+    "close()",
+    "print()"
+   ]
+  },
+  {
+   "key": "05-10",
+   "title": "5.10. Infinite recursion",
+   "before": "A stopping condition helps only when the sequence of calls can reach it. Before trying a recursive algorithm, write the next argument on paper. For a positive countdown it must be smaller than the current one. An assertion can make this assumption explicit without launching a runaway sequence.",
+   "code": "n = 3\nnext_n = n - 1\nassert next_n < n\nprint(next_n)",
+   "after": "An unchanged argument prevents progress. Identify the missing decrement without running an endless call.",
+   "output": "2",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "05-11",
+   "title": "5.11. Keyboard input",
+   "before": "A terminal gives input back as text, even when a person typed only digits. The example substitutes a saved answer so it can run immediately. Replace the first assignment with raw = input() and put a number in the input queue. What happens if the answer contains a decimal point?",
+   "code": "raw = '12'\nprint(int(raw) > 10)",
+   "after": "input returns a string. Parse a typed parcel count before comparing it.",
+   "output": "True",
+   "calls": [
+    "int()",
+    "print()"
+   ]
+  },
+  {
+   "key": "05-12",
+   "title": "5.12. Debugging",
+   "before": "Debug this case. Use the function returning a list. Expected output: '[1, 2]'\nprint([2,1].sort())",
+   "code": "print(sorted([2, 1]))",
+   "after": "",
+   "output": "[1, 2]",
+   "calls": [
+    "print()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "05-13",
+   "title": "5.13. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "05-14",
+   "title": "5.14. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "05-15",
+   "title": "5.14.1. Ask a virtual assistant",
+   "before": "Draft a question about Separate words on whitespace. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "05-16",
+   "title": "5.14.2. Exercise",
+   "before": "Join path segments with a slash. Use inputs [['a', 'b'], ['x']] and check against ['a/b', 'x'].",
+   "code": "def solve(x):\n    return '/'.join(x)\nprint(solve(['a', 'b']))",
+   "after": "",
+   "output": "a/b",
+   "calls": [
+    "join()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "05-17",
+   "title": "5.14.3. Exercise",
+   "before": "Check for an at sign. Use inputs ['a@b', 'ab'] and check against [True, False].",
+   "code": "def solve(x):\n    return '@' in x\nprint(solve('a@b'))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "05-18",
+   "title": "5.14.4. Exercise",
+   "before": "Count hyphens. Use inputs ['A-B-C', 'A'] and check against [2, 0].",
+   "code": "def solve(x):\n    return x.count('-')\nprint(solve('A-B-C'))",
+   "after": "",
+   "output": "2",
+   "calls": [
+    "count()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "05-19",
+   "title": "5.14.5. Exercise",
+   "before": "Make a lowercase hyphenated slug. Use inputs [' Big  Box ', 'ONE'] and check against ['big-box', 'one'].",
+   "code": "def solve(x):\n    return '-'.join(x.lower().split())\nprint(solve(' Big  Box '))",
+   "after": "",
+   "output": "big-box",
+   "calls": [
+    "join()",
+    "lower()",
+    "print()",
+    "solve()",
+    "split()"
+   ]
+  },
+  {
+   "key": "05-20",
+   "title": "5.14.6. Exercise",
+   "before": "Accept nonblank names. Use inputs [' ', 'A'] and check against [False, True].",
+   "code": "def solve(x):\n    return bool(x.strip())\nprint(solve(' '))",
+   "after": "",
+   "output": "False",
+   "calls": [
+    "bool()",
+    "print()",
+    "solve()",
+    "strip()"
+   ]
+  },
+  {
+   "key": "05-21",
+   "title": "5.14.7. Exercise",
+   "before": "Validate marks from zero through one hundred. Use inputs [100, -1] and check against [True, False].",
+   "code": "def solve(x):\n    return 0 <= x <= 100\nprint(solve(100))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "06-00",
+   "title": "6. Return Values",
+   "before": "A function can display an answer, return it or do both. The distinction matters as soon as one calculation becomes the input to another. The discount below receives the result of an addition. The display step sits outside both calculations, so a different caller could save the result to a file instead.",
+   "code": "def discount(cost):\n    return cost * 0.9\nprint(discount(sum([20, 30])))",
+   "after": "A returned value lets another calculation use your work. Feed a subtotal into a discount function.",
+   "output": "45.0",
+   "calls": [
+    "discount()",
+    "print()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "06-01",
+   "title": "6.1. Some functions have return values",
+   "before": "An expression containing a call can appear wherever the returned value would make sense. The queue length is an integer. We can save it, compare it with a limit or subtract it from the number of available seats. Decide which of these uses would still work if the function only printed its answer.",
+   "code": "size = len(['A', 'B'])\nprint(size)",
+   "after": "Return sends a result to the caller. Save the output of len on a queue.",
+   "output": "2",
+   "calls": [
+    "len()",
+    "print()"
+   ]
+  },
+  {
+   "key": "06-02",
+   "title": "6.2. And some have None",
+   "before": "The list changes successfully, yet the first value printed is None. The append method communicates its effect through the existing list. Saving its return value over the list name would lose that convenient reference. Inspect the object and the returned value separately when learning a new method.",
+   "code": "orders = []\nprint(orders.append(3), orders)",
+   "after": "Falling off the end yields None. Inspect the result of appending a parcel.",
+   "output": "None [3]",
+   "calls": [
+    "append()",
+    "print()"
+   ]
+  },
+  {
+   "key": "06-03",
+   "title": "6.3. Return values and conditionals",
+   "before": "Returning early can make a special case easy to spot. Once the empty-cart branch returns, the rest of the body runs only for a cart containing something. Add a rule for free shipping on orders above a chosen amount. Where would you put that test to avoid computing a total for an empty cart?",
+   "code": "def fee(cart):\n    if not cart:\n        return 0\n    return 5\nprint(fee([]), fee([1]))",
+   "after": "Early returns separate cases. Return zero shipping for an empty cart.",
+   "output": "0 5",
+   "calls": [
+    "fee()",
+    "print()"
+   ]
+  },
+  {
+   "key": "06-04",
+   "title": "6.4. Incremental development",
+   "before": "When a delivery charge includes a fixed part and a distance part, a zero-distance order isolates the fixed part. Only after that case passes do we need a nonzero distance. Choose two distances one kilometer apart. The difference between their charges should equal the rate per kilometer.",
+   "code": "def fee(km):\n    return 5 + 2 * km\nassert fee(0) == 5\nprint(fee(3))",
+   "after": "Add one behavior per test. Check a flat fee before adding distance charges.",
+   "output": "11",
+   "calls": [
+    "fee()",
+    "print()"
+   ]
+  },
+  {
+   "key": "06-05",
+   "title": "6.5. Boolean functions",
+   "before": "A function that answers a yes-or-no question is often called a predicate. Its name should read naturally in a condition. Here the empty queue gives a negative answer. Try a queue containing the number zero. The item itself is false in a Boolean context, but the queue still has an item.",
+   "code": "def is_ready(queue):\n    return bool(queue)\nprint(is_ready([]))",
+   "after": "A predicate answers a question. Define is_ready for a nonempty list.",
+   "output": "False",
+   "calls": [
+    "bool()",
+    "is_ready()",
+    "print()"
+   ]
+  },
+  {
+   "key": "06-06",
+   "title": "6.6. Recursion with return values",
+   "before": "The total of the integers through five can be written as five plus the total through four. Each frame waits for a number before it can finish its own addition. Try returning one instead of zero in the base case. By how much would the answer change, and why?",
+   "code": "def total(n):\n    return n + total(n - 1) if n else 0\nprint(total(5))",
+   "after": "Combine a smaller result with one local value. Sum the first n order numbers recursively.",
+   "output": "15",
+   "calls": [
+    "print()",
+    "total()"
+   ]
+  },
+  {
+   "key": "06-07",
+   "title": "6.7. Leap of faith",
+   "before": "When checking a recursive step, assume for a moment that the smaller problem has already been solved correctly. The remaining question is whether adding the next value produces the right larger answer. This argument needs a starting case and a guarantee that the calls eventually reach it.",
+   "code": "subtotal = sum(range(1, 4))\nprint(subtotal + 4)",
+   "after": "Trust the smaller call after proving the base case. Explain how a total for four follows from three.",
+   "output": "10",
+   "calls": [
+    "print()",
+    "range()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "06-08",
+   "title": "6.8. Fibonacci",
+   "before": "The usual Fibonacci sequence starts with zero and one. Here we start with a different pair so you can see which part of the behavior belongs to the rule and which part belongs to the starting values. The right side of the paired assignment is evaluated before either name changes.",
+   "code": "a, b = (2, 3)\nfor _ in range(5):\n    a, b = (b, a + b)\n    print(b)",
+   "after": "Two previous terms determine the next. Start with 2 and 3 and list five more.",
+   "output": "5\n8\n13\n21\n34",
+   "calls": [
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "06-09",
+   "title": "6.9. Checking types",
+   "before": "Python treats a Boolean as a specialized kind of integer. This can be convenient when counting successful tests, but surprising when validating an inventory form. Compare the two printed answers. If a stock quantity must be a plain integer, the stricter check expresses that requirement.",
+   "code": "print(isinstance(True, int), type(True) is int)",
+   "after": "Use isinstance to check accepted types. Decide whether a Boolean should count as stock.",
+   "output": "True False",
+   "calls": [
+    "isinstance()",
+    "print()",
+    "type()"
+   ]
+  },
+  {
+   "key": "06-10",
+   "title": "6.10. Debugging",
+   "before": "Debug this case. Make a separate list. Expected output: '[]'\na=[]\nb=a\nb.append(1)\nprint(a)",
+   "code": "a = []\nb = a.copy()\nb.append(1)\nprint(a)",
+   "after": "",
+   "output": "[]",
+   "calls": [
+    "append()",
+    "copy()",
+    "print()"
+   ]
+  },
+  {
+   "key": "06-11",
+   "title": "6.11. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "06-12",
+   "title": "6.12. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "06-13",
+   "title": "6.12.1. Ask a virtual assistant",
+   "before": "Draft a question about Format a receipt ID to four digits. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "06-14",
+   "title": "6.12.2. Exercise",
+   "before": "Return integer fils from whole AED. Use inputs [12, 0] and check against [1200, 0].",
+   "code": "def solve(x):\n    return 100 * x\nprint(solve(12))",
+   "after": "",
+   "output": "1200",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "06-15",
+   "title": "6.12.3. Exercise",
+   "before": "Extract a month key from ISO date. Use inputs ['2026-01-02', '2025-12-31'] and check against ['2026-01', '2025-12'].",
+   "code": "def solve(x):\n    return x[:7]\nprint(solve('2026-01-02'))",
+   "after": "",
+   "output": "2026-01",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "06-16",
+   "title": "6.12.4. Exercise",
+   "before": "Return smallest and largest charges. Use inputs [[3, 2], [8]] and check against [(2, 3), (8, 8)].",
+   "code": "def solve(x):\n    return (min(x), max(x))\nprint(solve([3, 2]))",
+   "after": "",
+   "output": "(2, 3)",
+   "calls": [
+    "max()",
+    "min()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "06-17",
+   "title": "6.12.5. Exercise",
+   "before": "Limit refunds to amount paid (requested,paid). Use inputs [(90, 50), (2, 3)] and check against [50, 2].",
+   "code": "def solve(x):\n    return min(x[0], x[1])\nprint(solve((90, 50)))",
+   "after": "",
+   "output": "50",
+   "calls": [
+    "min()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "07-00",
+   "title": "7. Iteration and Search",
+   "before": "A delivery log can contain thousands of rows, but a dispatcher often needs just one answer. Which shipment was delayed first? The search below stops as soon as it sees a positive delay. If no shipment qualifies, the default value tells the caller that every entry was on time.",
+   "code": "print(next((k for k, v in [('A', 0), ('B', 1)] if v), 'On time'))",
+   "after": "Search visits candidates until a match appears. Find the first delayed shipment.",
+   "output": "B",
+   "calls": [
+    "next()",
+    "print()"
+   ]
+  },
+  {
+   "key": "07-01",
+   "title": "7.1. Loops and strings",
+   "before": "A string already knows how to give a loop its characters in order. There is no need to keep an index when the only question is whether each character is a digit. The method produces a Boolean for every character. Summing those answers gives one point for every successful test.",
+   "code": "print(sum((ch.isdigit() for ch in 'P12Q')))",
+   "after": "A string supplies one character per iteration. Count digits in a receipt code.",
+   "output": "2",
+   "calls": [
+    "isdigit()",
+    "print()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "07-02",
+   "title": "7.2. Reading the word list",
+   "before": "Reading a file one line at a time keeps the amount of working memory small. StringIO gives us a file-like object for an experiment without a download. A line usually arrives with its ending attached. Remove only that ending with rstrip when spaces at the beginning of a line carry information.",
+   "code": "from io import StringIO\nfor line in StringIO('pen\\nbox\\n'):\n    print(line.strip())",
+   "after": "A file yields lines with endings. Strip each line of a fictional product list.",
+   "output": "pen\nbox",
+   "calls": [
+    "StringIO()",
+    "print()",
+    "strip()"
+   ]
+  },
+  {
+   "key": "07-03",
+   "title": "7.3. Updating variables",
+   "before": "An update depends on the previous state. Write the value of balance beside each pass through the loop. Doubling it three times is different from adding the original balance three times. If you move the initial assignment into the loop, each pass starts from the same amount.",
+   "code": "balance = 5\nfor _ in range(3):\n    balance *= 2\nprint(balance)",
+   "after": "Reassignment can depend on the old value. Double a balance three times.",
+   "output": "40",
+   "calls": [
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "07-04",
+   "title": "7.4. Looping and counting",
+   "before": "A count has two decisions hidden inside it. We have to decide what constitutes a match and what to do when a match occurs. Here the test examines only the beginning of each name. Change the test to look for the same letter anywhere in the name and compare the two counts.",
+   "code": "print(sum((n.startswith('M') for n in ['Mo', 'Ali'])))",
+   "after": "A counter starts before the loop. Count names beginning with M.",
+   "output": "1",
+   "calls": [
+    "print()",
+    "startswith()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "07-05",
+   "title": "7.5. The in operator",
+   "before": "The meaning of membership depends on the container. A string can contain a shorter string across several character positions. A list looks for a complete member equal to the value we supplied. This distinction matters when looking up an exact product code in a list of longer codes.",
+   "code": "print('AB' in 'ABC', 'AB' in ['ABC'])",
+   "after": "Membership tests a whole candidate. Compare a substring search with a list lookup.",
+   "output": "True False",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "07-06",
+   "title": "7.6. Search",
+   "before": "The expression passed to next produces candidates only when requested. If the first price passes the test, the later prices never need to be examined. The optional second argument is the answer when no candidate exists. A sentinel such as None distinguishes an unsuccessful search from a price of zero.",
+   "code": "print(next((v for v in [25, 70, 65] if v > 50), None))",
+   "after": "Stop after the first match. Return None if no price exceeds 50.",
+   "output": "70",
+   "calls": [
+    "next()",
+    "print()"
+   ]
+  },
+  {
+   "key": "07-07",
+   "title": "7.7. Doctest",
+   "before": "A small example in a docstring can do two jobs. It shows a reader how to make a call and gives a testing tool a result to check. Change the expected answer inside the docstring, leaving the calculation alone. Read the report to see how the tool distinguishes expected and actual output.",
+   "code": "import doctest\n\ndef fee(n):\n    \"\"\">>> fee(3)\n    6\n    \"\"\"\n    return 2 * n\ndoctest.run_docstring_examples(fee, globals())\nprint(fee(3))",
+   "after": "Doctest checks example output in a docstring. Add a tiny test for a fee calculation.",
+   "output": "**********************************************************************\nLine 1, in NoName\nFailed example:\n    fee(3)\nExpected:\n        6\nGot:\n    6\n6",
+   "calls": [
+    "fee()",
+    "globals()",
+    "print()",
+    "run_docstring_examples()"
+   ]
+  },
+  {
+   "key": "07-08",
+   "title": "7.8. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "07-09",
+   "title": "7.9. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "07-10",
+   "title": "7.9.1. Ask a virtual assistant",
+   "before": "Draft a question about List running totals. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "07-11",
+   "title": "7.9.2. Exercise",
+   "before": "Calculate adjacent differences. Use inputs [[2, 6, 4], [5]] and check against [[4, -2], []].",
+   "code": "def solve(x):\n    return [b - a for a, b in zip(x, x[1:])]\nprint(solve([2, 6, 4]))",
+   "after": "",
+   "output": "[4, -2]",
+   "calls": [
+    "print()",
+    "solve()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "07-12",
+   "title": "7.9.3. Exercise",
+   "before": "Transpose a rectangular table. Use inputs [[[1, 2], [3, 4]], []] and check against [[(1, 3), (2, 4)], []].",
+   "code": "def solve(x):\n    return list(zip(*x))\nprint(solve([[1, 2], [3, 4]]))",
+   "after": "",
+   "output": "[(1, 3), (2, 4)]",
+   "calls": [
+    "list()",
+    "print()",
+    "solve()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "07-13",
+   "title": "7.9.4. Exercise",
+   "before": "Total cart prices. Use inputs [[5, 8], []] and check against [13, 0].",
+   "code": "def solve(x):\n    return sum(x)\nprint(solve([5, 8]))",
+   "after": "",
+   "output": "13",
+   "calls": [
+    "print()",
+    "solve()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "07-14",
+   "title": "7.9.5. Exercise",
+   "before": "Find highest score. Use inputs [[3, 9], [0]] and check against [9, 0].",
+   "code": "def solve(x):\n    return max(x)\nprint(solve([3, 9]))",
+   "after": "",
+   "output": "9",
+   "calls": [
+    "max()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "07-15",
+   "title": "7.9.6. Exercise",
+   "before": "Reverse a queue. Use inputs [[1, 2], []] and check against [[2, 1], []].",
+   "code": "def solve(x):\n    return x[::-1]\nprint(solve([1, 2]))",
+   "after": "",
+   "output": "[2, 1]",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "07-16",
+   "title": "7.9.7. Exercise",
+   "before": "Generate ticket numbers from 1 through x. Use inputs [3, 0] and check against [[1, 2, 3], []].",
+   "code": "def solve(x):\n    return list(range(1, x + 1))\nprint(solve(3))",
+   "after": "",
+   "output": "[1, 2, 3]",
+   "calls": [
+    "list()",
+    "print()",
+    "range()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "07-17",
+   "title": "7.9.8. Exercise",
+   "before": "Sort times ascending. Use inputs [[5, 2], [3]] and check against [[2, 5], [3]].",
+   "code": "def solve(x):\n    return sorted(x)\nprint(solve([5, 2]))",
+   "after": "",
+   "output": "[2, 5]",
+   "calls": [
+    "print()",
+    "solve()",
+    "sorted()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "08-00",
+   "title": "8. Strings and Regular Expressions",
+   "before": "A shipment code may mix letters, punctuation and digits. When every code has precisely the same layout, slicing is enough. Once the length of the prefix varies, a description of what we want to find becomes more useful than a fixed position. Here we ask for consecutive digits.",
+   "code": "import re\nprint(re.findall('\\\\d+', 'SHIP-27'))",
+   "after": "A pattern can find structure inside messy text. Extract the numeric part of a shipment ID.",
+   "output": "['27']",
+   "calls": [
+    "findall()",
+    "print()"
+   ]
+  },
+  {
+   "key": "08-01",
+   "title": "8.1. A string is a sequence",
+   "before": "Positions start at zero at the left edge. Negative positions count backward from the right edge. The last character always has index minus one in a nonempty string, even when you have never seen the string before. An empty string has no last character, so check that case separately.",
+   "code": "print('LABEL'[-1])",
+   "after": "A string uses ordered positions. Read its last letter with a negative index.",
+   "output": "L",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "08-02",
+   "title": "8.2. String slices",
+   "before": "Picture a cut between each pair of characters and another cut at each end. A slice takes everything between two cuts. Starting at one leaves the first character behind, and stopping at four leaves the fifth behind. Subtracting the bounds predicts the length when both are within range.",
+   "code": "print('LABEL'[1:4])",
+   "after": "A slice excludes the stop. Keep the three middle letters in a five-letter label.",
+   "output": "ABE",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "08-03",
+   "title": "8.3. Strings are immutable",
+   "before": "Suppose a supplier changes a product prefix. A string cannot be edited in place, but we can use its unchanged suffix to build another string. Keep the original under a separate name when you need both the old and new codes for a migration report.",
+   "code": "print('A' + 'P003'[1:])",
+   "after": "Changing one character requires a new string. Replace a prefix by concatenation.",
+   "output": "A003",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "08-04",
+   "title": "8.4. String comparison",
+   "before": "A computer compares strings according to the characters they contain. People often expect a search for a name to ignore differences in capitalization. Applying the same normalization to both operands makes that choice explicit. Keep the original spelling for display.",
+   "code": "print('ali'.casefold() == 'Ali'.casefold())",
+   "after": "Comparison follows character order. Compare lowercase names after casefold.",
+   "output": "True",
+   "calls": [
+    "casefold()",
+    "print()"
+   ]
+  },
+  {
+   "key": "08-05",
+   "title": "8.5. String methods",
+   "before": "Each method in a chain operates on the result immediately to its left. In this case the leading space disappears before the prefix test. Reverse the order and the test will run on the uncleaned text. Its Boolean result has no strip method.",
+   "code": "print(' P3 '.strip().startswith('P'))",
+   "after": "String methods return transformed values. Strip spaces before testing startswith.",
+   "output": "True",
+   "calls": [
+    "print()",
+    "startswith()",
+    "strip()"
+   ]
+  },
+  {
+   "key": "08-06",
+   "title": "8.6. Writing files",
+   "before": "An encoding specifies how text becomes bytes. Giving both reader and writer the same encoding prevents a file from working on one laptop and failing on another. The temporary directory here removes itself after the example. Use a permanent folder when a report should survive the end of the program.",
+   "code": "from pathlib import Path\nimport tempfile\nwith tempfile.TemporaryDirectory() as folder:\n    p = Path(folder) / 'receipt.txt'\n    p.write_text('AED 5', encoding='utf8')\n    print(p.read_text())",
+   "after": "Write text with explicit encoding. Save a fictional receipt with Path.write_text.",
+   "output": "AED 5",
+   "calls": [
+    "Path()",
+    "TemporaryDirectory()",
+    "print()",
+    "read_text()",
+    "write_text()"
+   ]
+  },
+  {
+   "key": "08-07",
+   "title": "8.7. Find and replace",
+   "before": "A literal replacement is useful when every occurrence has the same spelling. The original date still exists if you kept a reference to it. To change only the first separator, supply a third argument of one. Decide whether that produces a useful date format or merely a valid string.",
+   "code": "print('05-06-2026'.replace('-', '/'))",
+   "after": "Literal replacement changes matching substrings. Replace two hyphens with slashes.",
+   "output": "05/06/2026",
+   "calls": [
+    "print()",
+    "replace()"
+   ]
+  },
+  {
+   "key": "08-08",
+   "title": "8.8. Regular expressions",
+   "before": "The pattern has two jobs. A digit class identifies the kind of character to match, and the number in braces determines how many of them we need. The boundaries prevent a three-digit piece of a longer number from being mistaken for a whole code. Try a four-digit value to check this.",
+   "code": "import re\nprint(re.findall('\\\\b\\\\d{3}\\\\b', '12 456 78'))",
+   "after": "A regex describes a family of strings. Find all three-digit order numbers with a digit class.",
+   "output": "['456']",
+   "calls": [
+    "findall()",
+    "print()"
+   ]
+  },
+  {
+   "key": "08-09",
+   "title": "8.9. String substitution",
+   "before": "Substitution combines a search with a replacement rule. A plus sign in the pattern lets one match consume several digits. Remove it and count the stars again. The changed output reveals information about the length of each original number, which may matter when masking identifiers.",
+   "code": "import re\nprint(re.sub('\\\\d+', '*', 'P321-A3'))",
+   "after": "re.sub can replace variable-length matches. Mask each run of digits with one star.",
+   "output": "P*-A*",
+   "calls": [
+    "print()",
+    "sub()"
+   ]
+  },
+  {
+   "key": "08-10",
+   "title": "8.10. Debugging",
+   "before": "Debug this case. Return the value. Expected output: '3'\ndef f():\n    3\nprint(f())",
+   "code": "def f():\n    return 3\nprint(f())",
+   "after": "",
+   "output": "3",
+   "calls": [
+    "f()",
+    "print()"
+   ]
+  },
+  {
+   "key": "08-11",
+   "title": "8.11. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "08-12",
+   "title": "8.12. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "08-13",
+   "title": "8.12.1. Ask a virtual assistant",
+   "before": "Draft a question about Join path segments with a slash. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "08-14",
+   "title": "8.12.2. Exercise",
+   "before": "Check for an at sign. Use inputs ['a@b', 'ab'] and check against [True, False].",
+   "code": "def solve(x):\n    return '@' in x\nprint(solve('a@b'))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "08-15",
+   "title": "8.12.3. Exercise",
+   "before": "Count hyphens. Use inputs ['A-B-C', 'A'] and check against [2, 0].",
+   "code": "def solve(x):\n    return x.count('-')\nprint(solve('A-B-C'))",
+   "after": "",
+   "output": "2",
+   "calls": [
+    "count()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "08-16",
+   "title": "8.12.4. Exercise",
+   "before": "Make a lowercase hyphenated slug. Use inputs [' Big  Box ', 'ONE'] and check against ['big-box', 'one'].",
+   "code": "def solve(x):\n    return '-'.join(x.lower().split())\nprint(solve(' Big  Box '))",
+   "after": "",
+   "output": "big-box",
+   "calls": [
+    "join()",
+    "lower()",
+    "print()",
+    "solve()",
+    "split()"
+   ]
+  },
+  {
+   "key": "08-17",
+   "title": "8.12.5. Exercise",
+   "before": "Accept nonblank names. Use inputs [' ', 'A'] and check against [False, True].",
+   "code": "def solve(x):\n    return bool(x.strip())\nprint(solve(' '))",
+   "after": "",
+   "output": "False",
+   "calls": [
+    "bool()",
+    "print()",
+    "solve()",
+    "strip()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "09-00",
+   "title": "9. Lists",
+   "before": "A delivery queue is ordered. The next person served depends on the position of a name, and two people may have identical names. A list preserves both pieces of information. We will start by examining the queue, then change it and watch which parts of the program see the change.",
+   "code": "queue = ['A', 'B', 'C']\nprint(queue)",
+   "after": "A list holds ordered references. Build a queue of three deliveries.",
+   "output": "['A', 'B', 'C']",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-01",
+   "title": "9.1. A list is a sequence",
+   "before": "The first and last positions answer different operational questions. Who will be served next, and who joined most recently? A queue with one member has the same person at both ends. Try that case before reasoning about an empty queue.",
+   "code": "queue = ['A', 'B', 'C']\nprint(queue[0], queue[-1])",
+   "after": "Read an element by position. Compare queue[0] and queue[-1].",
+   "output": "A C",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-02",
+   "title": "9.2. Lists are mutable",
+   "before": "Assigning to a position replaces a reference inside the existing list. The length stays the same. Compare that operation with inserting an extra member, which shifts the later positions. A program that remembers positions as permanent customer IDs would have trouble after an insertion.",
+   "code": "queue = ['A', 'B']\nqueue[1] = 'C'\nprint(queue)",
+   "after": "An index assignment changes a list. Replace a canceled delivery.",
+   "output": "['A', 'C']",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-03",
+   "title": "9.3. List slices",
+   "before": "A slice can represent the people still waiting after one person leaves. The original queue is still available, which makes it easy to compare the two versions. If the members are mutable records, however, both lists may still refer to the very same records.",
+   "code": "print(['A', 'B', 'C'][1:])",
+   "after": "A slice makes another outer list. Copy just the waiting customers.",
+   "output": "['B', 'C']",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-04",
+   "title": "9.4. List operations",
+   "before": "Adding two lists builds a new outer list with the left members first. A busy counter might join two queues this way at closing time. Consider the effect of reversing the operands. Both answers have the same length, but the order in which customers are served changes.",
+   "code": "print(['A'] + ['B'])",
+   "after": "Plus joins lists. Combine two queues without changing either source.",
+   "output": "['A', 'B']",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-05",
+   "title": "9.5. List methods",
+   "before": "The difference between append and extend is easiest to see when the argument itself holds several values. Append treats its argument as one object. Extend visits each part in turn. Ask for the length of the list after each statement before inspecting its contents.",
+   "code": "a = []\na.append((1, 2))\na.extend((3, 4))\nprint(a)",
+   "after": "append adds a single object. Compare appending a pair with extending by it.",
+   "output": "[(1, 2), 3, 4]",
+   "calls": [
+    "append()",
+    "extend()",
+    "print()"
+   ]
+  },
+  {
+   "key": "09-06",
+   "title": "9.6. Lists and strings",
+   "before": "A common data-cleaning task begins with one line of text and ends with another. Between those steps, a list gives us a convenient place to work on each field separately. The separator used by join becomes part of the result between fields, never after the last one.",
+   "code": "print(','.join((s.strip() for s in ' a, b '.split(','))))",
+   "after": "split produces a list and join consumes strings. Normalize a comma-separated label.",
+   "output": "a,b",
+   "calls": [
+    "join()",
+    "print()",
+    "split()",
+    "strip()"
+   ]
+  },
+  {
+   "key": "09-07",
+   "title": "9.7. Looping through a list",
+   "before": "Iterating directly over the queue keeps the loop focused on the person being served. When a displayed ticket number matters, enumerate can supply it separately. Try starting the numbers at one without changing any of the positions used to access the original list.",
+   "code": "for delivery in ['A', 'B']:\n    print(delivery)",
+   "after": "Loop directly over members. Print each delivery on its own line.",
+   "output": "A\nB",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-08",
+   "title": "9.8. Sorting lists",
+   "before": "A dispatch report might need alphabetical order even though drivers still need the order of arrival. Sorting a copy lets both views coexist. A call to the list method sort would rearrange the original and return None. Check which behavior the caller expects.",
+   "code": "a = [3, 1]\nb = sorted(a)\nprint(a, b)",
+   "after": "sorted preserves the original. Compare it with in-place sort on a copy.",
+   "output": "[3, 1] [1, 3]",
+   "calls": [
+    "print()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "09-09",
+   "title": "9.9. Objects and values",
+   "before": "The equality operator compares the contents of these two lists. Identity asks whether both names refer to a single list. An easy experiment is to append something to one list and observe the other. The result helps explain why equal lists can later become unequal.",
+   "code": "a = [1]\nb = [1]\nprint(a == b, a is b)",
+   "after": "Two lists may compare equal but have different identities. Check both operators.",
+   "output": "True False",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "09-10",
+   "title": "9.10. Aliasing",
+   "before": "An assignment between list names creates another route to the same object. In the example, it takes only one append to change what both names show. Draw the names as two arrows ending at one box. Then change the assignment to a copy and redraw the arrows.",
+   "code": "a = []\nb = a\nb.append(4)\nprint(a)",
+   "after": "An alias exposes the same object. Append through the second name and inspect the first.",
+   "output": "[4]",
+   "calls": [
+    "append()",
+    "print()"
+   ]
+  },
+  {
+   "key": "09-11",
+   "title": "9.11. List arguments",
+   "before": "A caller may need the old queue after requesting a revised version. This function constructs a new list and returns it. Changing the body to call append directly would alter the caller’s queue even if the caller ignored the returned value. Document which behavior you intend.",
+   "code": "def enqueue(q, item):\n    return q + [item]\na = []\nprint(enqueue(a, 3), a)",
+   "after": "A function can modify a passed list. Write a version returning a new queue instead.",
+   "output": "[3] []",
+   "calls": [
+    "enqueue()",
+    "print()"
+   ]
+  },
+  {
+   "key": "09-12",
+   "title": "9.12. Making a word list",
+   "before": "A line containing spaces may look blank to a reader while still having a positive length. Cleaning before the truth test makes the decision agree with what the reader sees. Try adding a word surrounded by spaces and check both the filtering and the returned spelling.",
+   "code": "print([s.strip() for s in [' a ', '', 'b'] if s.strip()])",
+   "after": "A comprehension filters while building. Keep nonempty words from three lines.",
+   "output": "['a', 'b']",
+   "calls": [
+    "print()",
+    "strip()"
+   ]
+  },
+  {
+   "key": "09-13",
+   "title": "9.13. Debugging",
+   "before": "Debug this case. Pass the outer value. Expected output: '5'\nx=4\ndef f():\n    x+=1\n    return x\nprint(f())",
+   "code": "x = 4\n\ndef f(x):\n    return x + 1\nprint(f(x))",
+   "after": "",
+   "output": "5",
+   "calls": [
+    "f()",
+    "print()"
+   ]
+  },
+  {
+   "key": "09-14",
+   "title": "9.14. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "09-15",
+   "title": "9.15. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "09-16",
+   "title": "9.15.1. Ask a virtual assistant",
+   "before": "Draft a question about Take every other seat starting at index zero. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "09-17",
+   "title": "9.15.2. Exercise",
+   "before": "Repeat a pair three times. Use inputs [(1, 2), (0, 0)] and check against [(1, 2, 1, 2, 1, 2), (0, 0, 0, 0, 0, 0)].",
+   "code": "def solve(x):\n    return x * 3\nprint(solve((1, 2)))",
+   "after": "",
+   "output": "(1, 2, 1, 2, 1, 2)",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "09-18",
+   "title": "9.15.3. Exercise",
+   "before": "Number names starting at one. Use inputs [['Amy', 'Jay'], []] and check against [[(1, 'Amy'), (2, 'Jay')], []].",
+   "code": "def solve(x):\n    return list(enumerate(x, 1))\nprint(solve(['Amy', 'Jay']))",
+   "after": "",
+   "output": "[(1, 'Amy'), (2, 'Jay')]",
+   "calls": [
+    "enumerate()",
+    "list()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "09-19",
+   "title": "9.15.4. Exercise",
+   "before": "Pair names with marks. Use inputs [(['A', 'B'], [4, 7]), ([], [])] and check against [[('A', 4), ('B', 7)], []].",
+   "code": "def solve(x):\n    return list(zip(*x))\nprint(solve((['A', 'B'], [4, 7])))",
+   "after": "",
+   "output": "[('A', 4), ('B', 7)]",
+   "calls": [
+    "list()",
+    "print()",
+    "solve()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "09-20",
+   "title": "9.15.5. Exercise",
+   "before": "Find index of first zero. Use inputs [[1, 0, 0], [0]] and check against [1, 0].",
+   "code": "def solve(x):\n    return x.index(0)\nprint(solve([1, 0, 0]))",
+   "after": "",
+   "output": "1",
+   "calls": [
+    "index()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "10-00",
+   "title": "10. Dictionaries",
+   "before": "Suppose someone asks for the price of a particular item. A list of prices would require us to know the position of that item. A dictionary lets the product code itself act as the address. The lookup below works without any assumption about the order in which products were entered.",
+   "code": "prices = {'P': 4}\nprint(prices['P'])",
+   "after": "Lookups connect a key to data. Price products by SKU.",
+   "output": "4",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "10-01",
+   "title": "10.1. A dictionary is a mapping",
+   "before": "Selecting a value by key resembles indexing a sequence, but a key need not be an integer. If the code is missing, bracket lookup raises KeyError. That is useful when an unknown product should stop an order from being priced.",
+   "code": "print({'P2': 7}['P2'])",
+   "after": "A mapping resolves keys without scanning positions. Retrieve the price of P2.",
+   "output": "7",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "10-02",
+   "title": "10.2. Creating dictionaries",
+   "before": "Each key has one current value. Assigning another value to an existing product changes its price without adding another product. If the business needs a price history, use a list of dated prices as the value or keep separate dated records.",
+   "code": "prices = {'P1': 2, 'P2': 3}\nprint(prices)",
+   "after": "A literal pairs keys with values. Create a price table with two products.",
+   "output": "{'P1': 2, 'P2': 3}",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "10-03",
+   "title": "10.3. The in operator",
+   "before": "The question “Do we sell product 7?” differs from “Do any products cost 7?” A dictionary gives the first question priority when you use in directly. Its values view lets you express the second one. Try a product whose code and price are both numeric.",
+   "code": "prices = {'P': 7}\nprint(7 in prices, 7 in prices.values())",
+   "after": "Dictionary membership checks keys. Compare searching prices and prices.values().",
+   "output": "False True",
+   "calls": [
+    "print()",
+    "values()"
+   ]
+  },
+  {
+   "key": "10-04",
+   "title": "10.4. A collection of counters",
+   "before": "Before the first vote for a label, there is no entry to increment. The default argument to get supplies the missing starting value. The assignment then stores the updated total. Process one more occurrence of A and trace which part of the expression changes.",
+   "code": "counts = {}\nfor key in 'ABA':\n    counts[key] = counts.get(key, 0) + 1\nprint(counts)",
+   "after": "Use get with zero for the first occurrence. Count repeated product IDs.",
+   "output": "{'A': 2, 'B': 1}",
+   "calls": [
+    "get()",
+    "print()"
+   ]
+  },
+  {
+   "key": "10-05",
+   "title": "10.5. Looping and dictionaries",
+   "before": "Calling items produces a view of the key–value pairs. The two loop variables receive the two parts of each pair by unpacking. If the dictionary changes size during iteration, the view cannot guarantee a stable traversal. Collect keys to remove first, then delete them afterward.",
+   "code": "for k, v in {'A': 1, 'B': 2}.items():\n    print(k, v)",
+   "after": "items yields pairs. Print each key and its value.",
+   "output": "A 1\nB 2",
+   "calls": [
+    "items()",
+    "print()"
+   ]
+  },
+  {
+   "key": "10-06",
+   "title": "10.6. Lists and dictionaries",
+   "before": "Read the selections from left to right. The integer chooses a row in an ordered table. The text key then chooses a named field in that row. If the lookup fails, inspect the intermediate row to decide whether you selected the wrong record or asked for an absent field.",
+   "code": "print([{'price': 2}, {'price': 4}][1]['price'])",
+   "after": "A list of dictionaries represents rows. Pull the price from the second row.",
+   "output": "4",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "10-07",
+   "title": "10.7. Accumulating a list",
+   "before": "Grouping is a repeated lookup followed by an append. On the first visit to a day, setdefault inserts a list and returns it. On later visits it returns the list already stored. The two orders therefore end up in one group without any special case in the loop.",
+   "code": "days = {}\nfor day, k in [('Mon', 1), ('Mon', 2)]:\n    days.setdefault(day, []).append(k)\nprint(days)",
+   "after": "Use setdefault with a fresh list. Group orders by delivery day.",
+   "output": "{'Mon': [1, 2]}",
+   "calls": [
+    "append()",
+    "print()",
+    "setdefault()"
+   ]
+  },
+  {
+   "key": "10-08",
+   "title": "10.8. Memos",
+   "before": "A memo is a saved result indexed by the inputs that produced it. Before using a stored delivery fee, ask whether the route alone determines the answer. If the fee also depends on weight, the key should contain both values. Otherwise a correct calculation can be reused for the wrong customer.",
+   "code": "memo = {}\nmemo['A'] = 2 * 5\nprint(memo['A'])",
+   "after": "A memo keeps results for reuse. Store a calculated fee under a route key.",
+   "output": "10",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "10-09",
+   "title": "10.9. Debugging",
+   "before": "Debug this case. JSON uses lowercase literals. Expected output: 'True'\nimport json\nprint(json.loads('True'))",
+   "code": "import json\nprint(json.loads('true'))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "loads()",
+    "print()"
+   ]
+  },
+  {
+   "key": "10-10",
+   "title": "10.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "10-11",
+   "title": "10.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "10-12",
+   "title": "10.11.1. Ask a virtual assistant",
+   "before": "Draft a question about Total balances by summing values. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "10-13",
+   "title": "10.11.2. Exercise",
+   "before": "Build a directory from pairs. Use inputs [[('A', 1), ('B', 3)], []] and check against [{'A': 1, 'B': 3}, {}].",
+   "code": "def solve(x):\n    return dict(x)\nprint(solve([('A', 1), ('B', 3)]))",
+   "after": "",
+   "output": "{'A': 1, 'B': 3}",
+   "calls": [
+    "dict()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "10-14",
+   "title": "10.11.3. Exercise",
+   "before": "Map names to lengths. Use inputs [['Ali', 'Jo'], []] and check against [{'Ali': 3, 'Jo': 2}, {}].",
+   "code": "def solve(x):\n    return {k: len(k) for k in x}\nprint(solve(['Ali', 'Jo']))",
+   "after": "",
+   "output": "{'Ali': 3, 'Jo': 2}",
+   "calls": [
+    "len()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "10-15",
+   "title": "10.11.4. Exercise",
+   "before": "Read nested item price. Use inputs [{'item': {'price': 5}}, {'item': {'price': 0}}] and check against [5, 0].",
+   "code": "def solve(x):\n    return x['item']['price']\nprint(solve({'item': {'price': 5}}))",
+   "after": "",
+   "output": "5",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "10-16",
+   "title": "10.11.5. Exercise",
+   "before": "Copy each row independently one level deep. Use inputs [[[1], [2]], []] and check against [[[1], [2]], []].",
+   "code": "def solve(x):\n    return [row.copy() for row in x]\nprint(solve([[1], [2]]))",
+   "after": "",
+   "output": "[[1], [2]]",
+   "calls": [
+    "copy()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "10-17",
+   "title": "10.11.6. Exercise",
+   "before": "Keep first occurrence order while removing duplicates. Use inputs [[2, 1, 2], []] and check against [[2, 1], []].",
+   "code": "def solve(x):\n    return list(dict.fromkeys(x))\nprint(solve([2, 1, 2]))",
+   "after": "",
+   "output": "[2, 1]",
+   "calls": [
+    "fromkeys()",
+    "list()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "11-00",
+   "title": "11. Tuples",
+   "before": "An amount by itself is ambiguous when a shop accepts more than one currency. A pair keeps a number together with its unit. The positions form a small agreement between the code that constructs the pair and the code that reads it. If that agreement becomes hard to remember, consider named fields.",
+   "code": "print((5, 'AED'))",
+   "after": "Tuples group a fixed set of values. Bundle a price with a currency.",
+   "output": "(5, 'AED')",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "11-01",
+   "title": "11.1. Tuples are like lists",
+   "before": "The same indexing rules apply to lists and tuples. Selecting the second position gives us the currency label. That shared behavior allows a function that only reads positions to accept either type of sequence. A function that replaces positions needs a stronger assumption.",
+   "code": "print((5, 'AED')[1])",
+   "after": "Index a pair as you would a list. Retrieve its currency.",
+   "output": "AED",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "11-02",
+   "title": "11.2. But tuples are immutable",
+   "before": "A price correction can produce a new pair while preserving the original as a record of the quote. The currency is copied from the earlier pair. The new amount occupies the first slot. Attempting to assign directly to that slot on the old tuple would raise TypeError.",
+   "code": "pair = (5, 'AED')\nprint((7, pair[1]))",
+   "after": "A tuple cannot replace a slot. Build a new price pair after a discount.",
+   "output": "(7, 'AED')",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "11-03",
+   "title": "11.3. Tuple assignment",
+   "before": "Unpacking gives positions meaningful local names. Python checks that the number of supplied values matches the number of names. Swap the two names and observe that the assignment still succeeds. Only the human reader knows which name was intended to represent the amount.",
+   "code": "cost, currency = (5, 'AED')\nprint(currency, cost)",
+   "after": "Unpacking checks the number of values. Bind cost and currency from a pair.",
+   "output": "AED 5",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "11-04",
+   "title": "11.4. Tuples as return values",
+   "before": "A function may need to communicate both a total and the number of records that contributed to it. A comma combines the results into a tuple. The caller can keep the pair or unpack it immediately. For an empty input the two zeros also tell us why an average would be undefined.",
+   "code": "def summary(xs):\n    return (len(xs), sum(xs))\nprint(summary([1, 3]))",
+   "after": "A comma can return two results. Return count and total from a function.",
+   "output": "(2, 4)",
+   "calls": [
+    "len()",
+    "print()",
+    "sum()",
+    "summary()"
+   ]
+  },
+  {
+   "key": "11-05",
+   "title": "11.5. Argument packing",
+   "before": "The star in a parameter list gathers positional arguments into a tuple. The function can now handle a varying number of fees. Call it with no arguments to see the identity value used by sum. Passing one list is a different call from passing its members individually.",
+   "code": "def total(*fees):\n    return sum(fees)\nprint(total(1, 2, 4))",
+   "after": "A starred parameter gathers extra arguments. Total any number of fees.",
+   "output": "7",
+   "calls": [
+    "print()",
+    "sum()",
+    "total()"
+   ]
+  },
+  {
+   "key": "11-06",
+   "title": "11.6. Zip",
+   "before": "Zipping combines corresponding members of separate sequences. The shortest sequence determines how many pairs survive. If dropping a record would be a data error, use strict=True on supported Python versions. An exception will make the mismatch visible.",
+   "code": "print(list(zip('ABC', [2, 4])))",
+   "after": "zip stops at the shorter input. Pair three labels with two prices and inspect the result.",
+   "output": "[('A', 2), ('B', 4)]",
+   "calls": [
+    "list()",
+    "print()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "11-07",
+   "title": "11.7. Comparing and Sorting",
+   "before": "When two tuples are compared, Python examines their first unequal positions. Putting the price first and the product name second means a tie in price is broken alphabetically. Reverse the positions and describe the new ordering rule before running it.",
+   "code": "print(sorted([(4, 'Z'), (2, 'A'), (4, 'B')]))",
+   "after": "Tuples compare left to right. Sort by price then name using pairs.",
+   "output": "[(2, 'A'), (4, 'B'), (4, 'Z')]",
+   "calls": [
+    "print()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "11-08",
+   "title": "11.8. Inverting a dictionary",
+   "before": "A straightforward reversal would keep only one product at each price. To preserve all products, give each price a list of identifiers. The result can answer a question the original dictionary could not answer directly. Which items can a customer buy for exactly five dirhams?",
+   "code": "groups = {}\nfor k, v in {'A': 5, 'B': 5}.items():\n    groups.setdefault(v, []).append(k)\nprint(groups)",
+   "after": "Repeated values require grouping when reversing a map. Group item IDs under each price.",
+   "output": "{5: ['A', 'B']}",
+   "calls": [
+    "append()",
+    "items()",
+    "print()",
+    "setdefault()"
+   ]
+  },
+  {
+   "key": "11-09",
+   "title": "11.9. Debugging",
+   "before": "Debug this case. Catch conversion errors. Expected output: 'invalid'\ntry: int('a')\nexcept KeyError: print('invalid')",
+   "code": "try:\n    int('a')\nexcept ValueError:\n    print('invalid')",
+   "after": "",
+   "output": "invalid",
+   "calls": [
+    "int()",
+    "print()"
+   ]
+  },
+  {
+   "key": "11-10",
+   "title": "11.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "11-11",
+   "title": "11.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "11-12",
+   "title": "11.11.1. Ask a virtual assistant",
+   "before": "Draft a question about Generate ticket numbers from 1 through x. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "11-13",
+   "title": "11.11.2. Exercise",
+   "before": "Sort times ascending. Use inputs [[5, 2], [3]] and check against [[2, 5], [3]].",
+   "code": "def solve(x):\n    return sorted(x)\nprint(solve([5, 2]))",
+   "after": "",
+   "output": "[2, 5]",
+   "calls": [
+    "print()",
+    "solve()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "11-14",
+   "title": "11.11.3. Exercise",
+   "before": "Take every other seat starting at index zero. Use inputs [[2, 4, 6], []] and check against [[2, 6], []].",
+   "code": "def solve(x):\n    return x[::2]\nprint(solve([2, 4, 6]))",
+   "after": "",
+   "output": "[2, 6]",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "11-15",
+   "title": "11.11.4. Exercise",
+   "before": "Repeat a pair three times. Use inputs [(1, 2), (0, 0)] and check against [(1, 2, 1, 2, 1, 2), (0, 0, 0, 0, 0, 0)].",
+   "code": "def solve(x):\n    return x * 3\nprint(solve((1, 2)))",
+   "after": "",
+   "output": "(1, 2, 1, 2, 1, 2)",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "11-16",
+   "title": "11.11.5. Exercise",
+   "before": "Number names starting at one. Use inputs [['Amy', 'Jay'], []] and check against [[(1, 'Amy'), (2, 'Jay')], []].",
+   "code": "def solve(x):\n    return list(enumerate(x, 1))\nprint(solve(['Amy', 'Jay']))",
+   "after": "",
+   "output": "[(1, 'Amy'), (2, 'Jay')]",
+   "calls": [
+    "enumerate()",
+    "list()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "11-17",
+   "title": "11.11.6. Exercise",
+   "before": "Pair names with marks. Use inputs [(['A', 'B'], [4, 7]), ([], [])] and check against [[('A', 4), ('B', 7)], []].",
+   "code": "def solve(x):\n    return list(zip(*x))\nprint(solve((['A', 'B'], [4, 7])))",
+   "after": "",
+   "output": "[('A', 4), ('B', 7)]",
+   "calls": [
+    "list()",
+    "print()",
+    "solve()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "11-18",
+   "title": "11.11.7. Exercise",
+   "before": "Find index of first zero. Use inputs [[1, 0, 0], [0]] and check against [1, 0].",
+   "code": "def solve(x):\n    return x.index(0)\nprint(solve([1, 0, 0]))",
+   "after": "",
+   "output": "1",
+   "calls": [
+    "index()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "12-00",
+   "title": "12. Text Analysis and Generation",
+   "before": "A service desk has accumulated a folder of short messages. Reading a handful tells us what an individual customer needed. Counting the words across many messages suggests what happens repeatedly. Before trusting a count we need to decide what a word is, which differences matter and which should be ignored.",
+   "code": "print('order late order sent'.split())",
+   "after": "Text statistics reveal patterns. Count repeated words in fictional service notes.",
+   "output": "['order', 'late', 'order', 'sent']",
+   "calls": [
+    "print()",
+    "split()"
+   ]
+  },
+  {
+   "key": "12-01",
+   "title": "12.1. Unique words",
+   "before": "The number of tokens describes the length of a passage. The number of distinct tokens describes the size of the vocabulary observed so far. Repeating the same message doubles the first count and leaves the second unchanged. Try that experiment with the three words below.",
+   "code": "words = 'order late order'.split()\nprint(len(set(words)), len(words))",
+   "after": "A set removes duplicate tokens. Compare vocabulary size with word count.",
+   "output": "2 3",
+   "calls": [
+    "len()",
+    "print()",
+    "set()",
+    "split()"
+   ]
+  },
+  {
+   "key": "12-02",
+   "title": "12.2. Punctuation",
+   "before": "A period attached to a word can make the last occurrence look like a new word. Removing punctuation at the ends is one possible policy. A blanket removal of internal punctuation could turn a product code into a different identifier. Choose a policy that suits the question.",
+   "code": "print('order.'.rstrip('.'))",
+   "after": "Punctuation can split counts. Strip final periods before counting.",
+   "output": "order",
+   "calls": [
+    "print()",
+    "rstrip()"
+   ]
+  },
+  {
+   "key": "12-03",
+   "title": "12.3. Word frequencies",
+   "before": "A frequency table keeps information that a set discards. The method most_common returns pairs in descending order of count. Inspect the first pair and identify which position holds the word. If two terms have equal counts, decide whether the order matters to the report.",
+   "code": "from collections import Counter\nprint(Counter('go stop go'.split()).most_common(2))",
+   "after": "A frequency map increments once per token. Rank two repeated terms.",
+   "output": "[('go', 2), ('stop', 1)]",
+   "calls": [
+    "Counter()",
+    "most_common()",
+    "print()",
+    "split()"
+   ]
+  },
+  {
+   "key": "12-04",
+   "title": "12.4. Optional parameters",
+   "before": "Turning every message into lowercase is convenient until a capitalized abbreviation carries a different meaning. An optional parameter lets one caller keep the original spelling while another accepts the usual cleaning rule. Test both choices on the same short sentence.",
+   "code": "def tokens(s, lower=True):\n    return (s.lower() if lower else s).split()\nprint(tokens('OK Now'))",
+   "after": "Defaults support optional cleaning. Add a lowercase flag to a tokenizer.",
+   "output": "['ok', 'now']",
+   "calls": [
+    "lower()",
+    "print()",
+    "split()",
+    "tokens()"
+   ]
+  },
+  {
+   "key": "12-05",
+   "title": "12.5. Dictionary subtraction",
+   "before": "Imagine comparing the vocabulary of two days of reports. A difference between key collections identifies words that appear only on the first day. Their counts do not affect this particular question. Reverse the operands to find the words that appeared for the first time on the second day.",
+   "code": "print({'a': 1, 'b': 1}.keys() - {'a': 4}.keys())",
+   "after": "Keys act like a set. Find words absent from yesterday’s notes.",
+   "output": "{'b'}",
+   "calls": [
+    "keys()",
+    "print()"
+   ]
+  },
+  {
+   "key": "12-06",
+   "title": "12.6. Random numbers",
+   "before": "A random choice is hard to debug when the sequence changes on every run. Starting a generator with a known seed makes a demonstration repeatable. The example deliberately creates a new generator each time. Move its creation above the loop to let its state advance between choices.",
+   "code": "from random import Random\nprint([Random(3).choice(['a', 'b']) for _ in range(2)])",
+   "after": "A seeded generator makes a choice reproducible. Pick one label from a list twice with the same seed.",
+   "output": "['a', 'a']",
+   "calls": [
+    "Random()",
+    "choice()",
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "12-07",
+   "title": "12.7. Bigrams",
+   "before": "Two messages may contain exactly the same words and still mean different things. Adjacent pairs retain a little information about order. Pair a sequence with a version that starts one position later. A sequence of five words contributes four pairs because the last word has no successor.",
+   "code": "w = 'go to work'.split()\nprint(list(zip(w, w[1:])))",
+   "after": "Adjacent pairs capture local context. Zip words with words[1:].",
+   "output": "[('go', 'to'), ('to', 'work')]",
+   "calls": [
+    "list()",
+    "print()",
+    "split()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "12-08",
+   "title": "12.8. Markov analysis",
+   "before": "A simple language model can keep a list of the words that followed each word in the input. Retain repeated followers if their frequency should influence later choices. In the example there are two possible successors to order. A model using just the current word cannot remember which earlier phrase brought us here.",
+   "code": "w = 'order new order closed'.split()\nprint([b for a, b in zip(w, w[1:]) if a == 'order'])",
+   "after": "Transitions associate each word with possible followers. Collect the words that follow order.",
+   "output": "['new', 'closed']",
+   "calls": [
+    "print()",
+    "split()",
+    "zip()"
+   ]
+  },
+  {
+   "key": "12-09",
+   "title": "12.9. Generating text",
+   "before": "Generation uses the table in the opposite direction from analysis. Start with a word, look up a successor and use that successor as the new starting point. The tiny table below forms a cycle. A limit on the length of the output makes it possible to experiment safely with such a table.",
+   "code": "next_word = {'go': 'up', 'up': 'go'}\nw = 'go'\nfor _ in range(6):\n    print(w)\n    w = next_word.get(w, 'stop')",
+   "after": "Choose one follower at a time. Stop after six words or when no successor exists.",
+   "output": "go\nup\ngo\nup\ngo\nup",
+   "calls": [
+    "get()",
+    "print()",
+    "range()"
+   ]
+  },
+  {
+   "key": "12-10",
+   "title": "12.10. Debugging",
+   "before": "Debug this case. Multiply by one at zero. Expected output: '6'\ndef f(n): return n*f(n-1) if n else 0\nprint(f(3))",
+   "code": "def f(n):\n    return n * f(n - 1) if n else 1\nprint(f(3))",
+   "after": "",
+   "output": "6",
+   "calls": [
+    "f()",
+    "print()"
+   ]
+  },
+  {
+   "key": "12-11",
+   "title": "12.11. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "12-12",
+   "title": "12.12. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "12-13",
+   "title": "12.12.1. Ask a virtual assistant",
+   "before": "Draft a question about Read nested item price. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "12-14",
+   "title": "12.12.2. Exercise",
+   "before": "Copy each row independently one level deep. Use inputs [[[1], [2]], []] and check against [[[1], [2]], []].",
+   "code": "def solve(x):\n    return [row.copy() for row in x]\nprint(solve([[1], [2]]))",
+   "after": "",
+   "output": "[[1], [2]]",
+   "calls": [
+    "copy()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "12-15",
+   "title": "12.12.3. Exercise",
+   "before": "Keep first occurrence order while removing duplicates. Use inputs [[2, 1, 2], []] and check against [[2, 1], []].",
+   "code": "def solve(x):\n    return list(dict.fromkeys(x))\nprint(solve([2, 1, 2]))",
+   "after": "",
+   "output": "[2, 1]",
+   "calls": [
+    "fromkeys()",
+    "list()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "12-16",
+   "title": "12.12.4. Exercise",
+   "before": "Count votes per label. Use inputs [['a', 'b', 'a'], []] and check against [{'b': 1, 'a': 2}, {}].",
+   "code": "def solve(x):\n    return {v: x.count(v) for v in set(x)}\nprint(solve(['a', 'b', 'a']))",
+   "after": "",
+   "output": "{'b': 1, 'a': 2}",
+   "calls": [
+    "count()",
+    "print()",
+    "set()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "13-00",
+   "title": "13. Files and Databases",
+   "before": "Every example so far could lose its working data when the program ended. A budget tracker has to remember what happened yesterday. That requirement changes the design. We need to choose a representation, decide where it belongs and plan what to do when yesterday’s file cannot be read.",
+   "code": "import json\nprint(json.dumps({'qty': 3}))",
+   "after": "Storage outlives a process. Compare a text file with a keyed database.",
+   "output": "{\"qty\": 3}",
+   "calls": [
+    "dumps()",
+    "print()"
+   ]
+  },
+  {
+   "key": "13-01",
+   "title": "13.1. Filenames and paths",
+   "before": "A file name alone leaves part of its address unstated. The current working directory supplies the missing part. Two terminals can run the same script from different directories and end up reading different files. Printing the resolved location is often the fastest way to diagnose a missing report.",
+   "code": "from pathlib import Path\nprint(Path.cwd() / 'sales.csv')",
+   "after": "A relative path starts in the working directory. Print Path.cwd() and join a filename.",
+   "output": "/workspace/sales.csv",
+   "calls": [
+    "cwd()",
+    "print()"
+   ]
+  },
+  {
+   "key": "13-02",
+   "title": "13.2. f-strings",
+   "before": "A report identifier sometimes needs leading zeros so that file names sort in a useful order. The formatting instruction after the colon controls the displayed width. It does not change the stored number. Try a value with more than four digits and see whether any digits are lost.",
+   "code": "print(f'Order {8:04}')",
+   "after": "Braces evaluate expressions inside an f-string. Pad an order number to four digits.",
+   "output": "Order 0008",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "13-03",
+   "title": "13.3. YAML",
+   "before": "A small configuration file can spare the user a trip through the source code. YAML uses indentation to express nesting. The example shows the text that a configuration reader would receive. For a local lab install PyYAML and use safe_load, then check that the currency is text and the limit is positive before accepting either.",
+   "code": "settings='currency: AED\\nlimit: 500'\nprint(settings)\n# With PyYAML installed, use yaml.safe_load(settings).",
+   "after": "YAML represents structured settings by indentation. Sketch a mapping for currency and limit and use safe_load with PyYAML installed.",
+   "output": "currency: AED\nlimit: 500",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "13-04",
+   "title": "13.4. Shelve",
+   "before": "A shelf resembles a dictionary whose contents survive closing the program. Its implementation can restore complex Python objects, so use it only for data you created and trust. The temporary folder keeps the demonstration separate from real files. Reopen the shelf inside that folder to test persistence.",
+   "code": "import shelve, tempfile, os\nwith tempfile.TemporaryDirectory() as d:\n    with shelve.open(os.path.join(d, 'own')) as shelf:\n        shelf['q'] = [1, 2]\n        print(shelf['q'])",
+   "after": "A shelf stores Python values by string key. Open only a trusted shelf you created and save one list.",
+   "output": "[1, 2]",
+   "calls": [
+    "TemporaryDirectory()",
+    "join()",
+    "open()",
+    "print()"
+   ]
+  },
+  {
+   "key": "13-05",
+   "title": "13.5. Storing data structures",
+   "before": "A round trip begins with a Python value, produces a string and builds a new value from that string. Equality is a useful first check. Try the experiment with a tuple or a dictionary containing numeric keys. A format designed to travel between languages cannot preserve every distinction Python makes.",
+   "code": "import json\ndata = [{'a': 1}]\nprint(json.loads(json.dumps(data)) == data)",
+   "after": "Serialization changes data into a storage form. Round-trip a list of records with JSON.",
+   "output": "True",
+   "calls": [
+    "dumps()",
+    "loads()",
+    "print()"
+   ]
+  },
+  {
+   "key": "13-06",
+   "title": "13.6. Checking for equivalent files",
+   "before": "Two files can show identical lines in an editor yet contain different bytes. Line endings are one common reason. A backup tool that must preserve exact data should compare bytes. A tool comparing paragraphs might intentionally normalize line endings before comparing text.",
+   "code": "print(b'x\\n' == b'x\\r\\n')",
+   "after": "Byte equality is stricter than similar-looking text. Compare files with LF and CRLF endings.",
+   "output": "False",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "13-07",
+   "title": "13.7. Walking directories",
+   "before": "A directory may contain both files and other directories. A recursive search follows that structure and lets us describe which names we want. The temporary folder starts empty. Add an empty CSV file and a text file, run the search again and explain which names were included.",
+   "code": "from pathlib import Path\nimport tempfile\nwith tempfile.TemporaryDirectory() as d:\n    print(list(Path(d).rglob('*.csv')))",
+   "after": "A directory can contain more directories. Use Path.rglob on a small test folder to list CSV paths.",
+   "output": "[]",
+   "calls": [
+    "Path()",
+    "TemporaryDirectory()",
+    "list()",
+    "print()",
+    "rglob()"
+   ]
+  },
+  {
+   "key": "13-08",
+   "title": "13.8. Debugging",
+   "before": "Debug this case. Use the double underscores. Expected output: '1'\nclass A:\n    def init(self): self.x=1\nprint(A().x)",
+   "code": "class A:\n\n    def __init__(self):\n        self.x = 1\nprint(A().x)",
+   "after": "",
+   "output": "1",
+   "calls": [
+    "A()",
+    "print()"
+   ]
+  },
+  {
+   "key": "13-09",
+   "title": "13.9. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "13-10",
+   "title": "13.10. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "13-11",
+   "title": "13.10.1. Ask a virtual assistant",
+   "before": "Draft a question about Convert ASCII decimal counts or return None. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "13-12",
+   "title": "13.10.2. Exercise",
+   "before": "Find line numbers containing ERROR. Use inputs ['OK\\nERROR', ''] and check against [[2], []].",
+   "code": "def solve(x):\n    return [i for i, s in enumerate(x.splitlines(), 1) if 'ERROR' in s]\nprint(solve('OK\\nERROR'))",
+   "after": "",
+   "output": "[2]",
+   "calls": [
+    "enumerate()",
+    "print()",
+    "solve()",
+    "splitlines()"
+   ]
+  },
+  {
+   "key": "13-13",
+   "title": "13.10.3. Exercise",
+   "before": "Join records with newlines. Use inputs [['a', 'b'], []] and check against ['a\\nb', ''].",
+   "code": "def solve(x):\n    return '\\n'.join(x)\nprint(solve(['a', 'b']))",
+   "after": "",
+   "output": "a\nb",
+   "calls": [
+    "join()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "13-14",
+   "title": "13.10.4. Exercise",
+   "before": "Reject rows without three fields. Use inputs [[[1, 2, 3], [1]], []] and check against [[[1, 2, 3]], []].",
+   "code": "def solve(x):\n    return [r for r in x if len(r) == 3]\nprint(solve([[1, 2, 3], [1]]))",
+   "after": "",
+   "output": "[[1, 2, 3]]",
+   "calls": [
+    "len()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "14-00",
+   "title": "14. Classes and Functions",
+   "before": "A repair ticket begins with an identifier. Later it acquires a priority, an owner and a status. Passing these values separately to every function makes it easy to confuse fields. A user-defined type provides one object that can travel through the program while keeping those related facts together.",
+   "code": "class Ticket:\n    pass\nprint(Ticket.__name__)",
+   "after": "A class gives related data a type. Model a repair ticket.",
+   "output": "Ticket",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "14-01",
+   "title": "14.1. Programmer-defined types",
+   "before": "A class statement creates a new type. Calling the class constructs an instance. Even an empty class is useful for observing identity. Compare the two calls in the example with a single call followed by an assignment to a second name.",
+   "code": "class Ticket:\n    pass\nprint(Ticket() is Ticket())",
+   "after": "A class creates a new kind of object. Instantiate two Ticket objects.",
+   "output": "False",
+   "calls": [
+    "Ticket()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-02",
+   "title": "14.2. Attributes",
+   "before": "An attribute is a named part of an object. Both tickets can use the same attribute name while storing different values. Read the expression before the dot to determine which ticket is being examined. If you ask for an attribute that was never assigned, Python reports an AttributeError.",
+   "code": "class Ticket:\n    pass\na, b = (Ticket(), Ticket())\na.n, b.n = (1, 2)\nprint(a.n, b.n)",
+   "after": "Attributes belong to a particular object. Give each ticket a different number.",
+   "output": "1 2",
+   "calls": [
+    "Ticket()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-03",
+   "title": "14.3. Objects as return values",
+   "before": "A factory function hides the work required to create a valid object. At first the body may contain only a constructor call. Later it can allocate an identifier or fill in a default priority without forcing every caller to change. Check the type that comes back from the function.",
+   "code": "class Ticket:\n    pass\n\ndef create():\n    return Ticket()\nprint(type(create()).__name__)",
+   "after": "A factory may return an instance. Write a helper that creates a ticket.",
+   "output": "Ticket",
+   "calls": [
+    "Ticket()",
+    "create()",
+    "print()",
+    "type()"
+   ]
+  },
+  {
+   "key": "14-04",
+   "title": "14.4. Objects are mutable",
+   "before": "A support agent and a supervisor may be looking at the same ticket through different references. When the supervisor raises its priority, the agent should see the change. Aliasing is useful here because the two names genuinely represent one ticket. It would be a mistake if the second name were intended to preserve yesterday’s state.",
+   "code": "class Ticket:\n    pass\na = Ticket()\nb = a\nb.priority = 2\nprint(a.priority)",
+   "after": "One reference can modify a shared object. Update the priority through an alias.",
+   "output": "2",
+   "calls": [
+    "Ticket()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-05",
+   "title": "14.5. Copying",
+   "before": "A shallow copy gives us another outer object. It leaves references to nested values intact. A ticket with a list of notes is a useful test case. Add a note through the copy and inspect the original. A separate list is needed if the original should remain a historical snapshot.",
+   "code": "from copy import copy\na = {'notes': []}\nb = copy(a)\nprint(a['notes'] is b['notes'])",
+   "after": "A shallow copy separates the outer object. Check a copied ticket with nested notes.",
+   "output": "True",
+   "calls": [
+    "copy()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-06",
+   "title": "14.6. Pure functions",
+   "before": "A function that computes a label from a number is easy to test in isolation. It need not open the ticket database or change the ticket. By keeping the calculation separate, we can ask what a proposed change would look like before deciding whether to save it.",
+   "code": "def label(n):\n    return 'High' if n > 2 else 'Normal'\nprint(label(3))",
+   "after": "A pure function returns a result without altering inputs. Compute a priority label.",
+   "output": "High",
+   "calls": [
+    "label()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-07",
+   "title": "14.7. Prototype and patch",
+   "before": "A small prototype can expose a requirement that a written plan overlooked. What should happen when a record arrives without a priority? A default may be appropriate for an optional field. Applying the same approach to a missing identifier could hide a more serious problem.",
+   "code": "print({'id': 3}.get('priority', 'normal'))",
+   "after": "A small prototype reveals gaps. Test how a missing priority behaves and repair the default.",
+   "output": "normal",
+   "calls": [
+    "get()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-08",
+   "title": "14.8. Design-first development",
+   "before": "Start with a sentence that must be true for every valid object. In this case every ticket requires a nonempty identifier. Move that check into construction so that it runs for every caller. Then write one example that succeeds and another that must be rejected.",
+   "code": "class Ticket:\n\n    def __init__(self, key):\n        if not key:\n            raise ValueError('Missing ID')\n        self.key = key\nprint(Ticket('T1').key)",
+   "after": "State the invariant before coding. Require a nonempty ticket ID at creation.",
+   "output": "T1",
+   "calls": [
+    "Ticket()",
+    "ValueError()",
+    "print()"
+   ]
+  },
+  {
+   "key": "14-09",
+   "title": "14.9. Debugging",
+   "before": "Debug this case. Alert on equality. Expected output: 'True'\nprint(2<2)",
+   "code": "print(2 <= 2)",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "14-10",
+   "title": "14.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "14-11",
+   "title": "14.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "14-12",
+   "title": "14.11.1. Ask a virtual assistant",
+   "before": "Draft a question about Find items requiring reorder (name,qty,level). Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "14-13",
+   "title": "14.11.2. Exercise",
+   "before": "Compute factorial iteratively with math. Use inputs [4, 0] and check against [24, 1].",
+   "code": "def solve(x):\n    return __import__('math').factorial(x)\nprint(solve(4))",
+   "after": "",
+   "output": "24",
+   "calls": [
+    "__import__()",
+    "factorial()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "14-14",
+   "title": "14.11.3. Exercise",
+   "before": "Sum a tree of integers recursively. Use inputs [[1, [2, 3]], [], 5] and check against [6, 0, 5].",
+   "code": "def solve(x):\n    return x if type(x) is int else sum((solve(n) for n in x))\nprint(solve([1, [2, 3]]))",
+   "after": "",
+   "output": "6",
+   "calls": [
+    "print()",
+    "solve()",
+    "sum()",
+    "type()"
+   ]
+  },
+  {
+   "key": "14-15",
+   "title": "14.11.4. Exercise",
+   "before": "Find maximum list nesting depth. Use inputs [[[1], 2], [], 4] and check against [2, 1, 0].",
+   "code": "def solve(x):\n    return 0 if type(x) is int else 1 + max((solve(n) for n in x), default=0)\nprint(solve([[1], 2]))",
+   "after": "",
+   "output": "2",
+   "calls": [
+    "max()",
+    "print()",
+    "solve()",
+    "type()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "15-00",
+   "title": "15. Classes and Methods",
+   "before": "So far a separate function could inspect a ticket or a stock record. A method lets the record offer an operation directly. The caller identifies the object before the dot. Python supplies that object as the first argument to the method, leaving the remaining arguments for the caller to provide.",
+   "code": "class Item:\n    qty = 2\n\n    def available(self):\n        return self.qty > 0\nprint(Item().available())",
+   "after": "Methods combine state with behavior. Give an item a stock check.",
+   "output": "True",
+   "calls": [
+    "Item()",
+    "available()",
+    "print()"
+   ]
+  },
+  {
+   "key": "15-01",
+   "title": "15.1. Defining methods",
+   "before": "The parameter self is a conventional name for the current instance. It explains how the same method can inspect different quantities on different objects. Construct two items and assign different quantities to them. The method body stays the same while the answers can differ.",
+   "code": "class Item:\n    quantity = 1\n\n    def low(self):\n        return self.quantity <= 2\nprint(Item().low())",
+   "after": "A method receives its instance. Define low using self.quantity.",
+   "output": "True",
+   "calls": [
+    "Item()",
+    "low()",
+    "print()"
+   ]
+  },
+  {
+   "key": "15-02",
+   "title": "15.2. Another method",
+   "before": "When one decision depends on another, it helps to keep the underlying rule in one place. The status method asks the low method for an answer and translates it into a label. Change the rule inside low and check that the displayed status changes with it.",
+   "code": "class Item:\n\n    def low(self):\n        return True\n\n    def status(self):\n        return 'Buy' if self.low() else 'Ready'\nprint(Item().status())",
+   "after": "One method may call another. Let status reuse low.",
+   "output": "Buy",
+   "calls": [
+    "Item()",
+    "low()",
+    "print()",
+    "status()"
+   ]
+  },
+  {
+   "key": "15-03",
+   "title": "15.3. Static methods",
+   "before": "Some operations belong with a type even though they do not need a particular instance. An identifier can be checked before the rest of an item exists. A static method expresses this relationship. It receives only the arguments supplied by the caller.",
+   "code": "class Item:\n\n    @staticmethod\n    def valid(key):\n        return key.isalnum()\nprint(Item.valid('P1'))",
+   "after": "A static method receives no automatic instance. Validate a proposed ID without creating an object.",
+   "output": "True",
+   "calls": [
+    "isalnum()",
+    "print()",
+    "valid()"
+   ]
+  },
+  {
+   "key": "15-04",
+   "title": "15.4. Comparing Time objects",
+   "before": "Comparing the minutes fields alone would incorrectly put 09:59 after 10:00. Converting both readings to elapsed minutes after midnight gives a common scale. The same idea applies to comparing two prices expressed in different units. Decide on a common representation before comparing.",
+   "code": "print(9 * 60 + 59 < 10 * 60)",
+   "after": "Convert hours and minutes to total minutes before ordering times. Compare 09:59 and 10:00.",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "15-05",
+   "title": "15.5. The __str__ method",
+   "before": "When a person reads an object in a report, a concise label is more useful than its location in memory. The special method shown here returns text. It should not print the label itself. Try concatenating the result of str(item) with a longer message.",
+   "code": "class Item:\n\n    def __str__(self):\n        return 'A: 3'\nprint(Item())",
+   "after": "__str__ controls human-readable output. Print an item as code and quantity.",
+   "output": "A: 3",
+   "calls": [
+    "Item()",
+    "print()"
+   ]
+  },
+  {
+   "key": "15-06",
+   "title": "15.6. The init method",
+   "before": "A constructor call creates an instance and invokes its initializer. Validation in the initializer keeps an invalid starting state from becoming part of the working collection. Try a quantity of zero before trying a negative number. They represent different cases in an inventory system.",
+   "code": "class Item:\n\n    def __init__(self, n):\n        if n < 0:\n            raise ValueError('Negative')\n        self.n = n\nprint(Item(2).n)",
+   "after": "__init__ sets starting state. Reject negative quantities during construction.",
+   "output": "2",
+   "calls": [
+    "Item()",
+    "ValueError()",
+    "print()"
+   ]
+  },
+  {
+   "key": "15-07",
+   "title": "15.7. Operator overloading",
+   "before": "Python looks for a special method when it encounters an operator applied to a user-defined object. Here addition returns a fresh quantity. Before supporting the operation in a real system, consider whether the operands have compatible units. Adding boxes to individual pens without a conversion would be misleading.",
+   "code": "class Qty:\n\n    def __init__(self, n):\n        self.n = n\n\n    def __add__(self, other):\n        return Qty(self.n + other.n)\nprint((Qty(2) + Qty(3)).n)",
+   "after": "Special methods can define arithmetic. Sketch how __add__ combines two compatible quantities.",
+   "output": "5",
+   "calls": [
+    "Qty()",
+    "print()"
+   ]
+  },
+  {
+   "key": "15-08",
+   "title": "15.8. Debugging",
+   "before": "Debug this case. Convert text before addition. Expected output: '5'\nprint('3'+2)",
+   "code": "print(int('3') + 2)",
+   "after": "",
+   "output": "5",
+   "calls": [
+    "int()",
+    "print()"
+   ]
+  },
+  {
+   "key": "15-09",
+   "title": "15.9. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "15-10",
+   "title": "15.10. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "15-11",
+   "title": "15.10.1. Ask a virtual assistant",
+   "before": "Draft a question about Find items requiring reorder (name,qty,level). Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "15-12",
+   "title": "15.10.2. Exercise",
+   "before": "Compute factorial iteratively with math. Use inputs [4, 0] and check against [24, 1].",
+   "code": "def solve(x):\n    return __import__('math').factorial(x)\nprint(solve(4))",
+   "after": "",
+   "output": "24",
+   "calls": [
+    "__import__()",
+    "factorial()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "16-00",
+   "title": "16. Classes and Objects",
+   "before": "A shelf can be described by the positions of two corners. Each corner is a useful object in its own right, and the shelf combines them. Building a larger object out of smaller parts is called composition. It lets us reason about a coordinate change separately from the meaning of the whole shelf.",
+   "code": "shelf = ((0, 0), (8, 2))\nprint(shelf)",
+   "after": "Composition builds larger models from smaller ones. Describe a shelf using two corners.",
+   "output": "((0, 0), (8, 2))",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-01",
+   "title": "16.1. Creating a Point",
+   "before": "A point has a horizontal and a vertical coordinate. A pair is sufficient while the only operations are storing and retrieving numbers. Named attributes become useful when readers keep forgetting which position represents which direction. Write the same origin using a dictionary with x and y keys.",
+   "code": "origin = (0, 0)\nprint(origin)",
+   "after": "A point stores coordinates. Represent the origin with a pair of numbers.",
+   "output": "(0, 0)",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-02",
+   "title": "16.2. Creating a Line",
+   "before": "For a horizontal line, the endpoints share a vertical coordinate. Subtracting the horizontal positions gives a signed change. Swap the endpoints and observe the sign. If the question asks only for length, take the absolute value. A sloping line needs both coordinate differences.",
+   "code": "a, b = ((2, 1), (8, 1))\nprint(b[0] - a[0])",
+   "after": "Two endpoints define a segment. Calculate the width of a horizontal shelf.",
+   "output": "6",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-03",
+   "title": "16.3. Equivalence and identity",
+   "before": "Two labels can describe the same location even when they are distinct objects. An equality check answers the geometric question. An identity check answers a question about how the program stores its objects. Pick the comparison that matches the decision you are making.",
+   "code": "a = [0, 0]\nb = [0, 0]\nprint(a == b, a is b)",
+   "after": "Separate instances can carry equal fields. Compare coordinates and identity independently.",
+   "output": "True False",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-04",
+   "title": "16.4. Creating a Rectangle",
+   "before": "Multiplying width by height gives area when both measurements use compatible units. The result is measured in square units. A representation using opposite corners must first compute the dimensions. Check a rectangle with a zero dimension to decide whether your application should accept it.",
+   "code": "w, h = (3, 2)\nprint(w * h)",
+   "after": "A rectangle needs position and dimensions. Compute area for a shelf label.",
+   "output": "6",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-05",
+   "title": "16.5. Changing rectangles",
+   "before": "A wider rectangle may have the same height and a different area. If area is stored separately, a resize operation must remember to update it. Computing area when requested avoids a stale value. Compare that design with maintaining a saved total in a financial report.",
+   "code": "w, h = (3, 2)\nw *= 2\nprint(w * h)",
+   "after": "Changing width affects area. Double width while keeping height fixed.",
+   "output": "12",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-06",
+   "title": "16.6. Deep copy",
+   "before": "Suppose a designer wants to try a different layout without disturbing the approved drawing. Copying only the outer list would still share the corners. A deep copy follows the nested structure. Move one coordinate on the alternative drawing and inspect the corresponding coordinate on the original.",
+   "code": "from copy import deepcopy\na = [[1, 2]]\nb = deepcopy(a)\nb[0][0] = 9\nprint(a, b)",
+   "after": "A deep copy separates shared corners. Change the copied corner and inspect both originals.",
+   "output": "[[1, 2]] [[9, 2]]",
+   "calls": [
+    "deepcopy()",
+    "print()"
+   ]
+  },
+  {
+   "key": "16-07",
+   "title": "16.7. Polymorphism",
+   "before": "A reporting function can ask each shape for its area without knowing its internal representation. A square and a rectangular tile can implement the operation differently. The caller relies on a shared method name and an agreement about what the returned number means.",
+   "code": "class Square:\n\n    def area(self):\n        return 3 ** 2\n\nclass Tile:\n\n    def area(self):\n        return 2 * 4\nfor s in (Square(), Tile()):\n    print(s.area())",
+   "after": "Different types can support the same operation. Call area on two shape classes.",
+   "output": "9\n8",
+   "calls": [
+    "Square()",
+    "Tile()",
+    "area()",
+    "print()"
+   ]
+  },
+  {
+   "key": "16-08",
+   "title": "16.8. Debugging",
+   "before": "Debug this case. Keep the fractional share. Expected output: '2.5'\nprint(5//2)",
+   "code": "print(5 / 2)",
+   "after": "",
+   "output": "2.5",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "16-09",
+   "title": "16.9. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "16-10",
+   "title": "16.10. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "16-11",
+   "title": "16.10.1. Ask a virtual assistant",
+   "before": "Draft a question about Compute factorial iteratively with math. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "16-12",
+   "title": "16.10.2. Exercise",
+   "before": "Sum a tree of integers recursively. Use inputs [[1, [2, 3]], [], 5] and check against [6, 0, 5].",
+   "code": "def solve(x):\n    return x if type(x) is int else sum((solve(n) for n in x))\nprint(solve([1, [2, 3]]))",
+   "after": "",
+   "output": "6",
+   "calls": [
+    "print()",
+    "solve()",
+    "sum()",
+    "type()"
+   ]
+  },
+  {
+   "key": "16-13",
+   "title": "16.10.3. Exercise",
+   "before": "Find maximum list nesting depth. Use inputs [[[1], 2], [], 4] and check against [2, 1, 0].",
+   "code": "def solve(x):\n    return 0 if type(x) is int else 1 + max((solve(n) for n in x), default=0)\nprint(solve([[1], 2]))",
+   "after": "",
+   "output": "2",
+   "calls": [
+    "max()",
+    "print()",
+    "solve()",
+    "type()"
+   ]
+  },
+  {
+   "key": "16-14",
+   "title": "16.10.4. Exercise",
+   "before": "Get item name. Use inputs [{'name': 'Pen'}, {'name': 'Box'}] and check against ['Pen', 'Box'].",
+   "code": "def solve(x):\n    return x['name']\nprint(solve({'name': 'Pen'}))",
+   "after": "",
+   "output": "Pen",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "16-15",
+   "title": "16.10.5. Exercise",
+   "before": "Create item record from ID. Use inputs [3, 5] and check against [{'id': 3, 'qty': 0}, {'id': 5, 'qty': 0}].",
+   "code": "def solve(x):\n    return {'id': x, 'qty': 0}\nprint(solve(3))",
+   "after": "",
+   "output": "{'id': 3, 'qty': 0}",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "16-16",
+   "title": "16.10.6. Exercise",
+   "before": "Check nonnegative quantity. Use inputs [0, -2] and check against [True, False].",
+   "code": "def solve(x):\n    return x >= 0\nprint(solve(0))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "17-00",
+   "title": "17. Inheritance",
+   "before": "A standard delivery and an express delivery follow many of the same rules. One way to organize the difference is to define a general class and derive a more specific one. Before using inheritance, ask whether a caller expecting the general type could reasonably accept the specialized type.",
+   "code": "class Base:\n    fee = 5\n\nclass Rush(Base):\n    fee = 8\nprint(Rush.fee)",
+   "after": "A subclass can reuse behavior and specialize one operation. Extend a delivery price rule.",
+   "output": "8",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-01",
+   "title": "17.1. Representing cards",
+   "before": "A small deck gives us a manageable collection for experimenting with related types. We can represent each card with a rank and a suit. The example deliberately uses an invented suit so that the rules of a familiar game do not decide how the program should behave.",
+   "code": "print((5, 'leaf'))",
+   "after": "A small record can represent a card. Choose a numeric rank and a text suit.",
+   "output": "(5, 'leaf')",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-02",
+   "title": "17.2. Card attributes",
+   "before": "The permitted range of ranks is a design choice. Checking the range at creation prevents an impossible value from appearing later during comparison or display. Assertions are useful for classroom experiments. For actual user input, raise a specific exception so the check remains active in optimized runs.",
+   "code": "rank = 5\nassert 1 <= rank <= 13\nprint(rank)",
+   "after": "Store rank and suit separately. Reject ranks outside a chosen range.",
+   "output": "5",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-03",
+   "title": "17.3. Printing cards",
+   "before": "The representation that makes sorting convenient may differ from the label a person wants to see. Keep the numeric rank for comparisons and construct a display string when printing. A separate lookup table could translate selected ranks into words without changing the sorting rule.",
+   "code": "rank, suit = (5, 'leaf')\nprint(f'{rank} of {suit}')",
+   "after": "Readable output translates a rank into a label. Print a rank and suit together.",
+   "output": "5 of leaf",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-04",
+   "title": "17.4. Comparing cards",
+   "before": "Sorting requires an agreed order. The example gives rank priority and uses suit as a tie breaker. If suits have a custom order, alphabetical comparison will not be enough. Map each suit to its position in that order before forming the comparison key.",
+   "code": "print(sorted([(2, 'leaf'), (1, 'sun')]))",
+   "after": "A comparison needs a rule. Sort cards by rank and use suit to break ties.",
+   "output": "[(1, 'sun'), (2, 'leaf')]",
+   "calls": [
+    "print()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "17-05",
+   "title": "17.5. Decks",
+   "before": "A collection can own many cards without being a kind of card. The nested iteration creates every combination of rank and suit exactly once. Predict the size by multiplying the two input lengths. Check the first and last pairs to confirm which loop changes most quickly.",
+   "code": "print([(r, s) for r in (1, 2) for s in 'ABC'])",
+   "after": "A deck owns a collection. Generate pairs from two ranks and three suits.",
+   "output": "[(1, 'A'), (1, 'B'), (1, 'C'), (2, 'A'), (2, 'B'), (2, 'C')]",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-06",
+   "title": "17.6. Printing the deck",
+   "before": "A collection can ask its members to produce their own text. Joining those strings gives one printable result and leaves the choice of line separators to the collection. Returning the text also lets a caller save it to a file without intercepting printed output.",
+   "code": "print('\\n'.join(map(str, [(1, 'A'), (2, 'B')])))",
+   "after": "A collection can delegate formatting to its members. Join each card representation on a newline.",
+   "output": "(1, 'A')\n(2, 'B')",
+   "calls": [
+    "join()",
+    "map()",
+    "print()"
+   ]
+  },
+  {
+   "key": "17-07",
+   "title": "17.7. Add, remove, shuffle and sort",
+   "before": "Appending and removing change the collection itself. Shuffling a copy lets us experiment with an order while keeping a reference arrangement. Compare the sorted copies afterward. They should contain the same values even if the order changed.",
+   "code": "from random import Random\na = [1, 2]\na.append(3)\na.pop()\nb = a.copy()\nRandom(3).shuffle(b)\nprint(sorted(b))",
+   "after": "Mutations change a deck. Append a card, pop one, shuffle a copy and sort it again.",
+   "output": "[1, 2]",
+   "calls": [
+    "Random()",
+    "append()",
+    "copy()",
+    "pop()",
+    "print()",
+    "shuffle()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "17-08",
+   "title": "17.8. Parents and children",
+   "before": "A subclass can use an attribute defined by its parent without repeating the definition. Attribute lookup continues through the inheritance chain until it finds a matching name. Add an attribute with the same name to the child and compare the two classes again.",
+   "code": "class Delivery:\n    fee = 5\n\nclass Express(Delivery):\n    pass\nprint(Express.fee)",
+   "after": "A child inherits parent methods. Give ExpressDelivery a base fee from Delivery.",
+   "output": "5",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-09",
+   "title": "17.9. Specialization",
+   "before": "Calling super gives the specialized method access to the next implementation in the method resolution order. Here the rush service adds a surcharge to the standard fee. Change the standard fee and verify that both prices move while their difference remains fixed.",
+   "code": "class Delivery:\n\n    def fee(self):\n        return 5\n\nclass Rush(Delivery):\n\n    def fee(self):\n        return super().fee() + 3\nprint(Rush().fee())",
+   "after": "Override only the rule that varies. Add a surcharge to the parent fee with super.",
+   "output": "8",
+   "calls": [
+    "Rush()",
+    "fee()",
+    "print()",
+    "super()"
+   ]
+  },
+  {
+   "key": "17-10",
+   "title": "17.10. Debugging",
+   "before": "Debug this case. Stop after the final character. Expected output: 'AED'\nprint('AED'[:2])",
+   "code": "print('AED'[:3])",
+   "after": "",
+   "output": "AED",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "17-11",
+   "title": "17.11. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "17-12",
+   "title": "17.12. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "17-13",
+   "title": "17.12.1. Ask a Virtual Assistant",
+   "before": "Draft a question about Get item name. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "17-14",
+   "title": "17.12.2. Exercise",
+   "before": "Create item record from ID. Use inputs [3, 5] and check against [{'id': 3, 'qty': 0}, {'id': 5, 'qty': 0}].",
+   "code": "def solve(x):\n    return {'id': x, 'qty': 0}\nprint(solve(3))",
+   "after": "",
+   "output": "{'id': 3, 'qty': 0}",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "17-15",
+   "title": "17.12.3. Exercise",
+   "before": "Check nonnegative quantity. Use inputs [0, -2] and check against [True, False].",
+   "code": "def solve(x):\n    return x >= 0\nprint(solve(0))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "17-16",
+   "title": "17.12.4. Exercise",
+   "before": "Compute inventory value from quantity and price. Use inputs [(3, 20), (0, 4)] and check against [60, 0].",
+   "code": "def solve(x):\n    return x[0] * x[1]\nprint(solve((3, 20)))",
+   "after": "",
+   "output": "60",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "17-17",
+   "title": "17.12.5. Exercise",
+   "before": "Generate task display name. Use inputs [7, 20] and check against ['Task #7', 'Task #20'].",
+   "code": "def solve(x):\n    return f'Task #{x}'\nprint(solve(7))",
+   "after": "",
+   "output": "Task #7",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "17-18",
+   "title": "17.12.6. Exercise",
+   "before": "Check completion status. Use inputs ['open', 'done'] and check against [False, True].",
+   "code": "def solve(x):\n    return x == 'done'\nprint(solve('open'))",
+   "after": "",
+   "output": "False",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "17-19",
+   "title": "17.12.7. Exercise",
+   "before": "Return low stock flag for quantity at or below threshold. Use inputs [(2, 2), (3, 1)] and check against [True, False].",
+   "code": "def solve(x):\n    return x[0] <= x[1]\nprint(solve((2, 2)))",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "17-20",
+   "title": "17.12.8. Exercise",
+   "before": "Detect valid integer quantity excluding booleans. Use inputs [True, 0, -2] and check against [False, True, False].",
+   "code": "def solve(x):\n    return type(x) is int and x >= 0\nprint(solve(True))",
+   "after": "",
+   "output": "False",
+   "calls": [
+    "print()",
+    "solve()",
+    "type()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "18-00",
+   "title": "18. Python Extras",
+   "before": "You can solve most everyday programming problems with ordinary loops, lists and dictionaries. Python also supplies a few tools that express familiar intentions more directly. We will revisit customer groups, counting and record construction. Compare each shorter expression with the loop you would otherwise write.",
+   "code": "print({1, 2} & {2, 3})",
+   "after": "Built-in tools shorten common collection operations. Compare two customer groups.",
+   "output": "{2}",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "18-01",
+   "title": "18.1. Sets",
+   "before": "A set forgets repeated occurrences and keeps membership information. Symmetric difference answers a particularly useful question when comparing two attendance lists. Who appeared on exactly one of the two days? Test a member present on both days to make sure the result excludes them.",
+   "code": "print({1, 2} ^ {2, 3})",
+   "after": "Use symmetric difference to find members of exactly one group. Test an overlapping pair.",
+   "output": "{1, 3}",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "18-02",
+   "title": "18.2. Counters",
+   "before": "Counter collects the same frequencies as a dictionary updated in a loop. Its most_common method makes ranking convenient. The result remains a list of pairs even when you request only one entry. That detail matters when extracting the winning label.",
+   "code": "from collections import Counter\nprint(Counter('NNS').most_common(1))",
+   "after": "Counter collects frequencies. Find the most common fictional region.",
+   "output": "[('N', 2)]",
+   "calls": [
+    "Counter()",
+    "most_common()",
+    "print()"
+   ]
+  },
+  {
+   "key": "18-03",
+   "title": "18.3. defaultdict",
+   "before": "A default dictionary uses a factory to construct a missing value when accessed by key. Passing list supplies a fresh list for each new initial. Passing an already constructed list would give the wrong kind of argument. Add a name with another initial to verify that the two groups stay separate.",
+   "code": "from collections import defaultdict\nd = defaultdict(list)\nfor s in ['Ali', 'Amy']:\n    d[s[0]].append(s)\nprint(dict(d))",
+   "after": "defaultdict builds a missing value on access. Group names under their first letter.",
+   "output": "{'A': ['Ali', 'Amy']}",
+   "calls": [
+    "append()",
+    "defaultdict()",
+    "dict()",
+    "print()"
+   ]
+  },
+  {
+   "key": "18-04",
+   "title": "18.4. Conditional expressions",
+   "before": "A conditional expression chooses between two values. Only one of the alternatives is evaluated. It works well for a short label. If each alternative requires several steps or its own explanation, separate statements are usually easier for the next reader to follow.",
+   "code": "balance = 0\nprint('settled' if balance == 0 else 'open')",
+   "after": "A conditional expression chooses a value. Label a zero balance as settled.",
+   "output": "settled",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "18-05",
+   "title": "18.5. List comprehensions",
+   "before": "A comprehension builds a result by transforming the members of a sequence. The expression before for describes one output element. The part after in supplies the inputs. The sample prices are simple fractions. For exact monetary conversions in the project, we will parse decimal text directly.",
+   "code": "print([round(x * 100) for x in [2.5, 3]])",
+   "after": "A comprehension transforms each member. Convert a list of prices to integer fils.",
+   "output": "[250, 300]",
+   "calls": [
+    "print()",
+    "round()"
+   ]
+  },
+  {
+   "key": "18-06",
+   "title": "18.6. any and all",
+   "before": "A single successful test is enough for any. A single failed test is enough to settle all. Try the calls with an empty list. No member succeeds, and no member violates the condition. Those two observations explain the initially surprising pair of results.",
+   "code": "print(any([True, False]), all([True, False]))",
+   "after": "any accepts one match while all requires every match. Check a mixed set of valid flags.",
+   "output": "True False",
+   "calls": [
+    "all()",
+    "any()",
+    "print()"
+   ]
+  },
+  {
+   "key": "18-07",
+   "title": "18.7. Named tuples",
+   "before": "A named tuple lets a reader use a field name in place of a numerical position. It is a convenient choice for small records whose fields should stay fixed. Try retrieving the cost by name and by index. Both expressions describe the same stored value.",
+   "code": "from collections import namedtuple\nReceipt = namedtuple('Receipt', 'code cost')\nprint(Receipt('A', 5))",
+   "after": "A named tuple gives field names to fixed positions. Define a two-field receipt.",
+   "output": "Receipt(code='A', cost=5)",
+   "calls": [
+    "Receipt()",
+    "namedtuple()",
+    "print()"
+   ]
+  },
+  {
+   "key": "18-08",
+   "title": "18.8. Packing keyword arguments",
+   "before": "A double star in a parameter list collects extra named arguments into a dictionary. This is useful for a function that accepts several independent options. It also makes it easy for a misspelling to slip past the caller. Check the collected names against the supported options before acting on them.",
+   "code": "def options(**kw):\n    print(sorted(kw))\noptions(size=2, color='sky')",
+   "after": "Double-star parameters collect keyword arguments. Print supplied option names in sorted order.",
+   "output": "['color', 'size']",
+   "calls": [
+    "options()",
+    "print()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "18-09",
+   "title": "18.9. Debugging",
+   "before": "Debug this case. Include the pass mark. Expected output: 'True'\nprint(70>70)",
+   "code": "print(70 >= 70)",
+   "after": "",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "18-10",
+   "title": "18.10. Glossary",
+   "before": "Try explaining each term without looking at the definition. Follow the link to reread the example that introduced it.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "18-11",
+   "title": "18.11. Exercises",
+   "before": "Work through the following problems in order. Write down one expected result before opening an editor. When the first example works, try the remaining inputs and explain why they lead to different answers.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "18-12",
+   "title": "18.11.1. Ask a virtual assistant",
+   "before": "Draft a question about Count unique tags. Evaluate the answer against both test cases without sharing real data. Ask for an explanation of one decision in the algorithm. Compare the explanation with what happens when you run the smallest input.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "18-13",
+   "title": "18.11.2. Exercise",
+   "before": "List sorted unique names. Use inputs [['B', 'A', 'A'], []] and check against [['A', 'B'], []].",
+   "code": "def solve(x):\n    return sorted(set(x))\nprint(solve(['B', 'A', 'A']))",
+   "after": "",
+   "output": "['A', 'B']",
+   "calls": [
+    "print()",
+    "set()",
+    "solve()",
+    "sorted()"
+   ]
+  },
+  {
+   "key": "18-14",
+   "title": "18.11.3. Exercise",
+   "before": "Return shared IDs. Use inputs [([1, 2], [2, 3]), ([], [1])] and check against [{2}, set()].",
+   "code": "def solve(x):\n    return set(x[0]) & set(x[1])\nprint(solve(([1, 2], [2, 3])))",
+   "after": "",
+   "output": "{2}",
+   "calls": [
+    "print()",
+    "set()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "18-15",
+   "title": "18.11.4. Exercise",
+   "before": "Identify missing IDs from first list. Use inputs [([1, 2], [2]), ([], [1])] and check against [{1}, set()].",
+   "code": "def solve(x):\n    return set(x[0]) - set(x[1])\nprint(solve(([1, 2], [2])))",
+   "after": "",
+   "output": "{1}",
+   "calls": [
+    "print()",
+    "set()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "18-16",
+   "title": "18.11.5. Exercise",
+   "before": "Check whether all required tags in first list appear in second. Use inputs [(['a'], ['b']), ([], [])] and check against [False, True].",
+   "code": "def solve(x):\n    return set(x[0]) <= set(x[1])\nprint(solve((['a'], ['b'])))",
+   "after": "",
+   "output": "False",
+   "calls": [
+    "print()",
+    "set()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "18-17",
+   "title": "18.11.6. Exercise",
+   "before": "Look up stock with zero default. Use inputs [{'stock': 3}, {}] and check against [3, 0].",
+   "code": "def solve(x):\n    return x.get('stock', 0)\nprint(solve({'stock': 3}))",
+   "after": "",
+   "output": "3",
+   "calls": [
+    "get()",
+    "print()",
+    "solve()"
+   ]
+  },
+  {
+   "key": "18-18",
+   "title": "18.11.7. Exercise",
+   "before": "List keys in insertion order. Use inputs [{'b': 2, 'a': 1}, {}] and check against [['b', 'a'], []].",
+   "code": "def solve(x):\n    return list(x)\nprint(solve({'b': 2, 'a': 1}))",
+   "after": "",
+   "output": "['b', 'a']",
+   "calls": [
+    "list()",
+    "print()",
+    "solve()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "19-00",
+   "title": "19. Final thoughts",
+   "before": "Pick one of the projects you built and find a decision that seemed obvious on your first attempt. It might be a choice of currency units, a comparison at a stock threshold or a response to a missing file. Explain the decision to someone who has never seen the program. Show a test that would fail if the decision changed. That short demonstration is a useful beginning for a portfolio because it shows how you think when the first version of a program falls short.",
+   "code": "assert 500 - 125.5 - 74.5 == 300\nprint('Budget regression passed')",
+   "after": "Review one project as evidence of learning. Record a failed test, your change and the passing result.",
+   "output": "Budget regression passed",
+   "calls": [
+    "print()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "p1-00",
+   "title": "Project 1. A personal expense and budget tracker",
+   "before": "We will follow one month of purchases from a paper receipt to a saved report. Each example is small enough to run on its own. At the end, download the complete program and repeat the same checks after a restart.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "p1-01",
+   "title": "1.1. From a receipt to a record",
+   "before": "A receipt tells a story in a form a person can read. Our program needs the same facts in a form it can compare and add. Start with the question we want the program to answer. How much of the May budget remains? To answer it later, each expense needs a date, an amount and an identifier that will survive an edit. A category lets us ask a second question about where the money went.",
+   "code": "row = {'id': 'A', 'date': '2026-05-01',\n       'category': 'Travel', 'amount': '125.50'}\nprint(row['date'], row['amount'])",
+   "after": "The amount is still text. That is how a CSV reader will hand it to us. Delaying the conversion gives us a place to reject a missing amount instead of silently treating it as zero.",
+   "output": "2026-05-01 125.50",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "p1-02",
+   "title": "1.2. Converting an amount",
+   "before": "A bank statement records amounts to two decimal places. A binary floating-point number cannot represent every decimal fraction exactly. For this project we begin with the text on the receipt and construct a Decimal directly from it. The function below also states our policy for invalid purchases.",
+   "code": "from decimal import Decimal\n\ndef amount(text):\n    value = Decimal(text)\n    if not value.is_finite() or value <= 0:\n        raise ValueError(\"Enter a positive amount\")\n    if value != value.quantize(Decimal(\"0.01\")):\n        raise ValueError(\"Use at most two decimal places\")\n    return value\n\nprint(amount(\"125.50\") + amount(\"74.50\"))",
+   "after": "Replace the second amount with 74.501. Rounding it would hide the extra digit. Rejecting it lets the person entering the receipt decide what the intended value was. The full solution also handles malformed decimal text.",
+   "output": "200.00",
+   "calls": [
+    "Decimal()",
+    "ValueError()",
+    "amount()",
+    "is_finite()",
+    "print()",
+    "quantize()"
+   ]
+  },
+  {
+   "key": "p1-03",
+   "title": "1.3. Choosing a month",
+   "before": "A report for May must still be correct after someone enters a receipt in June. A tempting shortcut is to sum every amount in the file and start a fresh file each month. That makes earlier reports harder to recover. Instead, keep the records together and select the ones that belong in a report.",
+   "code": "rows = [('2026-05-01', '125.50'),\n        ('2026-05-02', '74.50'),\n        ('2026-06-01', '12.00')]\n\ndef monthly(rows, month):\n    return [v for day, v in rows if day[:7] == month]\n\nprint(monthly(rows, '2026-05'))",
+   "after": "This works because each date has a four-digit year and a two-digit month. A date like 1/5/26 would break the assumption. Validate dates at the point of entry. Then try a month with no receipts and inspect the returned list.",
+   "output": "['125.50', '74.50']",
+   "calls": [
+    "monthly()",
+    "print()"
+   ]
+  },
+  {
+   "key": "p1-04",
+   "title": "1.4. Grouping purchases",
+   "before": "If a report shows a surprising total, the next question is usually which category accounts for it. Start with an empty dictionary. Each purchase should change exactly one entry. A category that has never appeared before needs a starting balance of zero.",
+   "code": "from decimal import Decimal\n\ndef by_category(rows):\n    totals = {}\n    for category, text in rows:\n        old = totals.get(category, Decimal('0'))\n        totals[category] = old + Decimal(text)\n    return totals\n\nprint(by_category([('Travel','100'), ('Meals','74.50'),\n                   ('Travel','25.50')]))",
+   "after": "Follow the two Travel records through the loop. The second one finds a value that the first one left behind. Add a third category and check that the sum of the category totals still equals the sum of all expenses.",
+   "output": "{'Travel': Decimal('125.50'), 'Meals': Decimal('74.50')}",
+   "calls": [
+    "Decimal()",
+    "by_category()",
+    "get()",
+    "print()"
+   ]
+  },
+  {
+   "key": "p1-05",
+   "title": "1.5. Computing the remaining balance",
+   "before": "The balance is a useful result even when it is negative. Returning a signed number keeps the arithmetic separate from the words we choose for the report. Positive means money is available, zero means the limit has been reached and negative means it has been exceeded.",
+   "code": "from decimal import Decimal\n\ndef remaining(limit, costs):\n    spent = sum(Decimal(c) for c in costs)\n    return Decimal(limit) - spent\n\ncosts = ['125.50', '74.50']\nprint(remaining('500.00', costs))\ncosts.append('301.00')\nprint(remaining('500.00', costs))",
+   "after": "The first two purchases use exactly AED 200. The additional purchase puts us one dirham over budget. Try adding 300 instead. Should the report show a warning? Write down your rule before moving on.",
+   "output": "300.00\n-1.00",
+   "calls": [
+    "Decimal()",
+    "append()",
+    "print()",
+    "remaining()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "p1-06",
+   "title": "1.6. Writing an alert",
+   "before": "A sign has a precise arithmetic meaning, but the same sign can be unnecessarily confusing on a customer-facing report. Once we have decided that the account is over budget, it is clearer to display the size of the excess as a positive amount.",
+   "code": "def report(balance):\n    if balance < 0:\n        return f'Over budget: AED {-balance:.2f}'\n    return f'Remaining: AED {balance:.2f}'\n\nfor balance in (300, 0, -1):\n    print(report(balance))",
+   "after": "The minus sign inside the first format field reverses the sign of an already negative number. It does not change the original balance. Keeping the function free of print calls also lets us save its result in a report file.",
+   "output": "Remaining: AED 300.00\nRemaining: AED 0.00\nOver budget: AED 1.00",
+   "calls": [
+    "print()",
+    "report()"
+   ]
+  },
+  {
+   "key": "p1-07",
+   "title": "1.7. Saving and reloading CSV",
+   "before": "The first time a learner types a comma in a description, a home-made CSV writer often produces a mysterious extra column. The csv module knows how to quote that field. We can test the format using a text stream before touching a permanent file.",
+   "code": "from io import StringIO\nimport csv\n\nstream = StringIO()\nwriter = csv.DictWriter(stream, ['id', 'note', 'amount'])\nwriter.writeheader()\nwriter.writerow({'id':'A', 'note':'Bus, return', 'amount':'125.50'})\nprint(stream.getvalue().strip())\nstream.seek(0)\nprint(next(csv.DictReader(stream))['note'])",
+   "after": "The stream position is at the end after writing. Seeking to zero imitates reopening the file for reading. On your laptop the solution writes a temporary sibling, validates it and backs up the last readable version before replacing it.",
+   "output": "id,note,amount\r\nA,\"Bus, return\",125.50\nBus, return",
+   "calls": [
+    "DictReader()",
+    "DictWriter()",
+    "StringIO()",
+    "getvalue()",
+    "next()",
+    "print()",
+    "seek()",
+    "strip()",
+    "writeheader()",
+    "writerow()"
+   ]
+  },
+  {
+   "key": "p1-08",
+   "title": "1.8. Testing a correction",
+   "before": "Our last test models a common mistake. Someone entered 152.50 where the receipt says 125.50. A correction must change one record while leaving its identifier and the other records alone. A dictionary keyed by stable IDs makes that rule easy to express.",
+   "code": "from decimal import Decimal\n\nledger = {'A': '152.50', 'B': '74.50'}\nledger['A'] = '125.50'\nassert len(ledger) == 2\nassert ledger['B'] == '74.50'\nleft = Decimal('500') - sum(map(Decimal, ledger.values()))\nassert left == Decimal('300')\nprint(f'Remaining: AED {left:.2f}')",
+   "after": "Run the full project locally. Save both expenses, close the program and reopen it before checking the balance. Work on a copy when experimenting with a damaged row. The program should refuse to write while the original data is unreadable.",
+   "output": "Remaining: AED 300.00",
+   "calls": [
+    "Decimal()",
+    "len()",
+    "map()",
+    "print()",
+    "sum()",
+    "values()"
+   ]
+  }
+ ],
+ [
+  {
+   "key": "p2-00",
+   "title": "Project 2. An inventory and task manager",
+   "before": "We will track a product from its first appearance in a catalog to a restocking task that survives a restart. Each example isolates a decision made by the complete manager.",
+   "code": "",
+   "after": "",
+   "output": "",
+   "calls": []
+  },
+  {
+   "key": "p2-01",
+   "title": "2.1. Two kinds of record",
+   "before": "Consider the sentence “Order more blue pens by Friday.” A pen is an item that can be counted. Ordering is an activity that someone can complete. If we store both facts in a single status field, completing the task might accidentally change the stock count. We will keep two kinds of record and connect them using an identifier.",
+   "code": "item = {'id':'P', 'name':'Blue pen', 'quantity':3}\ntask = {'id':'R', 'item_id':'P', 'status':'open'}\nprint(task['item_id'] == item['id'])",
+   "after": "The records have different identifiers because they represent different things. The related item field records the connection. A second task can point to the same pen without overwriting the first.",
+   "output": "True",
+   "calls": [
+    "print()"
+   ]
+  },
+  {
+   "key": "p2-02",
+   "title": "2.2. Building an Item",
+   "before": "A negative stock count would make the inventory value meaningless. We want to catch that error whether the value came from the keyboard or a saved file. An initializer gives us a common point through which every new item passes.",
+   "code": "class Item:\n    def __init__(self, key, quantity, price):\n        if type(quantity) is not int or quantity < 0:\n            raise ValueError('Invalid quantity')\n        self.id = key\n        self.quantity = quantity\n        self.price = price\n\npen = Item('P', 3, 20)\nprint(pen.id, pen.quantity)",
+   "after": "A quantity of zero is allowed. It represents an item that has run out. Try a quantity of True and compare this type check with isinstance. The full model adds a name, category, decimal price and reorder level.",
+   "output": "P 3",
+   "calls": [
+    "Item()",
+    "ValueError()",
+    "print()",
+    "type()"
+   ]
+  },
+  {
+   "key": "p2-03",
+   "title": "2.3. Finding total stock value",
+   "before": "A warehouse contains different products at different prices. Multiplying the total number of units by the price of one product would be meaningful only when all prices are the same. Instead, calculate the value of each line and add the line values.",
+   "code": "from decimal import Decimal\n\ndef stock_value(rows):\n    return sum(qty * Decimal(price) for qty, price in rows)\n\nprint(f'AED {stock_value([(3, \"20\")]):.2f}')\nprint(f'AED {stock_value([(3, \"20\"), (2, \"3.50\")]):.2f}')",
+   "after": "Three pens give the first result. Two extra items at AED 3.50 add seven dirhams. When a stock value seems wrong, checking the contribution of a single line is often easier than checking the total.",
+   "output": "AED 60.00\nAED 67.00",
+   "calls": [
+    "Decimal()",
+    "print()",
+    "stock_value()",
+    "sum()"
+   ]
+  },
+  {
+   "key": "p2-04",
+   "title": "2.4. Choosing a reorder rule",
+   "before": "Suppose replenishment starts when the last two pens are on the shelf. Testing strictly below two would let a sale take us from three to two without a warning. A boundary test gives us a short, unambiguous record of the rule we chose.",
+   "code": "def low(quantity, level):\n    return quantity <= level\n\nfor quantity in (3, 2, 1):\n    print(quantity, low(quantity, 2))",
+   "after": "The middle case distinguishes the two possible rules. In the downloaded manager, edit the quantity to one and run the low-stock report. Decide whether repeated reports should create more tasks automatically.",
+   "output": "3 False\n2 True\n1 True",
+   "calls": [
+    "low()",
+    "print()"
+   ]
+  },
+  {
+   "key": "p2-05",
+   "title": "2.5. Creating a restocking task",
+   "before": "A task referring to an unknown product is difficult to act on. We can check the reference while the catalog is in memory. A separate check guards against giving two tasks the same identifier. Neither record should be inserted until both checks succeed.",
+   "code": "def create(tasks, catalog, key, item_id):\n    if key in tasks:\n        raise ValueError('Duplicate task')\n    if item_id not in catalog:\n        raise ValueError('Unknown item')\n    tasks[key] = {'item_id':item_id, 'status':'open'}\n\ntasks = {}\ncreate(tasks, {'P': 'Blue pen'}, 'R', 'P')\nprint(tasks['R'])",
+   "after": "The catalog answers a membership question directly. Try running create twice with the same key. Then change only the product reference. Each error should tell the user which input needs attention.",
+   "output": "{'item_id': 'P', 'status': 'open'}",
+   "calls": [
+    "ValueError()",
+    "create()",
+    "print()"
+   ]
+  },
+  {
+   "key": "p2-06",
+   "title": "2.6. Searching without changing the record",
+   "before": "A storekeeper typing pen probably expects to find Blue Pen and PENCIL. We can normalize both sides of the comparison without changing the names on the shelf. The returned list should contain the original spelling so that a printed report still matches the labels.",
+   "code": "def search(names, query):\n    key = query.strip().casefold()\n    return [name for name in names if key in name.casefold()]\n\nprint(search(['Blue Pen', 'PENCIL', 'Paper'], ' pen '))",
+   "after": "An empty string is contained in every string. In the command-line program this makes it possible to use the same operation for listing and searching. Decide whether that is the behavior you want on a small mobile screen.",
+   "output": "['Blue Pen', 'PENCIL']",
+   "calls": [
+    "casefold()",
+    "print()",
+    "search()",
+    "strip()"
+   ]
+  },
+  {
+   "key": "p2-07",
+   "title": "2.7. Saving the relationship",
+   "before": "A reference to a Python object is useful only while that object exists. A stable product code can travel in a JSON document and be looked up again in a later process. We will write the two records together so the snapshot describes one consistent moment.",
+   "code": "import json\n\nstate = {'items': {'P': {'quantity': 1}},\n         'tasks': {'R': {'item_id':'P', 'status':'open'}}}\ntext = json.dumps(state)\nrestored = json.loads(text)\nkey = restored['tasks']['R']['item_id']\nprint(restored['items'][key]['quantity'])",
+   "after": "The value on the last line came from a freshly decoded dictionary. The full application restores items before tasks so that every related identifier can be checked. A corrupt document is an error, even if an empty catalog would let the program start more easily.",
+   "output": "1",
+   "calls": [
+    "dumps()",
+    "loads()",
+    "print()"
+   ]
+  },
+  {
+   "key": "p2-08",
+   "title": "2.8. Completing the task",
+   "before": "A purchase order can be complete before the delivery arrives. Completing the ordering task should leave the recorded stock unchanged. The two assertions below state that expectation independently. If either fails, we know which part of the operation to investigate.",
+   "code": "def complete(tasks, key):\n    tasks[key]['status'] = 'done'\n\nitems = {'P': {'quantity': 1}}\ntasks = {'R': {'item_id':'P', 'status':'open'}}\ncomplete(tasks, 'R')\nassert tasks['R']['status'] == 'done'\nassert items['P']['quantity'] == 1\nprint(tasks['R']['status'])",
+   "after": "Repeat the entire sequence in the laptop project. Add the pens, reduce stock, create a task and restart. Complete it after reopening, then restart once more. A passing result needs both the correct status and the original item reference.",
+   "output": "done",
+   "calls": [
+    "complete()",
+    "print()"
+   ]
+  }
+ ]
+]

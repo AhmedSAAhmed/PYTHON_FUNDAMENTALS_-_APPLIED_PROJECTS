@@ -1,0 +1,333 @@
+/* Ahmed Salama | Examination area. Colours come from tokens.css. */
+.exam-area {
+  max-width: 1120px;
+}
+.exam-area h1 {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.exam-area h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  margin: 36px 0 12px;
+}
+.exam-area h3 {
+  font-size: 21px;
+}
+.exam-area h4 {
+  color: var(--heading);
+  margin: 20px 0 8px;
+}
+.question,
+.lesson {
+  max-width: 78ch;
+}
+.lesson p,
+.lesson li {
+  max-width: 70ch;
+}
+.exam-area section.tight {
+  margin-block: 28px;
+}
+.exam-area p code,
+.exam-area li code,
+.exam-area td code,
+.option code {
+  color: var(--accent);
+  font-size: 0.92em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.exam-area table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-block: 12px;
+}
+.exam-area th,
+.exam-area td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.exam-area th {
+  color: var(--heading);
+  font-weight: 600;
+  overflow-wrap: normal;
+}
+.scroll {
+  overflow-x: auto;
+}
+.scroll table {
+  min-width: 520px;
+}
+.widget,
+.solution {
+  border-block: 1px solid var(--border);
+  padding-block: 16px;
+  margin-block: 28px;
+}
+.exam-editor {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-block: 12px;
+  overflow: clip;
+}
+.exam-area .flex,
+.exam-area p + button,
+.exam-editor + button {
+  margin-block: 12px;
+}
+.exam-area textarea {
+  margin-top: 4px;
+}
+.mono,
+.file-lab textarea {
+  font-family: var(--mono) !important;
+}
+.exam-area label.wide {
+  flex-basis: 100%;
+}
+.numbered > div {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  border-left: 3px solid var(--clear);
+}
+.numbered .number {
+  color: var(--body);
+}
+.numbered .now {
+  border-color: var(--accent);
+  background: var(--canvas);
+  outline: 1px solid var(--accent);
+}
+.numbered .before {
+  border-color: var(--border);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.trace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+.frame.active {
+  border-color: var(--accent);
+}
+.changed td {
+  color: var(--heading);
+  font-weight: 600;
+}
+.changed td:first-child {
+  box-shadow: inset 3px 0 var(--accent);
+  padding-left: 8px;
+}
+.different td {
+  color: var(--heading);
+}
+.different td:last-child {
+  font-weight: 600;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+.facts dt {
+  font-size: 14px;
+}
+.facts dd {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 600;
+}
+.result {
+  background: var(--canvas);
+  border-left: 2px solid var(--border);
+  padding-block: 8px;
+}
+.scopes,
+.flow {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.scopes li,
+.flow li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.scopes span {
+  display: block;
+  font-size: 15px;
+}
+.scopes .looking,
+.flow .visited {
+  border-color: var(--accent);
+}
+.scopes .found,
+.flow .found {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.found strong,
+.found small {
+  color: var(--on-accent);
+}
+.scopes .missed {
+  border-style: dashed;
+}
+.flow {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.files {
+  list-style: none;
+  padding: 0;
+}
+.files button {
+  margin-block: 4px;
+}
+.exam-area button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px 20px;
+  text-decoration: none;
+  color: var(--body);
+}
+.card strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+.card span {
+  font-size: 15px;
+}
+.card:hover {
+  border-color: var(--accent);
+}
+.exam-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--border);
+  padding-block: 12px;
+}
+.exam-bar [role="timer"] {
+  font-family: var(--mono);
+  font-size: 22px;
+}
+.exam-bar .urgent {
+  text-decoration: underline;
+}
+progress {
+  accent-color: var(--accent);
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+.numbers button {
+  min-width: 44px;
+  padding: 4px;
+  border-radius: var(--radius);
+}
+.numbers .answered {
+  background: var(--border);
+}
+.numbers .flagged {
+  text-decoration: underline;
+  border-style: dashed;
+  border-color: var(--heading);
+}
+.numbers [aria-current] {
+  outline: 2px solid var(--accent);
+}
+fieldset {
+  border: 0;
+  padding: 0;
+}
+.option {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  min-height: 24px;
+  width: 20px;
+}
+.lines {
+  min-height: 90px;
+  border-bottom: 1px solid var(--border);
+}
+.lines.write {
+  min-height: 260px;
+}
+@media (max-width: 800px) {
+  .trace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  :root,
+  :root[data-theme="light"] {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --heading: #000000;
+    --body: #111111;
+    --accent: #000000;
+    --border: #777777;
+    color-scheme: light;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .paper-question {
+    break-inside: avoid;
+  }
+  .paper .solution {
+    break-inside: auto;
+  }
+  main {
+    padding: 0;
+  }
+  body {
+    font-size: 11pt;
+  }
+}

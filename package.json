@@ -1,0 +1,49 @@
+{
+  "name": "course",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run src",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "prettier --check src/*.ts src/*.tsx src/exam/*.ts src/exam/*.tsx src/exam/*.css",
+    "validate": "python validate.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmedSAAhmed/PYTHON_FUNDAMENTALS_-_APPLIED_PROJECTS.git"
+  },
+  "keywords": [],
+  "author": "Ahmed Salama",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/AhmedSAAhmed/PYTHON_FUNDAMENTALS_-_APPLIED_PROJECTS/issues"
+  },
+  "homepage": "https://github.com/AhmedSAAhmed/PYTHON_FUNDAMENTALS_-_APPLIED_PROJECTS#readme",
+  "dependencies": {
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@fontsource-variable/geologica": "^6.0.2",
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "@lezer/highlight": "^1.2.5",
+    "@uiw/react-codemirror": "^4.25.20",
+    "pyodide": "^0.27.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "private": true
+}

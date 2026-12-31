@@ -1,0 +1,30 @@
+4|Compute a cube|print(3 @ 3)|**|Exponentiation uses two stars. A single star multiplies once.
+8|Admit ages from 12 through 17|age=17~if @: print('teen')|12<=age<=17|Both endpoints belong to the interval.
+9|Visit names with one-based tickets|@~    print(k,name)|for k,name in enumerate(['Ana','Min'],1):|Enumerate supplies pairs. Its start parameter sets the first ticket.
+10|Double until the first power above ten|n=1~while n<=10:~    @~print(n)|n*=2|Multiply the current value on each pass to ensure growth.
+11|List diagonal coordinates|for i in range(3):~    for j in range(3):~        if @: print(i,j)|i==j|A diagonal entry has matching row and column indices.
+12|Stop at the empty token|for t in ['A','','B']:~    if not t: @~    print(t)|break|The first empty value ends this input stream.
+13|Build positive multiples of four below fifteen|print(list(@))|range(4,15,4)|The start and step are both four. Fifteen is excluded.
+14|Remove the next waiting ticket|q=['X','Y']~print(@,q)|q.pop(0)|Pop returns the removed entry and updates the queue.
+15|Exchange the fields of a pair|p=('tea',2)~n,label=@~print(n,label)|p[::-1]|A reversed sequence unpacks amount before label.
+16|Check that two groups have no common members|print({2,3}.@({4,5}))|isdisjoint|The disjointness test is true only for an empty intersection.
+17|Group repeated initials|groups={}~for w in ['Ali','Ada','Bo']:~    groups.@.append(w)~print(groups)|setdefault(w[0],[])|Create a fresh list for a new key. Append through the returned reference.
+18|Take the middle of an odd string|s='radar'~print(s[@])|len(s)//2|Integer division gives the center index for odd lengths.
+19|Collect lengths of nonblank words|print([@ for w in ['a','','sky'] if w])|len(w)|Filter before taking the length of each surviving word.
+21|Declare a reusable tax rule|@~    return round(price*0.05,2)~print(tax(90))|def tax(price):|The definition must introduce the name being called and bind price.
+22|Provide a default multiplier of two|def scale(x,@): return x*factor~print(scale(5),scale(5,3))|factor=2|Default arguments apply only when no override is supplied.
+23|Return both extremes|def bounds(a):~    @~print(bounds([4,8,1]))|return min(a),max(a)|A comma packs the two returned values into a tuple.
+24|Read a module setting with a local override|theme='day'~def view(theme): print(theme)~view(@)~print(theme)|'night'|The supplied argument binds the local parameter without modifying the module.
+25|Supply a recursive product step|def product(xs):~    if not xs: return 1~    return @~print(product([2,3,4]))|xs[0]*product(xs[1:])|Multiply the first member by the result for a shorter suffix.
+26|Write UTF-8 labels|with open('labels.txt','w',encoding='utf8') as f:~    @~print(f.closed)|f.write('Desk')|Inside the context write the label. On exit the handle closes.
+27|Reject a negative price|try:~    price=-2~    if price<0: @~except ValueError as e: print(e)|raise ValueError('negative')|Raise the agreed exception with a diagnostic message.
+28|Recover from both invalid text and zero|for v in ['0','a']:~    try: print(1/int(v))~    except @: print('retry')|(ZeroDivisionError,ValueError)|A tuple groups exception classes sharing one recovery.
+30|Check a list is already sorted|a=[1,2,2]~assert @~print('ordered')|a==sorted(a)|Compare against a new sorted list to avoid changing the evidence.
+31|Build a class instance|class Seat: pass~s=@~s.code='A1'~print(s.code)|Seat()|Call the class to create an individual seat.
+32|Supply a method calculating area|class Square:~    side=5~    def area(self): @~print(Square().area())|return self.side**2|Read the side through the receiver and square it.
+33|Define the initializer for a named student|class Student:~    @~        self.name=name~print(Student('Li').name)|def __init__(self,name):|The first parameter receives the new instance and the second receives the name.
+34|Enable chained updates|class Count:~    n=0~    def add(self):~        self.n+=1~        return @~print(Count().add().add().n)|self|The next call needs the updated receiver.
+6|Format an invoice number with three digits|n=8~print(f'INV-{n:@}')|03d|Pad an integer with leading zeros up to the field width.
+3|Accept exactly one permission|read=True; write=False~print(read @ write)|!=|Two Boolean flags differ precisely when one is true.
+20|Create an independent list for every row|rows=[@ for i in range(3)]~rows[1].append(9)~print(rows)|[]|A list literal inside the expression allocates on every pass.
+29|Supply guaranteed cleanup|try: print('work')~@: print('close')|finally|The cleanup suite belongs after the protected code.

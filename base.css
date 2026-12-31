@@ -1,0 +1,129 @@
+@font-face {
+  font-family: Geologica;
+  src: url("@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2");
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font: 350 17px/1.65 var(--sans);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--heading);
+}
+h1,
+h2,
+h3,
+strong {
+  color: var(--heading);
+  font-weight: 600;
+  overflow-wrap: break-word;
+  line-height: 1.13;
+}
+h1,
+h2 {
+  text-wrap: balance;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+}
+h3 {
+  font-size: 25px;
+}
+button,
+.button,
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  max-width: 100%;
+}
+button,
+.button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+button:hover,
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.primary:hover {
+  background: var(--heading);
+  color: var(--canvas);
+}
+button:active,
+.button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  background: var(--border);
+  color: var(--body);
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 12px 0;
+}
+code,
+pre,
+.cm-editor,
+.cm-content,
+.cm-gutters {
+  font-family: var(--mono) !important;
+}
+pre {
+  overflow: auto;
+  padding: 16px;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

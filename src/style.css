@@ -1,0 +1,315 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · paper: ink · accent: sky · display: Geologica · body: Geologica · nav: top bar · signature: live AED balance · states: idle loading error output · axes: dark/sans/sky · posture: paired · contrast: checked · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: small editor, wrap code and stack controls */
+/* Hallmark · waive 72 · a closed native disclosure clips its inactive text · visible output and settings have separate padding and the editor expands on open */
+/* Hallmark · hero-review: in-thread · focus and field contrast resolved · finish-review: in-thread · shared field surfaces retained to match the portfolio */
+@import "../tokens.css";
+@import "../base.css";
+.wrap {
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: 5%;
+}
+header,
+footer,
+.strip,
+.row,
+details {
+  border-bottom: 1px solid var(--border);
+}
+nav,
+.flex,
+.strip,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+nav {
+  min-height: 86px;
+  gap: clamp(16px, 2vw, 36px);
+  font-size: 15px;
+}
+nav a,
+footer a {
+  text-decoration: none;
+  color: var(--body);
+}
+.brand {
+  margin-right: auto;
+  color: var(--heading);
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+nav button,
+.plain {
+  padding: 8px;
+  background: var(--clear);
+  border-color: var(--clear);
+  color: var(--body);
+}
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+main {
+  padding-block: 44px 88px;
+  min-height: 76vh;
+}
+.hero,
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 5%;
+}
+.hero {
+  padding-block: clamp(28px, 5vw, 80px) 80px;
+}
+.hero h1 {
+  font-size: clamp(46px, 5.55vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.054em;
+  margin: 20px 0 28px;
+}
+.hero p {
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 46ch;
+  margin-bottom: 32px;
+}
+small,
+.muted {
+  font-size: 14px;
+  color: var(--body);
+}
+.hero .button {
+  min-height: 52px;
+  padding-inline: 24px;
+}
+.editor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+.strip,
+.row,
+footer {
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.strip {
+  padding: 12px 20px;
+}
+.strip code {
+  font-size: 15px;
+  color: var(--heading);
+}
+.cm-editor,
+.cm-gutters,
+.cm-activeLine,
+.cm-activeLineGutter {
+  background: var(--surface) !important;
+}
+.cm-editor {
+  padding: 20px 8px;
+  color: var(--heading) !important;
+}
+.cm-line {
+  line-height: 1.85;
+}
+.cm-gutters {
+  border: 0 !important;
+  color: var(--body) !important;
+  padding-right: 16px;
+}
+.cm-focused {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px !important;
+}
+.output {
+  padding: 16px 24px;
+  background: var(--canvas);
+  border-top: 1px solid var(--border);
+}
+.output pre {
+  margin: 8px 0 0;
+  color: var(--accent);
+  background: var(--clear);
+  padding: 0;
+}
+.editor details {
+  padding: 0 20px;
+  font-size: 14px;
+  border: 0;
+}
+.editor details[open] {
+  padding-bottom: 16px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--border);
+  padding-block: 24px;
+  gap: 20px;
+}
+.stats strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 30px;
+  margin-right: 12px;
+}
+section {
+  margin-block: 56px;
+}
+.reading {
+  max-width: 70ch;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 28%) minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
+}
+aside {
+  max-height: 78vh;
+  overflow: auto;
+  position: sticky;
+  top: 12px;
+  padding: 4px 16px 4px 4px;
+  font-size: 15px;
+}
+aside a {
+  display: block;
+  padding: 8px;
+  color: var(--body);
+  text-decoration: none;
+}
+a[aria-current],
+aside a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 0;
+  font-size: 15px;
+}
+@media (max-width: 1000px) {
+  .hero,
+  .split,
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 72px);
+  }
+  .hero {
+    padding: 0 0 44px;
+  }
+  nav {
+    padding-block: 16px;
+    gap: 12px;
+  }
+  .brand {
+    flex-basis: 100%;
+  }
+  aside {
+    position: static;
+    max-height: 35vh;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    font-size: 14px;
+    gap: 12px;
+  }
+  main {
+    padding-top: 28px;
+  }
+  .flex,
+  .strip {
+    gap: 8px;
+  }
+  .hero p {
+    font-size: 18px;
+  }
+  .stats strong {
+    display: block;
+  }
+  .strip {
+    padding: 12px;
+  }
+  .wrap {
+    padding-inline: 4%;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .cm-gutters {
+    padding-right: 4px;
+  }
+}
+
+.cm-content:focus,
+.cm-content:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px !important;
+}
+textarea,
+input,
+select {
+  border-color: var(--body);
+}
+.editor details:not([open]) > :not(summary) {
+  display: none;
+}
+.editor:fullscreen {
+  overflow: auto;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  nav {
+    position: relative;
+    justify-content: space-between;
+    gap: 0;
+    padding-block: 8px;
+  }
+  .brand {
+    width: fit-content;
+    flex: 0 0 82%;
+  }
+  nav button {
+    position: absolute;
+    right: 4%;
+    top: 8px;
+  }
+  nav a:not(.brand) {
+    font-size: 13px;
+  }
+  nav a svg {
+    display: none;
+  }
+  .hero .button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .hero .flex {
+    gap: 8px;
+  }
+}

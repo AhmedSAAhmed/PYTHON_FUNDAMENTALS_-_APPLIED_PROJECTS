@@ -1,0 +1,30 @@
+Casting|print('3'+2)|print(int('3')+2)|Convert text before addition
+Order|print(10+2*3)|print((10+2)*3)|Group the subtotal
+Division|print(5//2)|print(5/2)|Keep the fractional share
+Names|cost=5~print(Cost)|cost=5~print(cost)|Match case
+Slice|print('AED'[:2])|print('AED'[:3])|Stop after the final character
+Cleanup|s=' a '~s.strip()~print(s)|s=' a '~s=s.strip()~print(s)|Save the returned string
+Boundary|print(70>70)|print(70>=70)|Include the pass mark
+Branch|if True~    print(1)|if True:~    print(1)|A suite starts after a colon
+Endpoint|print(list(range(1,3)))|print(list(range(1,4)))|Include ticket three
+Accumulator|n=0~for v in [1,2]:~    n=v~print(n)|n=0~for v in [1,2]:~    n+=v~print(n)|Add each result
+Sorting|print([2,1].sort())|print(sorted([2,1]))|Use the function returning a list
+Position|print([4,5][2])|print([4,5][1])|Index from zero
+Alias|a=[]~b=a~b.append(1)~print(a)|a=[]~b=a.copy()~b.append(1)~print(a)|Make a separate list
+Absent key|print({}['id'])|print({}.get('id',0))|Provide a default
+Set|s={}~s.add(2)~print(s)|s=set()~s.add(2)~print(s)|Build a set
+Hashability|print({[2]:3})|print({(2,):3})|Use an immutable tuple key
+Return|def f():~    3~print(f())|def f():~    return 3~print(f())|Return the value
+Call|def f(x): return x~print(f())|def f(x): return x~print(f(2))|Supply the required argument
+Scope|x=4~def f():~    x+=1~    return x~print(f())|x=4~def f(x):~    return x+1~print(f(x))|Pass the outer value
+Default|def f(a=[]):~    a.append(1)~    return a~f()~print(f())|def f(a=None):~    if a is None: a=[]~    a.append(1)~    return a~f()~print(f())|Allocate a fresh list
+JSON|import json~print(json.loads('True'))|import json~print(json.loads('true'))|JSON uses lowercase literals
+Path|from pathlib import Path~print('a'/'b')|from pathlib import Path~print((Path('a')/'b').as_posix())|Start with a Path
+Handler|try: int('a')~except KeyError: print('invalid')|try: int('a')~except ValueError: print('invalid')|Catch conversion errors
+Encoding|print('é'.encode('ascii'))|print('é'.encode('utf8'))|Use a Unicode encoding
+Base case|def f(n): return n*f(n-1) if n else 0~print(f(3))|def f(n): return n*f(n-1) if n else 1~print(f(3))|Multiply by one at zero
+Instance|class A:~    def cost(): return 5~print(A().cost())|class A:~    def cost(self): return 5~print(A().cost())|Receive the instance
+Constructor|class A:~    def init(self): self.x=1~print(A().x)|class A:~    def __init__(self): self.x=1~print(A().x)|Use the double underscores
+Search|print('pen' in 'Pen')|print('pen' in 'Pen'.lower())|Normalize case
+Stock|print(2<2)|print(2<=2)|Alert on equality
+Save|import json~print(type(json.dumps({})).__name__)|import json~print(type(json.loads('{}')).__name__)|Decode text to recover a dictionary

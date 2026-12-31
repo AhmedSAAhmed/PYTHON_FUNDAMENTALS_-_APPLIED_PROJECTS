@@ -1,0 +1,14 @@
+W02|def vowels(s):~    count = 0~    for c in s.lower():~        if c in "aeiou":~            count += 1~    return count
+W03|def reverse(s):~    out = ""~    for c in s:~        out = c + out~    return out
+W04|def mirror(s):~    t = [c for c in s.lower() if c != " "]~    while len(t) > 1:~        if t.pop(0) != t.pop():~            return False~    return True
+W05|def runner_up(a):~    best = second = None~    for n in a:~        if best is None or n > best:~            best, second = n, best~        elif n != best and (second is None or n > second):~            second = n~    return second
+W06|def unique(a):~    out = []~    for v in a:~        if v not in out:~            out.append(v)~    return out
+W08|from collections import Counter~def frequencies(s):~    return dict(Counter(s.lower().split()))
+W09|def merge(a, b):~    return {**a, **b}
+W10|def fact(n):~    if n < 0:~        return None~    result = 1~    for k in range(2, n + 1):~        result *= k~    return result
+W11|import math~def gcd(a, b):~    return math.gcd(a, b)
+W12|def expenses(rows, category):~    total = 0~    for name, amount in rows:~        if name == category:~            total += amount~    return total
+W21|def adjacent(a):~    for i, pair in enumerate(zip(a, a[1:])):~        if pair[0] == pair[1]:~            return i, i + 1~    return None
+R06|def streak(a):~    runs = "".join("+" if v > 0 else " " for v in a).split()~    return max(map(len, runs), default=0)
+R11|def prices(a, b):~    out, i, j = [], 0, 0~    while i < len(a) and j < len(b):~        if a[i] <= b[j]:~            out.append(a[i])~            i += 1~        else:~            out.append(b[j])~            j += 1~    return out + a[i:] + b[j:]
+R24|def cross(a):~    n = len(a)~    total = sum(a[i][i] + a[i][n - 1 - i] for i in range(n))~    return total - a[n // 2][n // 2] if n % 2 else total

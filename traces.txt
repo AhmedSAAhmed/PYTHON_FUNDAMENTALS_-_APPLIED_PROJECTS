@@ -1,0 +1,20 @@
+Assignment|balance=50~balance-=8
+Casting|raw='07'~count=int(raw)
+Comparisons|qty=2~low=qty<=2
+Branching|n=4~if n>2:~    price=8~else:~    price=10
+For loop|total=0~for n in [2,4]:~    total+=n
+While loop|left=2~while left:~    left-=1~    if left:~        continue
+Indexing|sku='P03'~prefix=sku[0]
+Slicing|sku='P03'~number=sku[1:]
+Lookups|stock={'P':3}~qty=stock.get('P',0)
+Set operations|a={1,2}~b={2,3}~shared=a&b
+Mutation|names=['A']~names.append('B')
+Copying|a=[1]~b=a.copy()~b.append(2)
+Calls|def tax(n):~    return n*.05~fee=tax(100)
+Scope|x=1~def outer():~    x=2~    def inner():~        nonlocal x~        x+=1~    inner()~    return x~value=outer()
+Recursion|def total(n):~    if n==0:~        return 0~    return n+total(n-1)~answer=total(3)
+File operations|from io import StringIO~f=StringIO()~size=f.write('AED')~f.seek(0)~text=f.read()~f.close()
+Exception flow|try:~    amount=int('x')~except ValueError:~    amount=0~finally:~    checked=True
+Classes|class Ticket:~    def __init__(self,n):~        self.n=n~ticket=Ticket(7)~number=ticket.n
+Object relationships|class Box:~    pass~box=Box()~box.items=['pen']~alias=box~alias.items.append('ink')~count=len(box.items)
+Whole program|def report(costs):~    spent=sum(costs)~    return 500-spent~costs=[125,75]~balance=report(costs)~print(balance)

@@ -1,0 +1,40 @@
+1|Variables and assignment|/book/02-01|/visuals/1|/exercises/E001|chap02|tutorial/introduction
+2|Integers and floats|/book/01-01|/reading/01-01|/exercises/E002|chap01|library/stdtypes
+3|Booleans|/book/05-02|/visuals/3|/exercises/E008|chap05|library/stdtypes
+4|Arithmetic and logical operators|/book/01-02|/reading/05-03|/exercises/E003|chap01|library/stdtypes
+5|Strings and string manipulation|/book/08-00|/reading/08-01|/exercises/E016|chap08|library/stdtypes
+6|Input and output|/book/05-11|/sessions/01|/exercises/E010|session01|tutorial/inputoutput
+7|Type conversion|/book/01-05|/visuals/2|/exercises/E005|chap01|library/functions
+8|If, elif and else statements|/book/05-04|/visuals/4|/exercises/E028|chap05|tutorial/controlflow
+9|For loops|/book/03-04|/visuals/5|/exercises/E031|chap03|tutorial/controlflow
+10|While loops|/supplement/A-1|/supplement/A-1|/practice/L01|supplementary/01_while_loops|tutorial/controlflow
+11|Nested loops|/supplement/A-5|/supplement/A-5|/practice/L13|supplementary/03_nested_loops|tutorial/controlflow
+12|Break and continue|/supplement/A-3|/supplement/A-8|/practice/L10|supplementary/02_break_and_continue|tutorial/controlflow
+13|Range|/book/07-04|/reading/07-04|/exercises/E034|chap07|tutorial/controlflow
+14|Lists|/book/09-00|/visuals/11|/exercises/E033|chap09|tutorial/datastructures
+15|Tuples|/book/11-00|/reading/11-01|/exercises/E039|chap11|tutorial/datastructures
+16|Sets|/book/18-01|/visuals/10|/exercises/E051|chap18|tutorial/datastructures
+17|Dictionaries|/book/10-00|/visuals/9|/exercises/E056|chap10|tutorial/datastructures
+18|Indexing and slicing|/book/08-02|/visuals/8|/exercises/E018|chap08|tutorial/introduction
+19|List comprehensions|/book/18-05|/optional/6|/exercises/E043|chap18|tutorial/datastructures
+20|Mutability and immutability|/supplement/B-8|/visuals/11|/practice/S09|supplementary/04_variable_scope|tutorial/datastructures
+21|Defining and calling functions|/book/03-01|/visuals/13|/exercises/E066|chap03|tutorial/controlflow
+22|Parameters and arguments|/book/03-02|/reading/03-02|/practice/S12|chap03|tutorial/controlflow
+23|Return values|/book/06-01|/supplement/B-9|/practice/S11|chap06|tutorial/controlflow
+24|Local and global scope|/supplement/B-3|/supplement/B-6|/practice/S01|supplementary/04_variable_scope|reference/executionmodel
+25|Recursion|/book/06-06|/visuals/15|/practice/S20|chap06|tutorial/controlflow
+26|Reading and writing files|/supplement/D-2|/file-lab|/practice/F01|supplementary/07_file_handling|tutorial/inputoutput
+27|Exceptions|/supplement/C-1|/exceptions|/practice/X03|supplementary/06_exception_handling|library/exceptions
+28|Try and except|/supplement/C-3|/supplement/C-11|/practice/X01|supplementary/06_exception_handling|tutorial/errors
+29|Debugging|/supplement/T-2|/tracer|/debugging/D01|supplementary/10_code_tracing|library/pdb
+30|Testing and assertions|/supplement/T-1|/supplement/T-1|/practice/X18|supplementary/09_testing_and_assertions|library/unittest
+31|Classes and objects|/book/14-00|/visuals/18|/exam-preparation/q/O01|chap14|tutorial/classes
+32|Attributes and methods|/book/15-00|/visuals/18|/exam-preparation/q/O04|chap15|tutorial/classes
+33|Constructors|/book/15-06|/reading/15-06|/exam-preparation/q/O02|chap15|tutorial/classes
+34|Self|/book/15-01|/reading/15-01|/exam-preparation/q/O03|chap15|tutorial/classes
+35|Predicting the output of code|/supplement/T-2|/exam-preparation/predict|/exam-preparation/predict|exam-preparation/01_predict_the_output|tutorial/controlflow
+36|Identifying and correcting errors|/supplement/C-2|/exam-preparation/find-error|/exam-preparation/fix|exam-preparation/02_identify_errors|tutorial/errors
+37|Completing unfinished code|/supplement/T-2|/exam-preparation/complete|/exam-preparation/complete|exam-preparation/04_complete_the_code|tutorial/controlflow
+38|Writing functions independently|/supplement/B-9|/exam-preparation/functions|/exam-preparation/functions|exam-preparation/05_write_functions|tutorial/controlflow
+39|Solving programming problems|/supplement/A-8|/exam-preparation/problems|/exam-preparation/problems|exam-preparation/06_programming_problems|tutorial/datastructures
+40|Practising university-level exam questions|/supplement/B-9|/exam-preparation/mocks|/exam-preparation/diagnostic|exam-preparation/11_mock_exam_3|tutorial/errors

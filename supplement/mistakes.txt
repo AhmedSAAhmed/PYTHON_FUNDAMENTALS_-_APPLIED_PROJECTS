@@ -1,0 +1,140 @@
+Working from left to right and subtracting before the power and the multiplication.
+Rounding -2.6 towards zero to get -2. Floor division always goes down.
+Expecting a ZeroDivisionError. The right side of and is never evaluated.
+Counting word[-2] as the third letter from the end. Position -1 is the last letter.
+Including index 0. The stop position of a slice is always left out.
+Choosing adult because 18 satisfies the outer test. The inner test is strict.
+Adding up the fares. Each pass reuses the previous value of s.
+Printing the starting value 19. The division happens before the print.
+Multiplying 4 by 4. The inner range grows with r and is empty at first.
+Printing the dot. continue leaves the pass before print is reached.
+Expecting three items. pop removes 9 before insert puts it back.
+Counting x twice. Updating an existing key does not add an entry.
+Writing mid as a tuple. A starred target always collects a list.
+Answering 3. The condition is false for 0, so that return never runs.
+Changing the global rate to 5. The parameter is a separate local variable.
+Forgetting that the digit 0 also makes a call, although it adds nothing.
+Giving b the unit kg. It reads the class attribute when it is printed, after the change.
+Omitting closed. finally runs after the handler as well.
+Using the new a while working out b. The whole right side is evaluated first.
+Putting 3 on a new line. end replaced the newline with an exclamation mark.
+Rounding -2.9 to -3. int removes the decimal part and moves towards zero.
+Including 1 or stopping at 0. The stop value is excluded and the steps are of 3.
+Counting 3 in the result. ^ removes members found in both sets.
+Including (0, 0). range(0) is empty, so i = 0 gives no pairs.
+Changing only the middle row. All three positions hold the same list.
+Reading 0 as fee missing. An explicit 0 replaces the default of 4.
+Calling inc once. The outer call receives the result of the inner one.
+Printing 2 2. nonlocal keeps the same n between the two calls.
+Printing 3 first. Each call prints only after the smaller call has finished.
+Answering 2 for the position. Two reads of two characters move it to 4.
+Choosing key because it is more specific. Python takes the first handler that matches.
+Printing the word AssertionError. str(e) is only the message.
+Thinking that equal-looking objects are the same object. Each call to Row makes a new one.
+Printing 2 2. Each instance stored the counter at the moment it was created.
+Answering 5 by forgetting the first add. Both calls change the same object.
+Attaching the else to the if. It is aligned with for and runs when there is no break.
+Expecting a TypeError because a tuple cannot change. The list inside it can.
+Keeping one of the removed letters. The slice covers positions 1 and 2, both replaced by z.
+Printing ready first. finally runs before the value reaches print.
+Adding all the numbers and leaving an empty list. The loop stops when the last item is 0.
+Using ^, which is a bitwise operator in Python and not a power.
+Writing age > 12, which excludes the endpoint 12.
+Looping over the names alone and leaving k undefined.
+Writing n + 2, which grows but does not double.
+Comparing i with 1, which selects the whole middle row.
+Using continue, which would skip the blank and go on to print B.
+Writing range(4, 15), which steps by one.
+Calling q.pop() without 0, which removes the newest ticket.
+Assigning p directly, which leaves the values in their old order.
+Using intersection, which returns the shared members and not a yes or no.
+Using get, which returns a new list without storing it in the dictionary.
+Using /, which gives a float that cannot be used as an index.
+Returning w itself instead of its length.
+Leaving out the parameter or the colon.
+Putting the parameter with a default before x.
+Returning a list when a pair is expected.
+Assigning to theme inside the function, which does not match the call shown.
+Forgetting to shorten the list, so the base case is never reached.
+Writing to the file after the with block, when it is already closed.
+Printing the message instead of raising it, so the handler never runs.
+Naming the two types without parentheses.
+Calling a.sort(), which changes the list and returns None.
+Forgetting the parentheses, which stores the class and not an instance.
+Writing side without self, which raises a NameError.
+Leaving out self, so the name takes the place of the instance.
+Returning self.n, which is a number and has no add method.
+Writing 3d, which pads with spaces instead of zeros.
+Using or, which is also true when both flags are true.
+Writing rows[0], which does not exist while the list is still being built.
+Using except, which would run only after a failure.
+Stopping the divisor loop before the square root, which makes 49 look prime. Also check 1 and negative numbers.
+Counting only lower-case letters and missing the capital A.
+Calling reversed and returning the iterator instead of a string.
+Reversing before removing the spaces, so the two strings are compared unequally.
+Sorting without removing repeats, which returns 7 for [7, 7, 5].
+Returning list(set(a)), which can lose the original order.
+Dividing by zero for an empty list, or excluding the valid marks 0 and 100.
+Splitting on a single space, which creates empty words.
+Calling a.update(b), which changes the caller's dictionary.
+Omitting the test for negative numbers, so the recursion never stops.
+Using abs on only one of the two arguments.
+Comparing the whole pair with the category instead of its first part.
+Using isdigit, which rejects -5.
+Calling read and then readlines on the same stream, which finds nothing left.
+Checking the product instead of each factor, which accepts two negatives.
+Using k without the remainder, which fails when k is larger than the tuple.
+Returning the first letter that is not repeated next to it, instead of anywhere in the string.
+Adding the multiples of 3 and of 5 separately, which counts 15 twice.
+Relying on zip alone, which silently drops the extra cells of a longer row.
+Appending the change instead of the new balance.
+Starting at index 0 and comparing the first item with the last through a[-1].
+Appending the result of the inner call instead of extending with it.
+Dividing negative minutes directly instead of wrapping to one day first.
+Testing v > 0 for the second group, which loses the zeros.
+Comparing only the totals of the brackets, which accepts )(.
+Charging 3 for the first kilogram as well as the 8.
+Using n // k, which leaves the last riders without a bus.
+Testing for under 16 before testing for under 5.
+Writing s[-4:] with no protection for the mask length of short labels.
+Adding a newline after the last line.
+Resetting the best value together with the current streak.
+Returning 0 for the number 0, which has one digit.
+Starting j at 0, which gives every pair twice and pairs an item with itself.
+Using continue for STOP as well, which lets the entries after it through.
+Putting the seat loop outside, which changes the order of the codes.
+Joining through a set, which removes equal prices.
+Using >= while searching, which returns the last of the tied players.
+Returning the union, which includes people registered for both.
+Reading s[0] before checking that s is not empty.
+Forgetting the test for a width of 0, which makes range raise ValueError.
+Dividing by the length of an empty list of scores.
+Changing r['p'] directly, which alters the caller's records.
+Charging the double rate on all the units once the total passes ten.
+Counting zero as a withdrawal.
+Forgetting that an empty list still counts as one level.
+Placing the try around the whole loop, which stops at the first bad price.
+Catching only ZeroDivisionError, although float can fail as well.
+Comparing the raw text, so that ' A' and 'a' look different.
+Adding both diagonals and counting the centre of an odd-sized matrix twice.
+Testing only the final stock, which hides a shortage in the middle.
+Adding x and y without abs, so that opposite signs cancel out.
+Cleaning a local variable but storing the original code.
+Returning before increasing the counter, or changing a local n.
+Limiting the product instead of each side, which makes -2 by -2 equal 4.
+Storing the caller's list itself, so later changes appear in the basket.
+Printing inside the method and returning None.
+Using < at either end, which rejects 0 or 100.
+Writing > 24 in the wrap test, which lets the clock show 24.
+Returning the set, which has no guaranteed order.
+Returning a negative number when the balance is below the reserve.
+Counting every line, including those that contain only spaces.
+Catching only the parsing error and missing a document with the wrong shape.
+Splitting each line at the comma, which cuts the quoted name in two.
+Putting the try around the loop, which abandons the rest of the report.
+Leaving the data as text by calling dumps without loads.
+Expecting ZeroDivisionError for 'x' and '0'. The conversion of a fails first.
+Searching from the start and returning the first valid amount.
+Writing at the start of the stream, which overwrites the existing text.
+Using errors='ignore', which hides the damage.
+Increasing the total before both fields have been converted.
